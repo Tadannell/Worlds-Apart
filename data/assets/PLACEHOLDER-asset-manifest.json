@@ -68,7 +68,7 @@
     "extended": [
      "side"
     ],
-    "note": "Side view (D-063): one baked image, base pose only, face drawn in, no expression overlays, named body_base_side, drawn facing RIGHT; the stage mirrors it for a figure on the right. No back view for dialogue (D-063)."
+    "note": "Side view (D-063): one baked image, base pose only, face drawn in, no expression overlays, named body_base_side, drawn facing RIGHT; the stage mirrors it for a figure on the right. No back view for dialogue. Scenes use the side view when the author asks for it (D-065): set `view: 'side'` on a line or `views: {id: 'side'}`."
    }
   },
   "field": {
@@ -93,7 +93,7 @@
    "notes": "Pixel art, nearest-neighbour, one light from the upper left, 1px warm rim light, no pure black (D-054, D-056). Exported as PNG plus a JSON frame list."
   },
   "battleFlat2d": {
-   "status": "Pose list PROPOSED (D-064, Recommended - confirm); frame size and facing are proposals",
+   "status": "Pose list PROPOSED (D-064); flee and entrance poses, side-view camera and outfit rule APPROVED by owner (D-065). Frame size and facing are proposals.",
    "frame": [
     128,
     128
@@ -102,7 +102,7 @@
     "centerX": 64,
     "feetY": 120
    },
-   "facing": "left (toward enemies); the engine flips if the party stands on the other side",
+   "facing": "left (toward enemies, side-view camera); the engine flips if the party stands on the other side",
    "columns": 8,
    "fps": {
     "default": 10
@@ -178,17 +178,19 @@
      "id": "flee",
      "frames": 6,
      "loop": true,
-     "note": "only if escaping a battle is a mechanic (UNCONFIRMED)"
+     "note": "running away from a battle (pose wanted by owner, D-065; the flee mechanic itself is UNCONFIRMED)"
     },
     {
      "id": "entrance",
      "frames": 4,
      "loop": false,
-     "note": "optional battle-start pose"
+     "note": "battle-start pose (wanted by owner, D-065)"
     }
    ],
    "sheetLayout": "one row per pose in the order above, up to 8 columns; 13 rows x 128 px = 1024 x 1664 sheet, 58 frames",
-   "notes": "Flat 2D pixel art, tier 1 (D-055), same shading rules as D-054. Non-combat boss route poses (D-046) are NOT listed: how that route is shown is UNCONFIRMED."
+   "notes": "Flat 2D pixel art, tier 1 (D-055), same shading rules as D-054. Non-combat boss route poses (D-046) are NOT listed: how that route is shown is UNCONFIRMED.",
+   "camera": "side view (D-065)",
+   "outfitRule": "A battle uses the sheet for the outfit the character is wearing when the battle starts (D-065), so every outfit the character can wear needs a battle sheet. Which outfits exist is UNCONFIRMED."
   },
   "cg": {
    "canvas": [

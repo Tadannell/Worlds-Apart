@@ -1,15 +1,16 @@
 # Battle sprite pose list (D-064)
 
-Status: **Proposed by Claude, not approved.** The owner asked for a pose list (2026-12-01). Frame size, facing and frame counts are proposals. Nothing here is canon.
+Status: the pose list is **Proposed by Claude, not approved** (D-064). The owner has since approved three points (D-065): flee and entrance poses are wanted, battles use a side-view camera, and a battle uses the outfit worn when it starts. Frame size, facing and frame counts are still proposals. Nothing here is canon.
 
 ## What is decided and what is not
 Decided (Bible §7 and D-011, D-012, D-027, D-046): classic-to-moderate JRPG combat; encounters are avoidable; party members grow through combat; enemies can be creatures, hobby complications or symbolic fears; each world's culminating event has a combat route and a non-combat route; the finale is never combat.
 
-**Not decided:** turn system, camera (side or front view), party size, who fights, weapons or equipment visuals, how abilities look, whether fleeing exists, and how the non-combat boss route is shown. The list below only uses what a classic JRPG needs and marks the dependent poses.
+**Not decided:** turn system, party size, who fights, weapons or equipment visuals, how abilities look, how fleeing works as a mechanic (the pose is wanted), and how the non-combat boss route is shown. The list below only uses what a classic JRPG needs and marks the dependent poses.
 
 ## Format (tier 1, flat 2D pixel art, D-055)
 - Frame 128x128, feet baseline y=120, centre x=64. One sheet per outfit, one row per pose, up to 8 columns. 13 rows x 128 px, so the sheet is **1024 x 1664 px**, 58 frames.
-- Drawn facing **left** (toward the enemies). The engine mirrors it if the party stands on the other side.
+- Side-view camera (D-065): party on the right facing left toward the enemies. Drawn facing **left**; the engine mirrors it if the party stands on the other side.
+- **Outfit rule (D-065):** the sheet used is the one for the outfit the character wears when the battle starts. Every outfit a character can wear in the game needs its own battle sheet.
 - Pixel rules follow D-054 (nearest-neighbour, upper-left light, warm rim, no pure black). "Flat" here means no real-time lighting on the battle sprite, as in D-055.
 - Default 10 frames per second; non-looping poses hold their last frame.
 
@@ -27,10 +28,8 @@ Decided (Bible §7 and D-011, D-012, D-027, D-046): classic-to-moderate JRPG com
 | 9 | down | 5 | no | knocked out; last frame held |
 | 10 | revive | 4 | no | getting back up |
 | 11 | victory | 6 | last 2 | battle won |
-| 12 | flee | 6 | yes | only if escaping a battle is a mechanic (UNCONFIRMED) |
-| 13 | entrance | 4 | no | optional battle-start pose |
-
-Poses 12 and 13 are optional; without them a sheet has 48 frames over 11 rows.
+| 12 | flee | 6 | yes | running away from a battle (wanted by the owner; the flee mechanic is UNCONFIRMED) |
+| 13 | entrance | 4 | no | battle-start pose (wanted by the owner) |
 
 ## Not covered yet
 - Non-combat boss route poses (D-046): how that route is presented is UNCONFIRMED. Candidates would be listening, offering or gesturing poses, but nothing is proposed until the route design exists.
@@ -38,7 +37,7 @@ Poses 12 and 13 are optional; without them a sheet has 48 frames over 11 rows.
 - Enemy sprites (separate list; enemy art is not in this pass).
 
 ## Cost
-58 frames per outfit. Protagonists have two outfits each, so 116 frames per protagonist (232 in all), unless battle sprites use one outfit. No time estimate. More party members multiply it.
+58 frames per outfit. With the two outfits known today (street, school) that is 116 frames per protagonist (232 in all). Any further outfit the player can wear adds 58 frames per protagonist, and each further party member multiplies it. No time estimate.
 
 ## Questions for the owner
-Are fleeing and battle-start poses wanted? Does the protagonist wear both outfits in battle? Is the camera side view? Which hobby abilities need their own skill poses?
+Which outfits can the player actually wear, and when does the game switch them? Which hobby abilities need their own skill poses? How does fleeing work?

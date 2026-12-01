@@ -1,6 +1,6 @@
 # Hand-drawn character assets (D-060, D-061)
 
-Status: D-060 (key characters use hand-drawn art) and D-062 (first-pass scope) and D-063 (side views, no back views) are the owner's decisions. D-061 (the slot layout, sizes and pipeline below) is **Recommended by Claude, not approved**. Sizes and counts are proposals.
+Status: D-060 (key characters use hand-drawn art) and D-062 (first-pass scope) D-063 (side views, no back views) and D-065 (side view used in scenes when needed; battle rules) are the owner's decisions. D-061 (the slot layout, sizes and pipeline below) is **Recommended by Claude, not approved**. Sizes and counts are proposals.
 
 ## Principle
 Key story characters get hand-drawn art. The code-drawn rig (`src/portrait/rig.js`, D-057) is kept only for placeholders, the generic mannequin, tooling and as a stand-in until drawn art arrives. The emotion table and language gating (D-057, D-058) and the dialogue staging (D-059) still apply: drawn art is selected by the same emotion ids.
@@ -12,7 +12,7 @@ First pass (D-062): the two protagonists only, Extended tier, two outfits each (
 |---|---|---|
 | Dialogue art (tier 3, D-055) | full-body alternating dialogue, bust crops | layered PNGs on one 1024x1536 canvas |
 | Field sprite sheet (tier 2) | 2.5D world, lit sprites | pixel art sheet, 78x112 frames |
-| Flat 2D battle sprites (tier 1) | battle views | 128x128 frames, 13 poses, 58 frames per outfit: **proposed in D-064**, see `battle-sprite-poses.md` |
+| Flat 2D battle sprites (tier 1) | battle views | 128x128 frames, 13 poses, 58 frames per outfit: **proposed in D-064; side-view camera, flee and entrance poses, and the outfit rule approved in D-065**, see `battle-sprite-poses.md` |
 | Key-moment illustrations | story scenes | **in scope (D-062), not yet specified**: 1920x1080, count depends on the story |
 
 ## Dialogue art: layers and rules
@@ -23,7 +23,7 @@ Bottom to top: `body_<pose>` then `expr_<emotion>[_blink|_talk]` then `hairfront
 - `expr_<emotion>`: only the brows, eyes, mouth, blush, tears, sweat and small effects. 18 emotions, ids from `data/characters/PLACEHOLDER-emotions.js`.
 - `hairfront_<pose>`: optional strands that must sit in front of the face overlay (fringe over the brows).
 - Bust close-ups are cropped from the same art by the engine, so they cost no extra drawing.
-- **Side view (D-063)**: one baked image per outfit, base pose only, face drawn in, no expression overlays, named `body_base_side`, drawn facing **right**. The stage mirrors it for a figure on the right and falls back to the front view until the art exists. **No back view for dialogue** (D-063).
+- **Side view (D-063)**: one baked image per outfit, base pose only, face drawn in, no expression overlays, named `body_base_side`, drawn facing **right**. The stage mirrors it for a figure on the right and falls back to the front view until the art exists. Authors choose when a scene uses it (D-065): `view: 'side'` on a line, or `views: { idA: 'side', idB: 'side' }` to turn two figures to face each other. **No back view for dialogue** (D-063).
 
 Tiers
 - **Core** (required): 1 body per outfit (`base`) + 18 expressions. 19 images for one outfit.

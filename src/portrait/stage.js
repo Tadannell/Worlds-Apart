@@ -5,6 +5,7 @@
 //   stage.setLanguageLevel(0..4);               // D-007 stage; gates what the PLAYER'S face can show (D-006)
 //   stage.say({ speaker:'npc', emo:'curious', text:'...' });
 //   stage.setView(id, 'front'|'side');          // hand-drawn characters only; side falls back to front until that art exists (D-063); say({view}) also works
+//   say({ views: { idA:'side', idB:'side' } }) turns several figures at once (D-065: authors pick side view per scene or line)
 //   stage.setBust(true|false);                  // bust close-up panel for the speaker
 //   stage.state()                               // for tests: {shown, felt, speaker, innerVoice, ...}
 (function (root) {
@@ -57,6 +58,7 @@
       Object.keys(S.figs).forEach((id) => { if (id !== line.speaker) setEmotion(id, S.figs[id].to); });
       setEmotion(line.speaker, S.shown);
       if (line.view !== undefined) setView(line.speaker, line.view);
+      if (line.views) Object.keys(line.views).forEach((id) => setView(id, line.views[id])); // e.g. { man: 'side', npc: 'side' } so both figures turn to face each other
     }
     function setView(id, v) { const f = S.figs[id]; if (f) { f.view = v === 'side' ? 'side' : 'front'; f.key = f.bkey = ''; } }
     function setLanguageLevel(n) { S.level = clamp(n | 0, 0, E.levels - 1); if (S.speaker && isPlayer(S.speaker)) S.shown = shownEmotion(E, S.felt, S.level, true), setEmotion(S.speaker, S.shown); }
@@ -139,7 +141,7 @@
       canvas: cv, say, setLanguageLevel, setCast, setBust, setView,
       invalidate() { Object.keys(S.figs).forEach((id) => { S.figs[id].key = ''; S.figs[id].bkey = ''; S.figs[id].ivKey = ''; }); },
       destroy() { running = false; cancelAnimationFrame(raf); cv.remove(); },
-      state() { return { speaker: S.speaker, felt: S.felt, shown: S.shown, level: S.level, innerVoice: !!(S.speaker && isPlayer(S.speaker) && S.felt !== S.shown), renders: S.renders, cast: Object.assign({}, S.cast) }; },
+      state() { return { speaker: S.speaker, felt: S.felt, shown: S.shown, level: S.level, innerVoice: !!(S.speaker && isPlayer(S.speaker) && S.felt !== S.shown), renders: S.renders, cast: Object.assign({}, S.cast), views: Object.keys(S.figs).reduce((o, id) => { o[id] = S.figs[id].view || 'front'; return o; }, {}) }; },
       shownEmotion: (felt, level, player) => shownEmotion(E, felt, level, player !== false)
     };
   }
