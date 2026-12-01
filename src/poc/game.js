@@ -150,8 +150,18 @@
     else if (state.mode === "dialog") confirmDialog();
   }
   function cycleLang() { state.lang = (level() + 1) % (D.language.maxLevel + 1); if (state.dlg) renderDialog(); }
-  function reset() { location.reload(); }
+  function reset() {
+    Object.assign(state, { mode: "explore", mapId: "school", lang: 0, flags: {}, entered: {}, dlg: null, trans: null, note: null, levelUpPending: false });
+    held.length = 0; $("dialog").hidden = true; $("note").hidden = true; placePlayer(D.maps.school.start);
+  }
+  // optional page hooks (present in the single-file build): start hint, level and restart buttons
+  const hint = $("startHint"), hideHint = () => { if (hint) hint.hidden = true; };
+  const bLang = $("btnLang"), bReset = $("btnReset");
+  if (bLang) bLang.addEventListener("click", cycleLang);
+  if (bReset) bReset.addEventListener("click", reset);
+  $("wrap").addEventListener("pointerdown", hideHint);
   window.addEventListener("keydown", (e) => {
+    if (DIRS[e.code] || ACT.has(e.code)) hideHint();
     if (DIRS[e.code]) { pressDir(DIRS[e.code], e.repeat); e.preventDefault(); }
     else if (ACT.has(e.code)) { if (!e.repeat) pressAct(); e.preventDefault(); }
     else if (e.code === "KeyL" && !e.repeat) cycleLang();
