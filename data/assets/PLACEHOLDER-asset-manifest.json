@@ -3087,6 +3087,5946 @@
    }
   },
   {
+   "id": "companion-cooking",
+   "label": "Companion (Cooking host)",
+   "visibility": "public",
+   "tier": "extended",
+   "outfits": [
+    "default"
+   ],
+   "root": "assets/art/characters/companion-cooking",
+   "slots": [
+    {
+     "id": "dialogue/expr_neutral",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/neutral.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/neutral_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/neutral_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_content",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/content.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/content_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/content_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_curious",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/curious.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/curious_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/curious_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_confused",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/confused.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/confused_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/confused_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_surprised",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/surprised.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/surprised_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/surprised_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_nervous",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/nervous.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/nervous_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/nervous_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_excited",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/excited.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/excited_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/excited_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_joy",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/joy.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/joy_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/joy_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_embarrassed",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/embarrassed.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/embarrassed_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/embarrassed_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_worried",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/worried.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/worried_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/worried_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_sad",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/sad.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/sad_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/sad_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_tired",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/tired.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/tired_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/tired_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_thoughtful",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/thoughtful.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/thoughtful_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/thoughtful_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_determined",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/determined.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/determined_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/determined_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_frustrated",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/frustrated.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/frustrated_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/frustrated_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_angry",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/angry.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/angry_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/angry_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_moved",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/moved.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/moved_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/moved_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_bittersweet",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/bittersweet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_blink",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/bittersweet_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_talk",
+     "path": "assets/art/characters/companion-cooking/dialogue/expr/bittersweet_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/default/body_base",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base",
+     "path": "assets/art/characters/companion-cooking/dialogue/default/body_base.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base_side",
+     "path": "assets/art/characters/companion-cooking/dialogue/default/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/default/hairfront_base",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_base",
+     "path": "assets/art/characters/companion-cooking/dialogue/default/hairfront_base.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_pose_b",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_b",
+     "path": "assets/art/characters/companion-cooking/dialogue/default/body_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_b",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_b",
+     "path": "assets/art/characters/companion-cooking/dialogue/default/hairfront_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/body_pose_c",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_c",
+     "path": "assets/art/characters/companion-cooking/dialogue/default/body_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_c",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_c",
+     "path": "assets/art/characters/companion-cooking/dialogue/default/hairfront_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "battle/default/battle",
+     "group": "battle",
+     "kind": "sheet",
+     "name": "default/battle",
+     "path": "assets/art/characters/companion-cooking/battle/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      128,
+      128
+     ],
+     "frames": 58,
+     "rows": 13,
+     "outfit": "default"
+    },
+    {
+     "id": "field/default/sheet",
+     "group": "field",
+     "kind": "sheet",
+     "name": "default/sheet",
+     "path": "assets/art/characters/companion-cooking/field/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      78,
+      112
+     ],
+     "frames": 60,
+     "outfit": "default"
+    }
+   ],
+   "reserved": [
+    {
+     "group": "battleSkills",
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby, in the hobby_world outfit only for the first version (D-078): battle/hobby_world/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066, D-078); six hobbies named (D-076), abilities per hobby UNCONFIRMED, so no slots are generated yet"
+    },
+    {
+     "group": "cg",
+     "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",
+     "canvas": [
+      1920,
+      1080
+     ]
+    }
+   ],
+   "counts": {
+    "dialoguePNGs": 61,
+    "dialogueRequired": 19,
+    "fieldSheets": 1,
+    "fieldFramesPerSheet": 60,
+    "battleSheets": 1
+   }
+  },
+  {
+   "id": "companion-language-culture",
+   "label": "Companion (Language and Culture Exchange host)",
+   "visibility": "public",
+   "tier": "extended",
+   "outfits": [
+    "default"
+   ],
+   "root": "assets/art/characters/companion-language-culture",
+   "slots": [
+    {
+     "id": "dialogue/expr_neutral",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/neutral.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/neutral_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/neutral_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_content",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/content.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/content_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/content_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_curious",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/curious.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/curious_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/curious_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_confused",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/confused.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/confused_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/confused_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_surprised",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/surprised.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/surprised_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/surprised_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_nervous",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/nervous.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/nervous_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/nervous_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_excited",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/excited.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/excited_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/excited_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_joy",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/joy.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/joy_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/joy_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_embarrassed",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/embarrassed.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/embarrassed_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/embarrassed_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_worried",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/worried.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/worried_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/worried_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_sad",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/sad.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/sad_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/sad_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_tired",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/tired.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/tired_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/tired_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_thoughtful",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/thoughtful.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/thoughtful_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/thoughtful_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_determined",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/determined.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/determined_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/determined_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_frustrated",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/frustrated.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/frustrated_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/frustrated_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_angry",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/angry.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/angry_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/angry_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_moved",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/moved.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/moved_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/moved_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_bittersweet",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/bittersweet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_blink",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/bittersweet_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_talk",
+     "path": "assets/art/characters/companion-language-culture/dialogue/expr/bittersweet_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/default/body_base",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base",
+     "path": "assets/art/characters/companion-language-culture/dialogue/default/body_base.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base_side",
+     "path": "assets/art/characters/companion-language-culture/dialogue/default/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/default/hairfront_base",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_base",
+     "path": "assets/art/characters/companion-language-culture/dialogue/default/hairfront_base.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_pose_b",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_b",
+     "path": "assets/art/characters/companion-language-culture/dialogue/default/body_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_b",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_b",
+     "path": "assets/art/characters/companion-language-culture/dialogue/default/hairfront_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/body_pose_c",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_c",
+     "path": "assets/art/characters/companion-language-culture/dialogue/default/body_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_c",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_c",
+     "path": "assets/art/characters/companion-language-culture/dialogue/default/hairfront_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "battle/default/battle",
+     "group": "battle",
+     "kind": "sheet",
+     "name": "default/battle",
+     "path": "assets/art/characters/companion-language-culture/battle/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      128,
+      128
+     ],
+     "frames": 58,
+     "rows": 13,
+     "outfit": "default"
+    },
+    {
+     "id": "field/default/sheet",
+     "group": "field",
+     "kind": "sheet",
+     "name": "default/sheet",
+     "path": "assets/art/characters/companion-language-culture/field/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      78,
+      112
+     ],
+     "frames": 60,
+     "outfit": "default"
+    }
+   ],
+   "reserved": [
+    {
+     "group": "battleSkills",
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby, in the hobby_world outfit only for the first version (D-078): battle/hobby_world/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066, D-078); six hobbies named (D-076), abilities per hobby UNCONFIRMED, so no slots are generated yet"
+    },
+    {
+     "group": "cg",
+     "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",
+     "canvas": [
+      1920,
+      1080
+     ]
+    }
+   ],
+   "counts": {
+    "dialoguePNGs": 61,
+    "dialogueRequired": 19,
+    "fieldSheets": 1,
+    "fieldFramesPerSheet": 60,
+    "battleSheets": 1
+   }
+  },
+  {
+   "id": "companion-music",
+   "label": "Companion (Music host)",
+   "visibility": "public",
+   "tier": "extended",
+   "outfits": [
+    "default"
+   ],
+   "root": "assets/art/characters/companion-music",
+   "slots": [
+    {
+     "id": "dialogue/expr_neutral",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral",
+     "path": "assets/art/characters/companion-music/dialogue/expr/neutral.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/neutral_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/neutral_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_content",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content",
+     "path": "assets/art/characters/companion-music/dialogue/expr/content.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/content_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/content_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_curious",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious",
+     "path": "assets/art/characters/companion-music/dialogue/expr/curious.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/curious_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/curious_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_confused",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused",
+     "path": "assets/art/characters/companion-music/dialogue/expr/confused.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/confused_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/confused_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_surprised",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised",
+     "path": "assets/art/characters/companion-music/dialogue/expr/surprised.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/surprised_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/surprised_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_nervous",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous",
+     "path": "assets/art/characters/companion-music/dialogue/expr/nervous.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/nervous_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/nervous_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_excited",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited",
+     "path": "assets/art/characters/companion-music/dialogue/expr/excited.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/excited_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/excited_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_joy",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy",
+     "path": "assets/art/characters/companion-music/dialogue/expr/joy.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/joy_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/joy_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_embarrassed",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed",
+     "path": "assets/art/characters/companion-music/dialogue/expr/embarrassed.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/embarrassed_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/embarrassed_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_worried",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried",
+     "path": "assets/art/characters/companion-music/dialogue/expr/worried.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/worried_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/worried_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_sad",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad",
+     "path": "assets/art/characters/companion-music/dialogue/expr/sad.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/sad_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/sad_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_tired",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired",
+     "path": "assets/art/characters/companion-music/dialogue/expr/tired.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/tired_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/tired_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_thoughtful",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful",
+     "path": "assets/art/characters/companion-music/dialogue/expr/thoughtful.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/thoughtful_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/thoughtful_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_determined",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined",
+     "path": "assets/art/characters/companion-music/dialogue/expr/determined.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/determined_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/determined_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_frustrated",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated",
+     "path": "assets/art/characters/companion-music/dialogue/expr/frustrated.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/frustrated_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/frustrated_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_angry",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry",
+     "path": "assets/art/characters/companion-music/dialogue/expr/angry.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/angry_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/angry_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_moved",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved",
+     "path": "assets/art/characters/companion-music/dialogue/expr/moved.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/moved_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/moved_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_bittersweet",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet",
+     "path": "assets/art/characters/companion-music/dialogue/expr/bittersweet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_blink",
+     "path": "assets/art/characters/companion-music/dialogue/expr/bittersweet_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_talk",
+     "path": "assets/art/characters/companion-music/dialogue/expr/bittersweet_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/default/body_base",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base",
+     "path": "assets/art/characters/companion-music/dialogue/default/body_base.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base_side",
+     "path": "assets/art/characters/companion-music/dialogue/default/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/default/hairfront_base",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_base",
+     "path": "assets/art/characters/companion-music/dialogue/default/hairfront_base.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_pose_b",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_b",
+     "path": "assets/art/characters/companion-music/dialogue/default/body_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_b",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_b",
+     "path": "assets/art/characters/companion-music/dialogue/default/hairfront_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/body_pose_c",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_c",
+     "path": "assets/art/characters/companion-music/dialogue/default/body_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_c",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_c",
+     "path": "assets/art/characters/companion-music/dialogue/default/hairfront_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "battle/default/battle",
+     "group": "battle",
+     "kind": "sheet",
+     "name": "default/battle",
+     "path": "assets/art/characters/companion-music/battle/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      128,
+      128
+     ],
+     "frames": 58,
+     "rows": 13,
+     "outfit": "default"
+    },
+    {
+     "id": "field/default/sheet",
+     "group": "field",
+     "kind": "sheet",
+     "name": "default/sheet",
+     "path": "assets/art/characters/companion-music/field/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      78,
+      112
+     ],
+     "frames": 60,
+     "outfit": "default"
+    }
+   ],
+   "reserved": [
+    {
+     "group": "battleSkills",
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby, in the hobby_world outfit only for the first version (D-078): battle/hobby_world/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066, D-078); six hobbies named (D-076), abilities per hobby UNCONFIRMED, so no slots are generated yet"
+    },
+    {
+     "group": "cg",
+     "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",
+     "canvas": [
+      1920,
+      1080
+     ]
+    }
+   ],
+   "counts": {
+    "dialoguePNGs": 61,
+    "dialogueRequired": 19,
+    "fieldSheets": 1,
+    "fieldFramesPerSheet": 60,
+    "battleSheets": 1
+   }
+  },
+  {
+   "id": "companion-athletics",
+   "label": "Companion (Athletics host)",
+   "visibility": "public",
+   "tier": "extended",
+   "outfits": [
+    "default"
+   ],
+   "root": "assets/art/characters/companion-athletics",
+   "slots": [
+    {
+     "id": "dialogue/expr_neutral",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/neutral.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/neutral_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/neutral_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_content",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/content.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/content_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/content_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_curious",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/curious.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/curious_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/curious_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_confused",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/confused.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/confused_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/confused_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_surprised",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/surprised.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/surprised_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/surprised_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_nervous",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/nervous.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/nervous_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/nervous_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_excited",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/excited.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/excited_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/excited_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_joy",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/joy.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/joy_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/joy_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_embarrassed",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/embarrassed.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/embarrassed_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/embarrassed_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_worried",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/worried.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/worried_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/worried_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_sad",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/sad.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/sad_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/sad_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_tired",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/tired.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/tired_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/tired_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_thoughtful",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/thoughtful.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/thoughtful_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/thoughtful_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_determined",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/determined.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/determined_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/determined_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_frustrated",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/frustrated.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/frustrated_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/frustrated_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_angry",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/angry.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/angry_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/angry_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_moved",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/moved.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/moved_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/moved_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_bittersweet",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/bittersweet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_blink",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/bittersweet_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_talk",
+     "path": "assets/art/characters/companion-athletics/dialogue/expr/bittersweet_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/default/body_base",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base",
+     "path": "assets/art/characters/companion-athletics/dialogue/default/body_base.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base_side",
+     "path": "assets/art/characters/companion-athletics/dialogue/default/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/default/hairfront_base",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_base",
+     "path": "assets/art/characters/companion-athletics/dialogue/default/hairfront_base.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_pose_b",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_b",
+     "path": "assets/art/characters/companion-athletics/dialogue/default/body_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_b",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_b",
+     "path": "assets/art/characters/companion-athletics/dialogue/default/hairfront_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/body_pose_c",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_c",
+     "path": "assets/art/characters/companion-athletics/dialogue/default/body_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_c",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_c",
+     "path": "assets/art/characters/companion-athletics/dialogue/default/hairfront_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "battle/default/battle",
+     "group": "battle",
+     "kind": "sheet",
+     "name": "default/battle",
+     "path": "assets/art/characters/companion-athletics/battle/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      128,
+      128
+     ],
+     "frames": 58,
+     "rows": 13,
+     "outfit": "default"
+    },
+    {
+     "id": "field/default/sheet",
+     "group": "field",
+     "kind": "sheet",
+     "name": "default/sheet",
+     "path": "assets/art/characters/companion-athletics/field/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      78,
+      112
+     ],
+     "frames": 60,
+     "outfit": "default"
+    }
+   ],
+   "reserved": [
+    {
+     "group": "battleSkills",
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby, in the hobby_world outfit only for the first version (D-078): battle/hobby_world/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066, D-078); six hobbies named (D-076), abilities per hobby UNCONFIRMED, so no slots are generated yet"
+    },
+    {
+     "group": "cg",
+     "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",
+     "canvas": [
+      1920,
+      1080
+     ]
+    }
+   ],
+   "counts": {
+    "dialoguePNGs": 61,
+    "dialogueRequired": 19,
+    "fieldSheets": 1,
+    "fieldFramesPerSheet": 60,
+    "battleSheets": 1
+   }
+  },
+  {
+   "id": "companion-art",
+   "label": "Companion (Art host)",
+   "visibility": "public",
+   "tier": "extended",
+   "outfits": [
+    "default"
+   ],
+   "root": "assets/art/characters/companion-art",
+   "slots": [
+    {
+     "id": "dialogue/expr_neutral",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral",
+     "path": "assets/art/characters/companion-art/dialogue/expr/neutral.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/neutral_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/neutral_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_content",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content",
+     "path": "assets/art/characters/companion-art/dialogue/expr/content.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/content_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/content_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_curious",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious",
+     "path": "assets/art/characters/companion-art/dialogue/expr/curious.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/curious_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/curious_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_confused",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused",
+     "path": "assets/art/characters/companion-art/dialogue/expr/confused.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/confused_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/confused_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_surprised",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised",
+     "path": "assets/art/characters/companion-art/dialogue/expr/surprised.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/surprised_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/surprised_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_nervous",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous",
+     "path": "assets/art/characters/companion-art/dialogue/expr/nervous.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/nervous_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/nervous_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_excited",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited",
+     "path": "assets/art/characters/companion-art/dialogue/expr/excited.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/excited_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/excited_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_joy",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy",
+     "path": "assets/art/characters/companion-art/dialogue/expr/joy.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/joy_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/joy_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_embarrassed",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed",
+     "path": "assets/art/characters/companion-art/dialogue/expr/embarrassed.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/embarrassed_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/embarrassed_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_worried",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried",
+     "path": "assets/art/characters/companion-art/dialogue/expr/worried.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/worried_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/worried_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_sad",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad",
+     "path": "assets/art/characters/companion-art/dialogue/expr/sad.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/sad_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/sad_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_tired",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired",
+     "path": "assets/art/characters/companion-art/dialogue/expr/tired.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/tired_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/tired_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_thoughtful",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful",
+     "path": "assets/art/characters/companion-art/dialogue/expr/thoughtful.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/thoughtful_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/thoughtful_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_determined",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined",
+     "path": "assets/art/characters/companion-art/dialogue/expr/determined.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/determined_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/determined_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_frustrated",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated",
+     "path": "assets/art/characters/companion-art/dialogue/expr/frustrated.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/frustrated_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/frustrated_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_angry",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry",
+     "path": "assets/art/characters/companion-art/dialogue/expr/angry.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/angry_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/angry_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_moved",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved",
+     "path": "assets/art/characters/companion-art/dialogue/expr/moved.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/moved_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/moved_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_bittersweet",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet",
+     "path": "assets/art/characters/companion-art/dialogue/expr/bittersweet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_blink",
+     "path": "assets/art/characters/companion-art/dialogue/expr/bittersweet_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_talk",
+     "path": "assets/art/characters/companion-art/dialogue/expr/bittersweet_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/default/body_base",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base",
+     "path": "assets/art/characters/companion-art/dialogue/default/body_base.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base_side",
+     "path": "assets/art/characters/companion-art/dialogue/default/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/default/hairfront_base",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_base",
+     "path": "assets/art/characters/companion-art/dialogue/default/hairfront_base.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_pose_b",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_b",
+     "path": "assets/art/characters/companion-art/dialogue/default/body_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_b",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_b",
+     "path": "assets/art/characters/companion-art/dialogue/default/hairfront_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/body_pose_c",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_c",
+     "path": "assets/art/characters/companion-art/dialogue/default/body_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_c",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_c",
+     "path": "assets/art/characters/companion-art/dialogue/default/hairfront_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "battle/default/battle",
+     "group": "battle",
+     "kind": "sheet",
+     "name": "default/battle",
+     "path": "assets/art/characters/companion-art/battle/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      128,
+      128
+     ],
+     "frames": 58,
+     "rows": 13,
+     "outfit": "default"
+    },
+    {
+     "id": "field/default/sheet",
+     "group": "field",
+     "kind": "sheet",
+     "name": "default/sheet",
+     "path": "assets/art/characters/companion-art/field/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      78,
+      112
+     ],
+     "frames": 60,
+     "outfit": "default"
+    }
+   ],
+   "reserved": [
+    {
+     "group": "battleSkills",
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby, in the hobby_world outfit only for the first version (D-078): battle/hobby_world/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066, D-078); six hobbies named (D-076), abilities per hobby UNCONFIRMED, so no slots are generated yet"
+    },
+    {
+     "group": "cg",
+     "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",
+     "canvas": [
+      1920,
+      1080
+     ]
+    }
+   ],
+   "counts": {
+    "dialoguePNGs": 61,
+    "dialogueRequired": 19,
+    "fieldSheets": 1,
+    "fieldFramesPerSheet": 60,
+    "battleSheets": 1
+   }
+  },
+  {
+   "id": "companion-drama",
+   "label": "Companion (Drama host)",
+   "visibility": "public",
+   "tier": "extended",
+   "outfits": [
+    "default"
+   ],
+   "root": "assets/art/characters/companion-drama",
+   "slots": [
+    {
+     "id": "dialogue/expr_neutral",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/neutral.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/neutral_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_neutral_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_neutral_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/neutral_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "neutral"
+    },
+    {
+     "id": "dialogue/expr_content",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/content.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/content_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_content_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_content_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/content_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "content"
+    },
+    {
+     "id": "dialogue/expr_curious",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/curious.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/curious_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_curious_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_curious_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/curious_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "curious"
+    },
+    {
+     "id": "dialogue/expr_confused",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/confused.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/confused_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_confused_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_confused_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/confused_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "confused"
+    },
+    {
+     "id": "dialogue/expr_surprised",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/surprised.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/surprised_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_surprised_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_surprised_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/surprised_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "id": "dialogue/expr_nervous",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/nervous.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/nervous_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_nervous_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_nervous_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/nervous_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "nervous"
+    },
+    {
+     "id": "dialogue/expr_excited",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/excited.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/excited_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_excited_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_excited_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/excited_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "excited"
+    },
+    {
+     "id": "dialogue/expr_joy",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/joy.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/joy_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_joy_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_joy_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/joy_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "joy"
+    },
+    {
+     "id": "dialogue/expr_embarrassed",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/embarrassed.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/embarrassed_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_embarrassed_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_embarrassed_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/embarrassed_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "embarrassed"
+    },
+    {
+     "id": "dialogue/expr_worried",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/worried.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/worried_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_worried_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_worried_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/worried_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "worried"
+    },
+    {
+     "id": "dialogue/expr_sad",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/sad.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/sad_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_sad_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_sad_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/sad_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "sad"
+    },
+    {
+     "id": "dialogue/expr_tired",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/tired.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/tired_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_tired_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_tired_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/tired_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "tired"
+    },
+    {
+     "id": "dialogue/expr_thoughtful",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/thoughtful.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/thoughtful_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_thoughtful_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_thoughtful_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/thoughtful_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "thoughtful"
+    },
+    {
+     "id": "dialogue/expr_determined",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/determined.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/determined_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_determined_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_determined_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/determined_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "determined"
+    },
+    {
+     "id": "dialogue/expr_frustrated",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/frustrated.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/frustrated_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_frustrated_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_frustrated_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/frustrated_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "frustrated"
+    },
+    {
+     "id": "dialogue/expr_angry",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/angry.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/angry_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_angry_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_angry_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/angry_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "angry"
+    },
+    {
+     "id": "dialogue/expr_moved",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/moved.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/moved_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_moved_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_moved_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/moved_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "moved"
+    },
+    {
+     "id": "dialogue/expr_bittersweet",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/bittersweet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_blink",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_blink",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/bittersweet_blink.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/expr_bittersweet_talk",
+     "group": "dialogue",
+     "kind": "expression",
+     "name": "expr_bittersweet_talk",
+     "path": "assets/art/characters/companion-drama/dialogue/expr/bittersweet_talk.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "emotion": "bittersweet"
+    },
+    {
+     "id": "dialogue/default/body_base",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base",
+     "path": "assets/art/characters/companion-drama/dialogue/default/body_base.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_base_side",
+     "path": "assets/art/characters/companion-drama/dialogue/default/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/default/hairfront_base",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_base",
+     "path": "assets/art/characters/companion-drama/dialogue/default/hairfront_base.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/default/body_pose_b",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_b",
+     "path": "assets/art/characters/companion-drama/dialogue/default/body_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_b",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_b",
+     "path": "assets/art/characters/companion-drama/dialogue/default/hairfront_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/default/body_pose_c",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "default/body_pose_c",
+     "path": "assets/art/characters/companion-drama/dialogue/default/body_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "dialogue/default/hairfront_pose_c",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "default/hairfront_pose_c",
+     "path": "assets/art/characters/companion-drama/dialogue/default/hairfront_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "default",
+     "pose": "pose_c"
+    },
+    {
+     "id": "battle/default/battle",
+     "group": "battle",
+     "kind": "sheet",
+     "name": "default/battle",
+     "path": "assets/art/characters/companion-drama/battle/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      128,
+      128
+     ],
+     "frames": 58,
+     "rows": 13,
+     "outfit": "default"
+    },
+    {
+     "id": "field/default/sheet",
+     "group": "field",
+     "kind": "sheet",
+     "name": "default/sheet",
+     "path": "assets/art/characters/companion-drama/field/default/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      78,
+      112
+     ],
+     "frames": 60,
+     "outfit": "default"
+    }
+   ],
+   "reserved": [
+    {
+     "group": "battleSkills",
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby, in the hobby_world outfit only for the first version (D-078): battle/hobby_world/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066, D-078); six hobbies named (D-076), abilities per hobby UNCONFIRMED, so no slots are generated yet"
+    },
+    {
+     "group": "cg",
+     "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",
+     "canvas": [
+      1920,
+      1080
+     ]
+    }
+   ],
+   "counts": {
+    "dialoguePNGs": 61,
+    "dialogueRequired": 19,
+    "fieldSheets": 1,
+    "fieldFramesPerSheet": 60,
+    "battleSheets": 1
+   }
+  },
+  {
    "id": "key-character-template",
    "label": "Key character (template row)",
    "visibility": "public",

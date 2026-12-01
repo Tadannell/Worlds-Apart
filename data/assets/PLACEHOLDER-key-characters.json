@@ -1,5 +1,5 @@
 {
- "_header": "PLACEHOLDER (D-060, D-061). The list of key story characters is UNCONFIRMED: only the two protagonists are known (D-051). 'key-character-template' is a stand-in row so the pipeline can be tested; it is not a character. Owner decides who counts as key. No names, ages or looks are canon. 'battle': whether the character gets a battle sheet; who fights is UNCONFIRMED (protagonists set true per owner scope D-062). Outfits follow the story's settings and seasons (D-066); protagonist outfits are the four approved in D-078 (school_summer, school_winter, street, hobby_world); hobby skill sheets are reserved only for hobby_world.",
+ "_header": "PLACEHOLDER (D-060, D-061). The list of key story characters is UNCONFIRMED: only the two protagonists are known (D-051). 'key-character-template' is a stand-in row so the pipeline can be tested; it is not a character. Owner decides who counts as key; all six world hosts are companions (D-082), listed with name-free ids and a single default outfit until the owner defines them. No names, ages or looks are canon. 'battle': whether the character gets a battle sheet; who fights is UNCONFIRMED (protagonists set true per owner scope D-062). Outfits follow the story's settings and seasons (D-066); protagonist outfits are the four approved in D-078 (school_summer, school_winter, street, hobby_world); hobby skill sheets are reserved only for hobby_world.",
  "characters": [
   {
    "id": "protagonist-m",
@@ -24,6 +24,72 @@
     "school_summer",
     "school_winter",
     "hobby_world"
+   ],
+   "emotions": "all",
+   "tier": "extended",
+   "battle": true
+  },
+  {
+   "id": "companion-cooking",
+   "label": "Companion (Cooking host)",
+   "visibility": "public",
+   "outfits": [
+    "default"
+   ],
+   "emotions": "all",
+   "tier": "extended",
+   "battle": true
+  },
+  {
+   "id": "companion-language-culture",
+   "label": "Companion (Language and Culture Exchange host)",
+   "visibility": "public",
+   "outfits": [
+    "default"
+   ],
+   "emotions": "all",
+   "tier": "extended",
+   "battle": true
+  },
+  {
+   "id": "companion-music",
+   "label": "Companion (Music host)",
+   "visibility": "public",
+   "outfits": [
+    "default"
+   ],
+   "emotions": "all",
+   "tier": "extended",
+   "battle": true
+  },
+  {
+   "id": "companion-athletics",
+   "label": "Companion (Athletics host)",
+   "visibility": "public",
+   "outfits": [
+    "default"
+   ],
+   "emotions": "all",
+   "tier": "extended",
+   "battle": true
+  },
+  {
+   "id": "companion-art",
+   "label": "Companion (Art host)",
+   "visibility": "public",
+   "outfits": [
+    "default"
+   ],
+   "emotions": "all",
+   "tier": "extended",
+   "battle": true
+  },
+  {
+   "id": "companion-drama",
+   "label": "Companion (Drama host)",
+   "visibility": "public",
+   "outfits": [
+    "default"
    ],
    "emotions": "all",
    "tier": "extended",

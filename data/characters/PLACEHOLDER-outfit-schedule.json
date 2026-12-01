@@ -1,8 +1,56 @@
 {
-  "_header": "PLACEHOLDER (D-066). The game switches outfits as the story moves through settings, seasons and so on (owner, D-066). WHICH settings or seasons select WHICH outfits is UNCONFIRMED, so `rules` is intentionally empty. 'street' and 'school' are only the two art-stand-in outfit ids that exist today. Format: see src/portrait/outfit.js.",
+  "_header": "PLACEHOLDER (D-066, D-078, D-080). Rules approved by the owner (D-080): hobby_world inside any world; school_summer at school in the warm season; school_winter at school in the cold season; street everywhere else (the default). State keys: `setting` (hobby_world, school, anything else) and `season` (warm or cold). The calendar must supply `season`; the week where warm turns to cold, and back, is UNCONFIRMED. Format: see src/portrait/outfit.js.",
   "version": 1,
   "characters": {
-    "protagonist-m": { "default": "street", "rules": [] },
-    "protagonist-w": { "default": "street", "rules": [] }
+    "protagonist-m": {
+      "default": "street",
+      "rules": [
+        {
+          "outfit": "hobby_world",
+          "when": {
+            "setting": "hobby_world"
+          }
+        },
+        {
+          "outfit": "school_summer",
+          "when": {
+            "setting": "school",
+            "season": "warm"
+          }
+        },
+        {
+          "outfit": "school_winter",
+          "when": {
+            "setting": "school",
+            "season": "cold"
+          }
+        }
+      ]
+    },
+    "protagonist-w": {
+      "default": "street",
+      "rules": [
+        {
+          "outfit": "hobby_world",
+          "when": {
+            "setting": "hobby_world"
+          }
+        },
+        {
+          "outfit": "school_summer",
+          "when": {
+            "setting": "school",
+            "season": "warm"
+          }
+        },
+        {
+          "outfit": "school_winter",
+          "when": {
+            "setting": "school",
+            "season": "cold"
+          }
+        }
+      ]
+    }
   }
 }

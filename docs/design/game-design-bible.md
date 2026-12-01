@@ -464,12 +464,14 @@ The 2.5D look includes (D-048): a tilted camera with diorama depth; dynamic ligh
 
 ## 22. Hobby Worlds, Layout and Outfits (owner, 2026-12-01)
 
-*D-076, D-078, D-079.*
+*D-076, D-077, D-078, D-079, D-080, D-081, D-082.*
 
 - **The six hobby worlds:** Cooking, Music, Athletics, Art, Language and Culture Exchange, Drama.
 - **Layout:** month 1 settling in (no world); worlds in months 2–3 and 5–8; a summer festival month; the winter finale; relationship and consequence beats in between. The player chooses the order of worlds within each block.
 - **Outfits:** school uniform (summer), school uniform (winter), casual street clothes, and one shared hobby-world outfit. Hobby skills have their own battle poses, in the hobby-world outfit only for now.
-- **Companions:** a few of the students who host worlds join the party (cap 3). Who, and how many, is not decided.
+- **First block:** Language and Culture Exchange and Cooking (D-080); Music, Athletics, Art and Drama fill months 5–8.
+- **Hosts and companions:** each world has a host student with a role (`characters/host-roles.md`, D-081). All six hosts can join the party as companions (D-082); the party holds 3 at a time, so the player swaps them in and out.
+- **Month 1:** arrival, school orientation, and meeting each host (D-080).
 - **Non-combat route:** usually a puzzle that combines language and hobby clues. The finale is never combat.
-- **Not decided:** which hobbies fill which block, who hosts each world, the abilities for each hobby, puzzle types, and when each outfit is worn.
+- **Not decided:** names, looks and history for the hosts, the abilities for each hobby, puzzle types, the week the season turns, and when each companion joins.
 
