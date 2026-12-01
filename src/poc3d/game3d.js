@@ -48,9 +48,9 @@
   function enterNode(id) {
     const d = state.dlg; d.node = id; const n = D.dialogue.nodes[id];
     for (const fx of n.effects || []) if (fx === "acceptInvite" && !state.flags.inviteAccepted) { state.flags.inviteAccepted = true; addLang(D.language.growth.acceptedInvitation); }
-    d.avail = (n.choices || []).filter(choiceAvailable); d.sel = 0; renderDialog();
+    d.avail = (n.choices || []).filter(choiceAvailable); d.sel = 0; d.preview = false; renderDialog();
   }
-  function renderDialog() {
+  function renderDialog(fromMenu) {
     const d = state.dlg, n = D.dialogue.nodes[d.node];
     $("dialog").hidden = false; $("dspeaker").textContent = D.dialogue.speaker;
     $("dtext").innerHTML = n.tokens.map((t) => { const v = tokenView(t); return `<span class="tok ${v.cls}">${v.s}</span>`; }).join("");
@@ -63,17 +63,23 @@
       ul.appendChild(li);
     });
     $("dnext").hidden = !!n.choices;
+    if (window.EWDlgHook) { // dialogue stage (D-059): the NPC speaks each node; moving the choice cursor previews the player's FELT emotion, gated by language level (D-058)
+      if (fromMenu === true) d.preview = true;
+      const sel = d.preview && d.avail.length ? D.dialogue.choices[d.avail[d.sel]] : null;
+      window.EWDlgHook.render(sel ? { who: "player", emo: sel.emo || "neutral", level: level(), mapId: state.mapId } : { who: "npc", emo: n.emo || "neutral", level: level(), mapId: state.mapId });
+    }
   }
   function confirmDialog() {
     const d = state.dlg, n = D.dialogue.nodes[d.node];
     if (n.choices) { enterNode(D.dialogue.choices[d.avail[d.sel]].next); return; }
     $("dialog").hidden = true; state.dlg = null; state.mode = "explore"; addLang(D.language.growth.conversation);
+    if (window.EWDlgHook) window.EWDlgHook.close();
   }
   function menuMove(dir) {
     const d = state.dlg; if (!d || !d.avail.length) return;
     if (dir === "up" || dir === "left") d.sel = (d.sel + d.avail.length - 1) % d.avail.length;
     if (dir === "down" || dir === "right") d.sel = (d.sel + 1) % d.avail.length;
-    renderDialog();
+    renderDialog(true);
   }
   function interact() {
     const p = state.player, m = curMap(), [dx, dy] = DIRV[p.dir], fx = p.x + dx, fy = p.y + dy;
@@ -102,6 +108,14 @@
   function reset() {
     Object.assign(state, { mode: "explore", mapId: "school", lang: 0, flags: {}, entered: {}, dlg: null, trans: null, note: null, levelUpPending: false, worldDirty: true });
     held.length = 0; $("dialog").hidden = true; $("note").hidden = true; placePlayer(D.maps.school.start);
+    if (window.EWDlgHook) window.EWDlgHook.close();
+  }
+  // Planner support (D-083): a snapshot of this game's own state, so the planner's saves cover it.
+  function snapshot() { return { lang: state.lang, flags: JSON.parse(JSON.stringify(state.flags)), entered: JSON.parse(JSON.stringify(state.entered)), mapId: state.mapId }; }
+  function loadSnapshot(s) {
+    state.lang = s.lang || 0; state.flags = s.flags || {}; state.entered = s.entered || {}; state.mapId = maps[s.mapId] ? s.mapId : "school";
+    state.mode = "explore"; state.dlg = null; state.trans = null; $("dialog").hidden = true; held.length = 0; placePlayer(D.maps[state.mapId].start); state.worldDirty = true;
+    if (window.EWDlgHook) window.EWDlgHook.close();
   }
   const hint = $("startHint"), hideHint = () => { if (hint) hint.hidden = true; };
   window.addEventListener("keydown", (e) => {
@@ -441,5 +455,5 @@
   try { initThree(); placePlayer(D.maps.school.start); camTarget.set(10.5, 0, 8); requestAnimationFrame(frame); }
   catch (e) { fail("The 3D view could not start: " + (e && e.message ? e.message : e)); }
 
-  window.__EW3 = { state, level, cycleLang, pressAct, pressDir, releaseDir, setRun: (v) => { state.running = !!v; }, drawCharacter, PAL_PLAYER, PAL_NPC };
+  window.__EW3 = { state, level, cycleLang, snapshot, loadSnapshot, setMode: (m) => { if (state.mode === "explore" || state.mode === "menu") state.mode = m; }, pressAct, pressDir, releaseDir, setRun: (v) => { state.running = !!v; }, drawCharacter, PAL_PLAYER, PAL_NPC };
 })();

@@ -7,6 +7,7 @@
 //   stage.setView(id, 'front'|'side');          // hand-drawn characters only; side falls back to front until that art exists (D-063); say({view}) also works
 //   say({ views: { idA:'side', idB:'side' } }) turns several figures at once (D-065: authors pick side view per scene or line)
 //   stage.setBust(true|false);                  // bust close-up panel for the speaker
+//   opts.hideBox: true skips the stage's own text box (a host page supplies the text); the inner-voice frame still shows
 //   stage.state()                               // for tests: {shown, felt, speaker, innerVoice, ...}
 (function (root) {
   const W = 960, H = 540, FIG_SCALE = 0.46, BUST_SCALE = 0.5, TWEEN = 0.28;
@@ -97,9 +98,9 @@
         g.drawImage(src, f.x, 8, f.canvas.width, f.canvas.height);
       });
       // dialogue box
-      const bx = 150, by = 376, bw = W - 300, bh = 140;
-      g.fillStyle = 'rgba(12,15,32,0.88)'; roundRect(bx, by, bw, bh, 14); g.fill(); g.strokeStyle = 'rgba(190,205,255,0.55)'; g.lineWidth = 2; g.stroke();
-      if (S.speaker) {
+      const bx = 150, by = opts.hideBox ? 292 : 376, bw = W - 300, bh = 140; // with hideBox the host's taller text box sits lower, so the inner-voice frame moves up
+      if (!opts.hideBox) { g.fillStyle = 'rgba(12,15,32,0.88)'; roundRect(bx, by, bw, bh, 14); g.fill(); g.strokeStyle = 'rgba(190,205,255,0.55)'; g.lineWidth = 2; g.stroke(); }
+      if (S.speaker && !opts.hideBox) { // opts.hideBox: the host page draws its own text box (the 2.5D game does)
         g.font = '700 18px system-ui, sans-serif'; g.fillStyle = '#ffd9a0'; g.textBaseline = 'alphabetic'; g.fillText(S.name, bx + 22, by + 32);
         const shown = S.text.slice(0, Math.floor(S.typed)); const lines = wrap(shown, bw - 44, '400 20px system-ui, sans-serif');
         g.font = '400 20px system-ui, sans-serif'; g.fillStyle = '#f2f4ff'; lines.slice(0, 3).forEach((l, i) => g.fillText(l, bx + 22, by + 66 + i * 28));

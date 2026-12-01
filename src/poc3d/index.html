@@ -40,17 +40,20 @@
   #pad .b { width:64px; height:64px; border-radius:50%; font-size:13px; }
   #pad .a { width:84px; height:84px; border-radius:50%; font-size:26px; }
   @media (pointer:coarse) { #pad { display:flex; } }
+  #stageLayer { position:absolute; inset:0; z-index:2; background:#1a1d2b; }
+  #dialog, #note { z-index:4; }
   [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <div id="wrap">
   <canvas id="c"></canvas>
+  <div id="stageLayer" hidden></div>
   <div id="where" class="hud">SCHOOL</div>
   <div id="ph" class="hud">PLACEHOLDER · 2.5D INTERIM</div>
   <div id="debug"><span></span></div>
   <div id="note" hidden></div>
-  <div id="startHint">Arrows / WASD move · Shift (or B) run · Space talk · L language level · R restart</div>
+  <div id="startHint">Arrows / WASD move · Shift (or B) run · Space talk · P planner · L language level · R restart</div>
   <div id="dialog" hidden>
     <div id="dspeaker"></div>
     <div id="dtext"></div>
@@ -75,6 +78,18 @@
 <script src="../../data/language/PLACEHOLDER-poc-language.js"></script>
 <script src="../../data/dialogue/PLACEHOLDER-poc-dialogue.js"></script>
 <script src="../../data/worlds/PLACEHOLDER-poc-maps.js"></script>
+<script src="../../data/calendar/PLACEHOLDER-calendar-layout.js"></script>
+<script src="../../data/worlds/world-roster.js"></script>
+<script src="../../data/enemies/PLACEHOLDER-combat-tuning.js"></script>
+<script src="../../data/characters/PLACEHOLDER-emotions.js"></script>
+<script src="../portrait/rig.js"></script>
+<script src="../../data/characters/PLACEHOLDER-npc-mannequin.js"></script>
+<script src="../portrait/art.js"></script>
+<script src="../portrait/outfit.js"></script>
+<script src="../portrait/stage.js"></script>
+<script src="../proto/systems.js"></script>
 <script src="game3d.js"></script>
+<script src="stage-bridge.js"></script>
+<script src="planner.js"></script>
 </body>
 </html>
