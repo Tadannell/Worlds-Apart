@@ -255,16 +255,19 @@
     });
     quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blurMat); quad.frustumCulled = false; quadScene.add(quad);
     // characters
-    const mk = (pal, h) => {
-      const tex = charTextures(pal), g = new THREE.Group();
-      const geo = new THREE.PlaneGeometry(1.0, h); geo.translate(0, h / 2, 0);
-      const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: tex.down[0], alphaTest: 0.5, side: THREE.DoubleSide }));
+    // Optional external sprite set (D-054): window.__EW_SPRITES = { player: {down:[c,c,c], up, left, right}, npc: {...}, aspect: w/h } of canvases.
+    // The repo ships none (D-053); a private build may inject its own. Without it the PLACEHOLDER drawCharacter art is used.
+    const EXT = window.__EW_SPRITES;
+    const mk = (pal, h, ext) => {
+      const tex = ext ? Object.fromEntries(Object.keys(ext).map((d) => [d, ext[d].map((c) => makeTex(c))])) : charTextures(pal), g = new THREE.Group();
+      const geo = new THREE.PlaneGeometry(ext ? h * EXT.aspect : 1.0, h); geo.translate(0, h / 2, 0);
+      const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial(ext ? { map: tex.down[0], transparent: true, alphaTest: 0.04, side: THREE.DoubleSide } : { map: tex.down[0], alphaTest: 0.5, side: THREE.DoubleSide }));
       mesh.rotation.x = -PITCH * 0.8; mesh.castShadow = false; g.add(mesh);
       const blob = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.95), new THREE.MeshBasicMaterial({ map: makeTex(blobCanvas()), transparent: true, depthWrite: false }));
       blob.rotation.x = -Math.PI / 2; blob.position.y = 0.02; g.add(blob);
       return { group: g, mesh, tex };
     };
-    sprites.player = mk(PAL_PLAYER, 1.46); sprites.npc = mk(PAL_NPC, 1.46);
+    sprites.player = mk(PAL_PLAYER, EXT ? 1.9 : 1.46, EXT && EXT.player); sprites.npc = mk(PAL_NPC, EXT ? 1.9 : 1.46, EXT && EXT.npc);
     const bg = new THREE.PlaneGeometry(0.75, 0.56); bg.translate(0, 0.28, 0);
     sprites.bubble = new THREE.Mesh(bg, new THREE.MeshBasicMaterial({ map: makeTex(bubbleCanvas()), transparent: true, alphaTest: 0.1 }));
     sprites.bubble.rotation.x = -PITCH * 0.8;
