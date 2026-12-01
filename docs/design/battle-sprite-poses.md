@@ -39,7 +39,7 @@ Decided (Bible §7 and D-011, D-012, D-027, D-046): classic-to-moderate JRPG com
 - Enemy sprites (separate list; enemy art is not in this pass).
 
 ## Cost
-58 frames per outfit. Outfits follow the story's settings and seasons (D-066), so the count is open. With the two stand-in outfits (street, school) it is 116 frames per protagonist (232 in all); every further outfit adds 58 per protagonist. Hobby ability sheets multiply as hobbies x abilities x frames x outfits. No time estimate.
+58 frames per outfit. Outfits follow the story's settings and seasons (D-066). With the four approved outfits (D-078: street, school_summer, school_winter, hobby_world) it is 232 frames per protagonist (464 in all). Hobby skill sheets (six hobbies, D-076) exist only for hobby_world in the first version (D-078), so they multiply as 6 hobbies x abilities x frames; abilities and frames are UNCONFIRMED. No time estimate.
 
 ## Questions for the owner
 What are the outfits and which settings or seasons select them? Which hobbies exist and how many abilities does each need? What are the flee chances, and does a failed flee need its own pose?

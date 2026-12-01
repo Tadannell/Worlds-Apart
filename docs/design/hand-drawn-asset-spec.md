@@ -5,7 +5,7 @@ Status: D-060 (key characters use hand-drawn art) and D-062 (first-pass scope) D
 ## Principle
 Key story characters get hand-drawn art. The code-drawn rig (`src/portrait/rig.js`, D-057) is kept only for placeholders, the generic mannequin, tooling and as a stand-in until drawn art arrives. The emotion table and language gating (D-057, D-058) and the dialogue staging (D-059) still apply: drawn art is selected by the same emotion ids.
 
-First pass (D-062): the two protagonists only, Extended tier, two outfits each (street, school). Other key characters are **UNCONFIRMED** (see `open-questions.md`); `data/assets/PLACEHOLDER-key-characters.json` keeps a template row so the pipeline can be tested.
+First pass (D-062): the two protagonists only, Extended tier, four outfits each (D-078: street, school_summer, school_winter, hobby_world). Other key characters are **UNCONFIRMED** (see `open-questions.md`); `data/assets/PLACEHOLDER-key-characters.json` keeps a template row so the pipeline can be tested.
 
 ## Three kinds of art per key character
 | Kind | Used for | Format |
@@ -34,7 +34,7 @@ Tiers
 78x112 frames, directions down, up and side (left is the side view flipped by the engine), animations idle 4, walk 8, run 8 frames. That is 60 frames per outfit, laid out one row per direction and animation, 8 columns. Pixel art rules follow D-054 and D-056: nearest-neighbour, one light from the upper left, 1 px warm rim light, no pure black. Delivered as PNG plus a JSON frame list (Aseprite export works). The prototype already loads sheets of this shape through `window.__EW_SPRITES`.
 
 ## Outfits (D-066)
-The game switches a character's outfit as the story moves through settings, seasons and so on. `street` and `school` are only stand-in ids; the real list is UNCONFIRMED and will grow. `src/portrait/outfit.js` picks the outfit from story state using rules in data (`data/characters/PLACEHOLDER-outfit-schedule.json`, rules empty until you decide them). The chosen id selects the dialogue body layers, the field sheet and the battle sheet.
+The game switches a character's outfit as the story moves through settings, seasons and so on. The four outfit ids are approved in D-078 (`street`, `school_summer`, `school_winter`, `hobby_world`); which setting or season selects each is not yet decided. `src/portrait/outfit.js` picks the outfit from story state using rules in data (`data/characters/PLACEHOLDER-outfit-schedule.json`, rules empty until you decide them). The chosen id selects the dialogue body layers, the field sheet and the battle sheet.
 Cost per outfit, per protagonist: 7 dialogue images (3 bodies, 3 front-hair layers, 1 side view), 60 field frames, 58 battle frames. Expression overlays are shared by every outfit because the head is locked, so they do not multiply. Hobby ability battle sheets multiply further (see `battle-sprite-poses.md`).
 
 ## Stand-ins (D-062)
@@ -49,10 +49,10 @@ Until real art arrives, code-drawn **PLACEHOLDER** layers fill the same slots so
 ## Counts (from the generator)
 | Character | Dialogue PNGs (all) | Required | Field sheets | Frames per sheet |
 |---|---|---|---|---|
-| Protagonist (man), 2 outfits, extended | 68 | 20 | 2 | 60 |
-| Protagonist (woman), 2 outfits, extended | 68 | 20 | 2 | 60 |
+| Protagonist (man), 4 outfits, extended | 82 | 22 | 4 | 60 |
+| Protagonist (woman), 4 outfits, extended | 82 | 22 | 4 | 60 |
 | Template key character, 1 outfit, core | 19 | 19 | 1 | 60 |
-Each protagonist also has 2 battle sheets of 58 frames (proposed).
+Each protagonist also has 4 battle sheets of 58 frames (approved, D-064, D-078).
 Counts only. No time or money estimate has been made.
 
 ## Suggested tools (Recommended, not decided)

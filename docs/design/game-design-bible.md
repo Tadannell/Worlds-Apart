@@ -459,3 +459,17 @@ The school calendar is modeled after the Japan school calendar. For elementary, 
 Visual design follows 2.5D pixel art. It strays from the earlier 16-bit idea. The intent is the same visual mechanics of 2.5D as in the Final Fantasy resonance and the Octopath Traveler series.
 
 The 2.5D look includes (D-048): a tilted camera with diorama depth; dynamic lighting and bloom; tilt-shift depth-of-field blur; and layered parallax. References: Octopath Traveler, plus a specific Final Fantasy game whose title is not yet named.
+
+---
+
+## 22. Hobby Worlds, Layout and Outfits (owner, 2026-12-01)
+
+*D-076, D-078, D-079.*
+
+- **The six hobby worlds:** Cooking, Music, Athletics, Art, Language and Culture Exchange, Drama.
+- **Layout:** month 1 settling in (no world); worlds in months 2–3 and 5–8; a summer festival month; the winter finale; relationship and consequence beats in between. The player chooses the order of worlds within each block.
+- **Outfits:** school uniform (summer), school uniform (winter), casual street clothes, and one shared hobby-world outfit. Hobby skills have their own battle poses, in the hobby-world outfit only for now.
+- **Companions:** a few of the students who host worlds join the party (cap 3). Who, and how many, is not decided.
+- **Non-combat route:** usually a puzzle that combines language and hobby clues. The finale is never combat.
+- **Not decided:** which hobbies fill which block, who hosts each world, the abilities for each hobby, puzzle types, and when each outfit is worn.
+

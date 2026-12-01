@@ -13,7 +13,7 @@ You are producing hand-drawn art for **Exchange Worlds**, a browser 2.5D pixel-a
 Three tiers that must read as one character: flat 2D pixel sprite, lit 2.5D pixel sprite, full anime illustration. Anime-style faces with large glossy eyes. Pixel work: nearest-neighbour, light from the upper left, warm rim light, hue-shifted shadows, no pure black.
 
 ## First-pass scope (D-062)
-Protagonists only (man and woman), Extended tier, two outfits each (street, school). Side-view dialogue art (no back view), flat 2D battle sprites (proposed list in `battle-sprite-poses.md`) and key-moment illustrations (list not yet defined) are also in scope. Code-drawn PLACEHOLDER stand-ins fill every dialogue slot except the side view; there are no battle stand-ins. Replace them slot by slot.
+Protagonists only (man and woman), Extended tier, four outfits each: street, school_summer, school_winter, hobby_world (D-078). Side-view dialogue art (no back view), flat 2D battle sprites (proposed list in `battle-sprite-poses.md`) and key-moment illustrations (list not yet defined) are also in scope. Code-drawn PLACEHOLDER stand-ins fill every dialogue slot except the side view; there are no battle stand-ins. Replace them slot by slot.
 
 ## Outfits and hobby abilities (D-066)
 Outfits change with the story, so expect more than the two stand-in outfits; the owner will supply the list. Each outfit needs its own bodies, front hair, side view, field sheet and battle sheet. Expressions are shared. Hobby ability poses come later, one sheet per hobby and outfit, once hobbies are decided.

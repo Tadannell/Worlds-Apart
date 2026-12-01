@@ -187,8 +187,8 @@
     "fleeMechanic": "Fleeing succeeds by a percentage chance per attempt (owner, D-066). Percentages and modifiers UNCONFIRMED. A visible 'flee failed' reaction pose is proposed but not in this template until the owner confirms."
   },
   "battleSkills": {
-    "status": "IN SCOPE (owner, D-066); hobbies are not all decided, so no slots are generated yet",
-    "plan": "Hobby-specific ability poses go on their own sheets, one per hobby and outfit: battle/<outfit>/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED.",
+    "status": "IN SCOPE (owner, D-066, D-078); six hobbies named (D-076), abilities per hobby UNCONFIRMED, so no slots are generated yet",
+    "plan": "Hobby-specific ability poses go on their own sheets, one per hobby, in the hobby_world outfit only for the first version (D-078): battle/hobby_world/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED.",
     "costNote": "Cost multiplies as hobbies x abilities x frames x outfits."
   },
   "outfits": {

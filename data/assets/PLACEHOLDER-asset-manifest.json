@@ -194,8 +194,8 @@
    "fleeMechanic": "Fleeing succeeds by a percentage chance per attempt (owner, D-066). Percentages and modifiers UNCONFIRMED. A visible 'flee failed' reaction pose is proposed but not in this template until the owner confirms."
   },
   "battleSkills": {
-   "status": "IN SCOPE (owner, D-066); hobbies are not all decided, so no slots are generated yet",
-   "plan": "Hobby-specific ability poses go on their own sheets, one per hobby and outfit: battle/<outfit>/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED.",
+   "status": "IN SCOPE (owner, D-066, D-078); six hobbies named (D-076), abilities per hobby UNCONFIRMED, so no slots are generated yet",
+   "plan": "Hobby-specific ability poses go on their own sheets, one per hobby, in the hobby_world outfit only for the first version (D-078): battle/hobby_world/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED.",
    "costNote": "Cost multiplies as hobbies x abilities x frames x outfits."
   },
   "outfits": {
@@ -231,7 +231,9 @@
    "tier": "extended",
    "outfits": [
     "street",
-    "school"
+    "school_summer",
+    "school_winter",
+    "hobby_world"
    ],
    "root": "<private-art-root>/characters/protagonist-m",
    "slots": [
@@ -1192,11 +1194,11 @@
      "outfit": "street"
     },
     {
-     "id": "dialogue/school/body_base",
+     "id": "dialogue/school_summer/body_base",
      "group": "dialogue",
      "kind": "body",
-     "name": "school/body_base",
-     "path": "<private-art-root>/characters/protagonist-m/dialogue/school/body_base.png",
+     "name": "school_summer/body_base",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_summer/body_base.png",
      "required": true,
      "tier": "core",
      "status": "empty",
@@ -1204,15 +1206,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "base"
     },
     {
-     "id": "dialogue/school/body_base_side",
+     "id": "dialogue/school_summer/body_base_side",
      "group": "dialogue",
      "kind": "body",
-     "name": "school/body_base_side",
-     "path": "<private-art-root>/characters/protagonist-m/dialogue/school/body_base_side.png",
+     "name": "school_summer/body_base_side",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_summer/body_base_side.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -1220,16 +1222,16 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "base",
      "view": "side"
     },
     {
-     "id": "dialogue/school/hairfront_base",
+     "id": "dialogue/school_summer/hairfront_base",
      "group": "dialogue",
      "kind": "hairfront",
-     "name": "school/hairfront_base",
-     "path": "<private-art-root>/characters/protagonist-m/dialogue/school/hairfront_base.png",
+     "name": "school_summer/hairfront_base",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_summer/hairfront_base.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -1237,15 +1239,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "base"
     },
     {
-     "id": "dialogue/school/body_pose_b",
+     "id": "dialogue/school_summer/body_pose_b",
      "group": "dialogue",
      "kind": "body",
-     "name": "school/body_pose_b",
-     "path": "<private-art-root>/characters/protagonist-m/dialogue/school/body_pose_b.png",
+     "name": "school_summer/body_pose_b",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_summer/body_pose_b.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -1253,15 +1255,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "pose_b"
     },
     {
-     "id": "dialogue/school/hairfront_pose_b",
+     "id": "dialogue/school_summer/hairfront_pose_b",
      "group": "dialogue",
      "kind": "hairfront",
-     "name": "school/hairfront_pose_b",
-     "path": "<private-art-root>/characters/protagonist-m/dialogue/school/hairfront_pose_b.png",
+     "name": "school_summer/hairfront_pose_b",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_summer/hairfront_pose_b.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -1269,15 +1271,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "pose_b"
     },
     {
-     "id": "dialogue/school/body_pose_c",
+     "id": "dialogue/school_summer/body_pose_c",
      "group": "dialogue",
      "kind": "body",
-     "name": "school/body_pose_c",
-     "path": "<private-art-root>/characters/protagonist-m/dialogue/school/body_pose_c.png",
+     "name": "school_summer/body_pose_c",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_summer/body_pose_c.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -1285,15 +1287,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "pose_c"
     },
     {
-     "id": "dialogue/school/hairfront_pose_c",
+     "id": "dialogue/school_summer/hairfront_pose_c",
      "group": "dialogue",
      "kind": "hairfront",
-     "name": "school/hairfront_pose_c",
-     "path": "<private-art-root>/characters/protagonist-m/dialogue/school/hairfront_pose_c.png",
+     "name": "school_summer/hairfront_pose_c",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_summer/hairfront_pose_c.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -1301,15 +1303,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "pose_c"
     },
     {
-     "id": "battle/school/battle",
+     "id": "battle/school_summer/battle",
      "group": "battle",
      "kind": "sheet",
-     "name": "school/battle",
-     "path": "<private-art-root>/characters/protagonist-m/battle/school/sheet.png",
+     "name": "school_summer/battle",
+     "path": "<private-art-root>/characters/protagonist-m/battle/school_summer/sheet.png",
      "required": true,
      "tier": "core",
      "status": "empty",
@@ -1319,14 +1321,14 @@
      ],
      "frames": 58,
      "rows": 13,
-     "outfit": "school"
+     "outfit": "school_summer"
     },
     {
-     "id": "field/school/sheet",
+     "id": "field/school_summer/sheet",
      "group": "field",
      "kind": "sheet",
-     "name": "school/sheet",
-     "path": "<private-art-root>/characters/protagonist-m/field/school/sheet.png",
+     "name": "school_summer/sheet",
+     "path": "<private-art-root>/characters/protagonist-m/field/school_summer/sheet.png",
      "required": true,
      "tier": "core",
      "status": "empty",
@@ -1335,14 +1337,306 @@
       112
      ],
      "frames": 60,
-     "outfit": "school"
+     "outfit": "school_summer"
+    },
+    {
+     "id": "dialogue/school_winter/body_base",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school_winter/body_base",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_winter/body_base.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/school_winter/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school_winter/body_base_side",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_winter/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/school_winter/hairfront_base",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "school_winter/hairfront_base",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_winter/hairfront_base.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/school_winter/body_pose_b",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school_winter/body_pose_b",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_winter/body_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/school_winter/hairfront_pose_b",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "school_winter/hairfront_pose_b",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_winter/hairfront_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/school_winter/body_pose_c",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school_winter/body_pose_c",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_winter/body_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "pose_c"
+    },
+    {
+     "id": "dialogue/school_winter/hairfront_pose_c",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "school_winter/hairfront_pose_c",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school_winter/hairfront_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "pose_c"
+    },
+    {
+     "id": "battle/school_winter/battle",
+     "group": "battle",
+     "kind": "sheet",
+     "name": "school_winter/battle",
+     "path": "<private-art-root>/characters/protagonist-m/battle/school_winter/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      128,
+      128
+     ],
+     "frames": 58,
+     "rows": 13,
+     "outfit": "school_winter"
+    },
+    {
+     "id": "field/school_winter/sheet",
+     "group": "field",
+     "kind": "sheet",
+     "name": "school_winter/sheet",
+     "path": "<private-art-root>/characters/protagonist-m/field/school_winter/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      78,
+      112
+     ],
+     "frames": 60,
+     "outfit": "school_winter"
+    },
+    {
+     "id": "dialogue/hobby_world/body_base",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "hobby_world/body_base",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/hobby_world/body_base.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/hobby_world/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "hobby_world/body_base_side",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/hobby_world/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/hobby_world/hairfront_base",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "hobby_world/hairfront_base",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/hobby_world/hairfront_base.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/hobby_world/body_pose_b",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "hobby_world/body_pose_b",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/hobby_world/body_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/hobby_world/hairfront_pose_b",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "hobby_world/hairfront_pose_b",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/hobby_world/hairfront_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/hobby_world/body_pose_c",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "hobby_world/body_pose_c",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/hobby_world/body_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "pose_c"
+    },
+    {
+     "id": "dialogue/hobby_world/hairfront_pose_c",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "hobby_world/hairfront_pose_c",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/hobby_world/hairfront_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "pose_c"
+    },
+    {
+     "id": "battle/hobby_world/battle",
+     "group": "battle",
+     "kind": "sheet",
+     "name": "hobby_world/battle",
+     "path": "<private-art-root>/characters/protagonist-m/battle/hobby_world/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      128,
+      128
+     ],
+     "frames": 58,
+     "rows": 13,
+     "outfit": "hobby_world"
+    },
+    {
+     "id": "field/hobby_world/sheet",
+     "group": "field",
+     "kind": "sheet",
+     "name": "hobby_world/sheet",
+     "path": "<private-art-root>/characters/protagonist-m/field/hobby_world/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      78,
+      112
+     ],
+     "frames": 60,
+     "outfit": "hobby_world"
     }
    ],
    "reserved": [
     {
      "group": "battleSkills",
-     "note": "Hobby-specific ability poses go on their own sheets, one per hobby and outfit: battle/<outfit>/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
-     "status": "IN SCOPE (owner, D-066); hobbies are not all decided, so no slots are generated yet"
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby, in the hobby_world outfit only for the first version (D-078): battle/hobby_world/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066, D-078); six hobbies named (D-076), abilities per hobby UNCONFIRMED, so no slots are generated yet"
     },
     {
      "group": "cg",
@@ -1354,11 +1648,11 @@
     }
    ],
    "counts": {
-    "dialoguePNGs": 68,
-    "dialogueRequired": 20,
-    "fieldSheets": 2,
+    "dialoguePNGs": 82,
+    "dialogueRequired": 22,
+    "fieldSheets": 4,
     "fieldFramesPerSheet": 60,
-    "battleSheets": 2
+    "battleSheets": 4
    }
   },
   {
@@ -1368,7 +1662,9 @@
    "tier": "extended",
    "outfits": [
     "street",
-    "school"
+    "school_summer",
+    "school_winter",
+    "hobby_world"
    ],
    "root": "<private-art-root>/characters/protagonist-w",
    "slots": [
@@ -2329,11 +2625,11 @@
      "outfit": "street"
     },
     {
-     "id": "dialogue/school/body_base",
+     "id": "dialogue/school_summer/body_base",
      "group": "dialogue",
      "kind": "body",
-     "name": "school/body_base",
-     "path": "<private-art-root>/characters/protagonist-w/dialogue/school/body_base.png",
+     "name": "school_summer/body_base",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_summer/body_base.png",
      "required": true,
      "tier": "core",
      "status": "empty",
@@ -2341,15 +2637,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "base"
     },
     {
-     "id": "dialogue/school/body_base_side",
+     "id": "dialogue/school_summer/body_base_side",
      "group": "dialogue",
      "kind": "body",
-     "name": "school/body_base_side",
-     "path": "<private-art-root>/characters/protagonist-w/dialogue/school/body_base_side.png",
+     "name": "school_summer/body_base_side",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_summer/body_base_side.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -2357,16 +2653,16 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "base",
      "view": "side"
     },
     {
-     "id": "dialogue/school/hairfront_base",
+     "id": "dialogue/school_summer/hairfront_base",
      "group": "dialogue",
      "kind": "hairfront",
-     "name": "school/hairfront_base",
-     "path": "<private-art-root>/characters/protagonist-w/dialogue/school/hairfront_base.png",
+     "name": "school_summer/hairfront_base",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_summer/hairfront_base.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -2374,15 +2670,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "base"
     },
     {
-     "id": "dialogue/school/body_pose_b",
+     "id": "dialogue/school_summer/body_pose_b",
      "group": "dialogue",
      "kind": "body",
-     "name": "school/body_pose_b",
-     "path": "<private-art-root>/characters/protagonist-w/dialogue/school/body_pose_b.png",
+     "name": "school_summer/body_pose_b",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_summer/body_pose_b.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -2390,15 +2686,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "pose_b"
     },
     {
-     "id": "dialogue/school/hairfront_pose_b",
+     "id": "dialogue/school_summer/hairfront_pose_b",
      "group": "dialogue",
      "kind": "hairfront",
-     "name": "school/hairfront_pose_b",
-     "path": "<private-art-root>/characters/protagonist-w/dialogue/school/hairfront_pose_b.png",
+     "name": "school_summer/hairfront_pose_b",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_summer/hairfront_pose_b.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -2406,15 +2702,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "pose_b"
     },
     {
-     "id": "dialogue/school/body_pose_c",
+     "id": "dialogue/school_summer/body_pose_c",
      "group": "dialogue",
      "kind": "body",
-     "name": "school/body_pose_c",
-     "path": "<private-art-root>/characters/protagonist-w/dialogue/school/body_pose_c.png",
+     "name": "school_summer/body_pose_c",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_summer/body_pose_c.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -2422,15 +2718,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "pose_c"
     },
     {
-     "id": "dialogue/school/hairfront_pose_c",
+     "id": "dialogue/school_summer/hairfront_pose_c",
      "group": "dialogue",
      "kind": "hairfront",
-     "name": "school/hairfront_pose_c",
-     "path": "<private-art-root>/characters/protagonist-w/dialogue/school/hairfront_pose_c.png",
+     "name": "school_summer/hairfront_pose_c",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_summer/hairfront_pose_c.png",
      "required": false,
      "tier": "extended",
      "status": "empty",
@@ -2438,15 +2734,15 @@
       1024,
       1536
      ],
-     "outfit": "school",
+     "outfit": "school_summer",
      "pose": "pose_c"
     },
     {
-     "id": "battle/school/battle",
+     "id": "battle/school_summer/battle",
      "group": "battle",
      "kind": "sheet",
-     "name": "school/battle",
-     "path": "<private-art-root>/characters/protagonist-w/battle/school/sheet.png",
+     "name": "school_summer/battle",
+     "path": "<private-art-root>/characters/protagonist-w/battle/school_summer/sheet.png",
      "required": true,
      "tier": "core",
      "status": "empty",
@@ -2456,14 +2752,14 @@
      ],
      "frames": 58,
      "rows": 13,
-     "outfit": "school"
+     "outfit": "school_summer"
     },
     {
-     "id": "field/school/sheet",
+     "id": "field/school_summer/sheet",
      "group": "field",
      "kind": "sheet",
-     "name": "school/sheet",
-     "path": "<private-art-root>/characters/protagonist-w/field/school/sheet.png",
+     "name": "school_summer/sheet",
+     "path": "<private-art-root>/characters/protagonist-w/field/school_summer/sheet.png",
      "required": true,
      "tier": "core",
      "status": "empty",
@@ -2472,14 +2768,306 @@
       112
      ],
      "frames": 60,
-     "outfit": "school"
+     "outfit": "school_summer"
+    },
+    {
+     "id": "dialogue/school_winter/body_base",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school_winter/body_base",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_winter/body_base.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/school_winter/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school_winter/body_base_side",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_winter/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/school_winter/hairfront_base",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "school_winter/hairfront_base",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_winter/hairfront_base.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/school_winter/body_pose_b",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school_winter/body_pose_b",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_winter/body_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/school_winter/hairfront_pose_b",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "school_winter/hairfront_pose_b",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_winter/hairfront_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/school_winter/body_pose_c",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school_winter/body_pose_c",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_winter/body_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "pose_c"
+    },
+    {
+     "id": "dialogue/school_winter/hairfront_pose_c",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "school_winter/hairfront_pose_c",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school_winter/hairfront_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school_winter",
+     "pose": "pose_c"
+    },
+    {
+     "id": "battle/school_winter/battle",
+     "group": "battle",
+     "kind": "sheet",
+     "name": "school_winter/battle",
+     "path": "<private-art-root>/characters/protagonist-w/battle/school_winter/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      128,
+      128
+     ],
+     "frames": 58,
+     "rows": 13,
+     "outfit": "school_winter"
+    },
+    {
+     "id": "field/school_winter/sheet",
+     "group": "field",
+     "kind": "sheet",
+     "name": "school_winter/sheet",
+     "path": "<private-art-root>/characters/protagonist-w/field/school_winter/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      78,
+      112
+     ],
+     "frames": 60,
+     "outfit": "school_winter"
+    },
+    {
+     "id": "dialogue/hobby_world/body_base",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "hobby_world/body_base",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/hobby_world/body_base.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/hobby_world/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "hobby_world/body_base_side",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/hobby_world/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/hobby_world/hairfront_base",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "hobby_world/hairfront_base",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/hobby_world/hairfront_base.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "base"
+    },
+    {
+     "id": "dialogue/hobby_world/body_pose_b",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "hobby_world/body_pose_b",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/hobby_world/body_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/hobby_world/hairfront_pose_b",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "hobby_world/hairfront_pose_b",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/hobby_world/hairfront_pose_b.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "pose_b"
+    },
+    {
+     "id": "dialogue/hobby_world/body_pose_c",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "hobby_world/body_pose_c",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/hobby_world/body_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "pose_c"
+    },
+    {
+     "id": "dialogue/hobby_world/hairfront_pose_c",
+     "group": "dialogue",
+     "kind": "hairfront",
+     "name": "hobby_world/hairfront_pose_c",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/hobby_world/hairfront_pose_c.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "hobby_world",
+     "pose": "pose_c"
+    },
+    {
+     "id": "battle/hobby_world/battle",
+     "group": "battle",
+     "kind": "sheet",
+     "name": "hobby_world/battle",
+     "path": "<private-art-root>/characters/protagonist-w/battle/hobby_world/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      128,
+      128
+     ],
+     "frames": 58,
+     "rows": 13,
+     "outfit": "hobby_world"
+    },
+    {
+     "id": "field/hobby_world/sheet",
+     "group": "field",
+     "kind": "sheet",
+     "name": "hobby_world/sheet",
+     "path": "<private-art-root>/characters/protagonist-w/field/hobby_world/sheet.png",
+     "required": true,
+     "tier": "core",
+     "status": "empty",
+     "frame": [
+      78,
+      112
+     ],
+     "frames": 60,
+     "outfit": "hobby_world"
     }
    ],
    "reserved": [
     {
      "group": "battleSkills",
-     "note": "Hobby-specific ability poses go on their own sheets, one per hobby and outfit: battle/<outfit>/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
-     "status": "IN SCOPE (owner, D-066); hobbies are not all decided, so no slots are generated yet"
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby, in the hobby_world outfit only for the first version (D-078): battle/hobby_world/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066, D-078); six hobbies named (D-076), abilities per hobby UNCONFIRMED, so no slots are generated yet"
     },
     {
      "group": "cg",
@@ -2491,11 +3079,11 @@
     }
    ],
    "counts": {
-    "dialoguePNGs": 68,
-    "dialogueRequired": 20,
-    "fieldSheets": 2,
+    "dialoguePNGs": 82,
+    "dialogueRequired": 22,
+    "fieldSheets": 4,
     "fieldFramesPerSheet": 60,
-    "battleSheets": 2
+    "battleSheets": 4
    }
   },
   {
@@ -2814,8 +3402,8 @@
    "reserved": [
     {
      "group": "battleSkills",
-     "note": "Hobby-specific ability poses go on their own sheets, one per hobby and outfit: battle/<outfit>/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
-     "status": "IN SCOPE (owner, D-066); hobbies are not all decided, so no slots are generated yet"
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby, in the hobby_world outfit only for the first version (D-078): battle/hobby_world/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066, D-078); six hobbies named (D-076), abilities per hobby UNCONFIRMED, so no slots are generated yet"
     },
     {
      "group": "cg",
