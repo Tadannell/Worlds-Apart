@@ -79,6 +79,7 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | P-008 | Build | The proof of concept uses **dependency-free HTML5 Canvas + vanilla JS** (package installs unavailable in the build session). Production engine/framework is still undecided | **Approved** (owner, 2026-12-01) |
 | P-009 | Build | PoC scope: **language-limited dialogue + one school area + one portal** to a placeholder hobby space. All PoC content labelled PLACEHOLDER; no real story, characters or art | **Approved** (owner, 2026-12-01) |
 | P-010 | Build | **Babylon.js (WebGL)** is the engine, starting with the next 2.5D prototype. Replaces the Canvas-only approach of P-008 for anything visual; P-009 scope (language-limited dialogue, one school area, one portal) is unchanged in intent | **Approved** (owner, 2026-12-01) |
+| P-011 | Build | **Interim Three.js (r128) 2.5D prototype** in `src/poc3d/`, for viewing the D-047/D-048 look inside this workspace/chat only. **Babylon.js stays the production engine (P-010).** Owner asked for it ("run it as three.js on here while we know Babylon will look better"). Implementation status: **Implemented, rendering unverified** — game logic and shader compile verified headlessly; Three.js could not be loaded here, so the actual 3D image has not been seen by me | **Approved** (owner, 2026-12-01) |
 | P-005 | Art | Establish visual language through a few prototypes before generating any large asset library | Recommended — confirm |
 
 ## Uninterpreted fragments (do NOT expand)
@@ -104,3 +105,4 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | 2026-12-01 | Owner flagged that the PoC art does not match their vision. Confirmed no art style is decided; PoC visuals are placeholders. Visual direction awaiting owner references. |
 | 2026-12-01 | Owner set visual direction: 2.5D pixel art, not 16-bit (D-047); amends D-001. Consequences (WebGL/3D rendering, engine decision, PoC visuals superseded, production cost) logged as open questions. |
 | 2026-12-01 | Owner chose all four 2.5D mechanics (D-048) and Babylon.js as the engine (P-010). FF reference title still to be named. |
+| 2026-12-01 | Owner asked for an interim Three.js version (P-011). Built `src/poc3d/` (tilted camera, lit sprites, bloom, tilt-shift, parallax layers, particles). Verified: logic smoke test with stubbed THREE, GLSL compile in raw WebGL, sprite art preview. NOT verified: actual rendering. Published as artifact "Exchange Worlds 2.5D". |
