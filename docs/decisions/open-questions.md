@@ -14,6 +14,7 @@ When answered: record in `decision-log.md`, amend the relevant document, then mo
 - **Protagonist:** name, gender, appearance not set. Character creator, or does "different protagonists" (§17) mean different growth only?
 - **Stat pairings (§12):** illustrative only; exact mappings/formulas undesigned.
 - **Gift context:** the game is being made for the owner's wife; this is not yet in either source doc. Owner to say whether it should shape tone/content and be recorded as canon.
+- **⚠ Art direction (undecided):** Only "pixel art" and "16-bit JRPG inspiration" (D-001) are set. The proof of concept's look (flat beige floors, slate walls, simple sprites) is a developer stand-in, not a direction; the owner says it does not match their vision. Awaiting the owner's vision and references: look and feel, school vs hobby-world contrast, character proportions and portraits, and anything to avoid. Visual Bible not started.
 - **Visual Bible:** not yet written; only a brief exists. Pixel-art direction beyond "16-bit JRPG inspiration" is undecided.
 - **Content boundaries / audience rating:** "accessible to younger players" and "meaningful to adults" are stated; no explicit content limits recorded.
 

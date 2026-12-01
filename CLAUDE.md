@@ -25,6 +25,9 @@ A compact (10–15 hour) browser-based pixel-art RPG in the style of 16-bit JRPG
 ## Workflow per feature
 Design reference (Bible § + D-###) → acceptance criteria → implementation plan → change → tests/build → owner review → decision-log update.
 
+## Keep the Bible artifact in sync
+The visual "Exchange Worlds Bible" artifact is generated from these docs. After changing the decision log, open questions, Game Design Bible or `docs/00-index.md`, run `python3 tools/build-bible-data.py <output.json>` and republish the artifact's data file. The repo docs are the source of truth; the artifact is a view of them.
+
 ## Where things go
 | Kind | Location |
 |---|---|
@@ -33,3 +36,4 @@ Design reference (Bible § + D-###) → acceptance criteria → implementation p
 | Art / audio / UI assets | `assets/` |
 | Game code | `src/` (engine TBD — see open questions) |
 | Tests | `tests/` |
+| Tools / generators | `tools/` |

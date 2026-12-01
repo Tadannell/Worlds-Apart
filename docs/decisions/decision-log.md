@@ -98,3 +98,4 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | 2026-12-01 | Calendar shown structure-only (D-043); April arrival, Jan–Feb finale (D-044). Tension with D-003 resolved without amending it. D-022 (6–8 worlds) remains a hypothesis; ~10 months fits 6–7 comfortably, 8 is tight. |
 | 2026-12-01 | Owner decided 6 worlds (D-045, supersedes D-022) and two-route bosses / non-combat finale (D-046). PoC approach and scope approved (P-008, P-009). |
 | 2026-12-01 | PoC built and verified in headless browser (`src/poc/`). Implements D-006, D-007, D-009, D-035, D-036, D-038 at placeholder level. |
+| 2026-12-01 | Owner flagged that the PoC art does not match their vision. Confirmed no art style is decided; PoC visuals are placeholders. Visual direction awaiting owner references. |

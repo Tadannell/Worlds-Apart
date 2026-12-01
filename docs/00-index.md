@@ -21,8 +21,8 @@ Each domain folder holds its `starter-prompt.md` (verbatim from the export) so t
 ## Status of each document
 | Document | Status |
 |---|---|
-| Game Design Bible | Rounds 1–6 established; Round 7 open |
-| Visual Bible | Not started |
+| Game Design Bible | Rounds 1–7, calendar, world count and boss routes established; open items remain |
+| Visual Bible | Not started — art style undecided; awaiting owner vision |
 | World Bible | Not started |
 | Character Bible | Not started |
 | Dialogue & Language Bible | Not started |
