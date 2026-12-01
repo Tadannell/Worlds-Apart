@@ -14,7 +14,8 @@
   // ================= game state & logic (same rules as the 2D proof of concept) =================
   const state = {
     mode: "explore", mapId: "school", lang: 0, flags: {}, entered: {}, time: 0,
-    player: { x: 10, y: 9, dir: "up", px: 10, py: 9, moving: false, t: 0, fx: 0, fy: 0, tx: 0, ty: 0 },
+    player: { x: 10, y: 9, dir: "up", px: 10, py: 9, moving: false, t: 0, fx: 0, fy: 0, tx: 0, ty: 0, dur: 0.2, anim: 0, runMode: false },
+    running: false,
     dlg: null, trans: null, note: null, levelUpPending: false, worldDirty: true
   };
   const level = () => Math.min(D.language.maxLevel, Math.floor(state.lang));
@@ -32,7 +33,7 @@
     return !!npcAt(m, x, y);
   }
   const DIRV = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
-  function placePlayer(sp) { const p = state.player; p.x = sp.x; p.y = sp.y; p.dir = sp.dir || "down"; p.px = p.x; p.py = p.y; p.moving = false; }
+  function placePlayer(sp) { const p = state.player; p.x = sp.x; p.y = sp.y; p.dir = sp.dir || "down"; p.px = p.x; p.py = p.y; p.moving = false; p.anim = 0; }
   function addLang(n) { const b = level(); state.lang = Math.min(D.language.maxLevel + 0.999, state.lang + n); if (level() > b) state.levelUpPending = true; }
   function showNote(text, secs) { const el = $("note"); el.textContent = text; el.hidden = false; state.note = { t: secs || 2.6 }; }
 
@@ -110,18 +111,21 @@
     else if (e.code === "KeyL" && !e.repeat) cycleLang();
     else if (e.code === "KeyR" && !e.repeat) reset();
   });
-  window.addEventListener("keyup", (e) => { if (DIRS[e.code]) releaseDir(DIRS[e.code]); });
+  window.addEventListener("keydown", (e) => { if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyB") state.running = true; });
+  window.addEventListener("keyup", (e) => { if (DIRS[e.code]) releaseDir(DIRS[e.code]); if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyB") state.running = false; });
   document.querySelectorAll("#pad [data-dir]").forEach((b) => {
     const d = b.dataset.dir;
     b.addEventListener("pointerdown", (e) => { e.preventDefault(); pressDir(d, false); });
     ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => b.addEventListener(ev, () => releaseDir(d)));
   });
   $("btnA").addEventListener("pointerdown", (e) => { e.preventDefault(); pressAct(); });
+  if ($("btnRun")) { $("btnRun").addEventListener("pointerdown", (e) => { e.preventDefault(); state.running = true; }); ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => $("btnRun").addEventListener(ev, () => { state.running = false; })); }
   wrap.addEventListener("pointerdown", hideHint);
   if ($("btnLang")) $("btnLang").addEventListener("click", cycleLang);
   if ($("btnReset")) $("btnReset").addEventListener("click", reset);
 
-  const MOVE_SECS = 0.16;
+  // Movement timing (tunable; D-056 proposal). Walk and run animation phase advances with distance: STEPS_* = footfalls per tile.
+  const WALK_SECS = 0.2, RUN_SECS = 0.11, STEPS_WALK = 1.0, STEPS_RUN = 0.7;
   function update(dt) {
     state.time += dt;
     if (state.note) { state.note.t -= dt; if (state.note.t <= 0) { $("note").hidden = true; state.note = null; } }
@@ -129,20 +133,21 @@
     if (state.mode !== "explore") return;
     const p = state.player, m = curMap();
     if (p.moving) {
-      p.t += dt / MOVE_SECS; const k = Math.min(1, p.t);
+      p.t += dt / p.dur; p.anim += (dt / p.dur) * (p.runMode ? STEPS_RUN : STEPS_WALK) / 2; const k = Math.min(1, p.t);
       p.px = p.fx + (p.tx - p.fx) * k; p.py = p.fy + (p.ty - p.fy) * k;
       if (p.t >= 1) {
         p.moving = false; p.x = p.tx; p.y = p.ty; p.px = p.x; p.py = p.y;
         const portal = portalAt(m, p.x, p.y);
         if (portal && portalOpen(m, p.x, p.y)) { startTransition(portal); return; }
-      }
-      return;
+        if (!held.length) p.anim = 0;
+      } else return;
     }
     if (state.levelUpPending && !state.note) { state.levelUpPending = false; showNote(D.dialogue.narration.levelUp, 3); }
     if (held.length) {
       const d = held[held.length - 1]; p.dir = d; const [dx, dy] = DIRV[d];
-      if (!blocked(m, p.x + dx, p.y + dy)) { p.moving = true; p.t = 0; p.fx = p.x; p.fy = p.y; p.tx = p.x + dx; p.ty = p.y + dy; }
+      if (!blocked(m, p.x + dx, p.y + dy)) { p.moving = true; p.runMode = state.running; p.dur = p.runMode ? RUN_SECS : WALK_SECS; p.t = 0; p.fx = p.x; p.fy = p.y; p.tx = p.x + dx; p.ty = p.y + dy; }
     }
+    if (!p.moving && !held.length) p.anim = 0;
   }
 
   // ================= pixel sprites (PLACEHOLDER art drawn in code) =================
@@ -258,10 +263,13 @@
     // Optional external sprite set (D-054): window.__EW_SPRITES = { player: {down:[c,c,c], up, left, right}, npc: {...}, aspect: w/h } of canvases.
     // The repo ships none (D-053); a private build may inject its own. Without it the PLACEHOLDER drawCharacter art is used.
     const EXT = window.__EW_SPRITES;
+    // New format (D-056): ext = { idle: {dir:[c]}, walk?: {dir:[8 c]}, run?: {dir:[8 c]} }. Old format: ext = { dir:[c,c,c] }.
+    const toTex = (set) => Object.fromEntries(Object.keys(set).map((d) => [d, set[d].map((c) => makeTex(c))]));
     const mk = (pal, h, ext) => {
-      const tex = ext ? Object.fromEntries(Object.keys(ext).map((d) => [d, ext[d].map((c) => makeTex(c))])) : charTextures(pal), g = new THREE.Group();
+      const tex = ext ? (ext.idle ? Object.assign({ idle: toTex(ext.idle) }, ext.walk ? { walk: toTex(ext.walk), run: toTex(ext.run || ext.walk) } : {}) : toTex(ext)) : charTextures(pal), g = new THREE.Group();
+      const first = ext && ext.idle ? tex.idle.down[0] : tex.down[0];
       const geo = new THREE.PlaneGeometry(ext ? h * EXT.aspect : 1.0, h); geo.translate(0, h / 2, 0);
-      const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial(ext ? { map: tex.down[0], transparent: true, alphaTest: 0.04, side: THREE.DoubleSide } : { map: tex.down[0], alphaTest: 0.5, side: THREE.DoubleSide }));
+      const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial(ext ? { map: first, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide } : { map: first, alphaTest: 0.5, side: THREE.DoubleSide }));
       mesh.rotation.x = -PITCH * 0.8; mesh.castShadow = false; g.add(mesh);
       const blob = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.95), new THREE.MeshBasicMaterial({ map: makeTex(blobCanvas()), transparent: true, depthWrite: false }));
       blob.rotation.x = -Math.PI / 2; blob.position.y = 0.02; g.add(blob);
@@ -372,12 +380,13 @@
     const m = curMap(), p = state.player, magical = m.mood === "magical", t = state.time;
     // sprites
     const ps = sprites.player; ps.group.position.set(p.px + 0.5, 0, p.py + 0.5);
-    ps.mesh.material.map = ps.tex[p.dir][walkFrame()];
+    if (ps.tex.walk) ps.mesh.material.map = (p.moving ? ps.tex[p.runMode ? "run" : "walk"][p.dir][Math.floor((p.anim % 1) * 8) & 7] : ps.tex.idle[p.dir][0]);
+    else ps.mesh.material.map = ps.tex[p.dir][walkFrame()];
     const npc = (m.npcs || [])[0];
     if (npc) {
       const near = Math.abs(p.x - npc.x) + Math.abs(p.y - npc.y) <= 4;
       const nd = near ? (Math.abs(p.x - npc.x) > Math.abs(p.y - npc.y) ? (p.x > npc.x ? "right" : "left") : (p.y > npc.y ? "down" : "up")) : "down";
-      sprites.npc.group.position.set(npc.x + 0.5, 0, npc.y + 0.5); sprites.npc.mesh.material.map = sprites.npc.tex[nd][0];
+      sprites.npc.group.position.set(npc.x + 0.5, 0, npc.y + 0.5); sprites.npc.mesh.material.map = (sprites.npc.tex.idle ? sprites.npc.tex.idle[nd][0] : sprites.npc.tex[nd][0]);
       sprites.bubble.visible = !state.flags.inviteAccepted && state.mode === "explore";
       sprites.bubble.position.set(npc.x + 0.5, 1.5 + Math.sin(t * 4) * 0.05, npc.y + 0.5);
     }
@@ -432,5 +441,5 @@
   try { initThree(); placePlayer(D.maps.school.start); camTarget.set(10.5, 0, 8); requestAnimationFrame(frame); }
   catch (e) { fail("The 3D view could not start: " + (e && e.message ? e.message : e)); }
 
-  window.__EW3 = { state, level, cycleLang, pressAct, pressDir, releaseDir, drawCharacter, PAL_PLAYER, PAL_NPC };
+  window.__EW3 = { state, level, cycleLang, pressAct, pressDir, releaseDir, setRun: (v) => { state.running = !!v; }, drawCharacter, PAL_PLAYER, PAL_NPC };
 })();

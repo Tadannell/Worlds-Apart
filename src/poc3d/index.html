@@ -37,6 +37,7 @@
   #pad .dp { display:grid; grid-template-columns:repeat(3,56px); grid-template-rows:repeat(3,56px); gap:4px; }
   #pad button { background:#1d1a40; color:var(--ink); border:2px solid #4a43a0; border-radius:10px; font:inherit; font-size:20px; }
   #pad button:active { background:#3a3480; }
+  #pad .b { width:64px; height:64px; border-radius:50%; font-size:13px; }
   #pad .a { width:84px; height:84px; border-radius:50%; font-size:26px; }
   @media (pointer:coarse) { #pad { display:flex; } }
   [hidden] { display:none !important; }
@@ -49,7 +50,7 @@
   <div id="ph" class="hud">PLACEHOLDER · 2.5D INTERIM</div>
   <div id="debug"><span></span></div>
   <div id="note" hidden></div>
-  <div id="startHint">Arrows / WASD move · Space talk · L language level · R restart</div>
+  <div id="startHint">Arrows / WASD move · Shift (or B) run · Space talk · L language level · R restart</div>
   <div id="dialog" hidden>
     <div id="dspeaker"></div>
     <div id="dtext"></div>
@@ -65,6 +66,7 @@
     <button data-dir="left">◀</button><span></span><button data-dir="right">▶</button>
     <span></span><button data-dir="down">▼</button><span></span>
   </div>
+  <button class="b" id="btnRun">RUN</button>
   <button class="a" id="btnA">A</button>
 </div>
 
