@@ -7,6 +7,7 @@
 //   const art = EWArt.character({ id, emotions: EW_DATA.emotions, size:[1024,1536], outfit:'street', poseForGesture:{fist:'pose_b'} });
 //   art.set('street/body_base', imageOrCanvas); art.set('expr_joy', img); ...   // slot names as in the manifest
 //   EWArt.render(canvas, art, { from:'neutral', to:'joy', t:0.5, gesture:'wave', blink:0, talk:0, breath:0 }, { mode:'full'|'bust', targetHeight:442 });
+//   S.view: 'front' (default) | 'side' | 'back' -> baked single image, no overlays (how dialogue uses them is UNCONFIRMED)
 //   art.missing()  -> required slots with no image yet
 (function (root) {
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -25,7 +26,7 @@
       while (guard-- > 0) { if (A.images['expr_' + e]) return A.images['expr_' + e]; const d = A.emotions && A.emotions.defs[e]; if (!d || d.fallback === e) break; e = d.fallback; }
       return A.images['expr_neutral'] || null;
     };
-    A.body = (pose) => A.images[A.outfit + '/body_' + pose] || A.images[A.outfit + '/body_base'] || null;
+    A.body = (pose, view) => (view && view !== 'front' ? A.images[A.outfit + '/body_base_' + view] : (A.images[A.outfit + '/body_' + pose] || A.images[A.outfit + '/body_base'])) || null; // side/back are single baked images (D-062)
     A.missing = () => { const m = []; if (!A.body('base')) m.push(A.outfit + '/body_base'); (A.emotions ? A.emotions.order : ['neutral']).forEach((e) => { if (!A.images['expr_' + e]) m.push('expr_' + e); }); return m; };
     return A;
   }
@@ -36,7 +37,7 @@
     const scale = opts.targetHeight ? opts.targetHeight / reg.h : (opts.scale || 1);
     canvas.width = Math.max(1, Math.round(reg.w * scale)); canvas.height = Math.max(1, Math.round(reg.h * scale));
     const c = canvas.getContext('2d'); c.clearRect(0, 0, canvas.width, canvas.height); c.imageSmoothingQuality = 'high';
-    const body = A.body(A.poseFor(S.gesture));
+    const view = S.view && S.view !== 'front' ? S.view : null, body = A.body(A.poseFor(S.gesture), view);
     if (!body) return canvas; // nothing drawn yet: the caller shows its placeholder
     const t = clamp(S.t == null ? 1 : S.t, 0, 1), to = S.to || S.emotion || 'neutral', from = S.from || to;
     const variant = (S.blink || 0) > 0.5 ? '_blink' : (S.talk || 0) > 0.5 ? '_talk' : '';
@@ -44,6 +45,7 @@
     c.save(); c.scale(scale, scale); c.translate(-reg.x, -reg.y);
     c.translate(A.size[0] / 2, A.size[1] - 36); c.scale(1, 1 + (S.breath || 0) * 0.004); c.translate(-A.size[0] / 2, -(A.size[1] - 36 - bob));
     c.drawImage(body, 0, 0);
+    if (view) { c.restore(); return canvas; } // baked view: no expression overlays or front hair
     const pick = (e) => (variant && A.expr(e, variant)) || A.expr(e);
     const a = pick(from), b = pick(to);
     if (a && b && a !== b && t < 1) { c.globalAlpha = 1 - t; c.drawImage(a, 0, 0); c.globalAlpha = t; c.drawImage(b, 0, 0); c.globalAlpha = 1; }

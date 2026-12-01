@@ -286,25 +286,27 @@
     const face = faceGeom(cd).map((q) => [q[0], q[1] + dy]), facePath = build(new Path2D(), face, true);
     // ears
     [-1, 1].forEach((s) => { R.paint(build(new Path2D(), [[CX + s * (f.hw - 4), 172 + dy], [CX + s * (f.hw + 12), 168 + dy], [CX + s * (f.hw + 15), 192 + dy], [CX + s * (f.hw + 2), 208 + dy]], true), sk.b, { shade: sk.s, lw: 3 }); });
-    drawHairLayers(R, cd, cd.hair.back, dy);
-    R.paint(facePath, sk.b, { shade: sk.s, hi: sk.l, sx: -9, sy: -4, lw: 3.6 });
+    const L = G.layer || 'all', wantBody = L === 'all' || L === 'body', wantFace = L === 'all' || L === 'expr', wantFront = L === 'all' || L === 'hairfront';
+    if (wantBody) { drawHairLayers(R, cd, cd.hair.back, dy);
+    R.paint(facePath, sk.b, { shade: sk.s, hi: sk.l, sx: -9, sy: -4, lw: 3.6 }); }
     // soft cast shadow of the fringe on the forehead
-    c.save(); c.clip(facePath); c.globalAlpha = 0.75; (cd.hair.front || []).filter((L) => L.cast).forEach((L) => { const p = build(new Path2D(), L.pts.map((q) => [q[0] + 3, q[1] + dy + 13, q[2]]), true); c.fillStyle = sk.s; c.fill(p); }); c.restore();
+    if (wantBody) { c.save(); c.clip(facePath); c.globalAlpha = 0.75; (cd.hair.front || []).filter((L) => L.cast).forEach((L) => { const p = build(new Path2D(), L.pts.map((q) => [q[0] + 3, q[1] + dy + 13, q[2]]), true); c.fillStyle = sk.s; c.fill(p); }); c.restore(); }
     // blush
-    if (P.blush > 0.02 || f.blush) {
+    if (wantFace && (P.blush > 0.02 || f.blush)) {
       const b = clamp(P.blush + (f.blush || 0), 0, 1.2); c.save(); c.clip(facePath);
       [-1, 1].forEach((s) => { const g = c.createRadialGradient(CX + s * f.eyeGap * 1.05, f.eyeY + 46 + dy, 2, CX + s * f.eyeGap * 1.05, f.eyeY + 46 + dy, 34); g.addColorStop(0, rgba(sk.blush, 0.65 * b)); g.addColorStop(1, rgba(sk.blush, 0)); c.fillStyle = g; c.beginPath(); c.ellipse(CX + s * f.eyeGap * 1.05, f.eyeY + 46 + dy, 36, 22, 0, 0, 7); c.fill(); });
       if (P.blush > 0.6) { c.strokeStyle = rgba('#e0707c', 0.55); c.lineWidth = 2.4; [-1, 1].forEach((s) => [0, 1, 2].forEach((i) => { c.beginPath(); c.moveTo(CX + s * (f.eyeGap * 1.05 + 10 - i * 11), f.eyeY + 40 + dy); c.lineTo(CX + s * (f.eyeGap * 1.05 + 2 - i * 11), f.eyeY + 54 + dy); c.stroke(); })); }
       c.restore();
     }
     const blinkK = G.blink;
-    drawEye(R, cd, P, -1, blinkK); drawEye(R, cd, P, 1, blinkK);
-    drawNose(R, cd, P); drawMouth(R, cd, P);
-    if (P.gloom > 0.05) { c.save(); c.clip(facePath); c.fillStyle = rgba('#4b3a78', 0.34 * P.gloom); [-60, -30, 0, 30, 60].forEach((x) => { c.fillRect(CX + x - 5, 84 + dy, 9, 74 + (Math.abs(x) < 40 ? 22 : 0)); }); c.restore(); }
-    if (P.sweat > 0.05) sweatDrop(R, CX + f.hw * 1.04, 128 + dy, P.sweat);
-    drawHairLayers(R, cd, cd.hair.front, dy);
+    if (wantFace) { drawEye(R, cd, P, -1, blinkK); drawEye(R, cd, P, 1, blinkK); }
+    if (wantBody) drawNose(R, cd, P);
+    if (wantFace) drawMouth(R, cd, P);
+    if (wantFace && P.gloom > 0.05) { c.save(); c.clip(facePath); c.fillStyle = rgba('#4b3a78', 0.34 * P.gloom); [-60, -30, 0, 30, 60].forEach((x) => { c.fillRect(CX + x - 5, 84 + dy, 9, 74 + (Math.abs(x) < 40 ? 22 : 0)); }); c.restore(); }
+    if (wantFace && P.sweat > 0.05) sweatDrop(R, CX + f.hw * 1.04, 128 + dy, P.sweat);
+    if (wantFront) drawHairLayers(R, cd, cd.hair.front, dy);
     // brows are drawn over the fringe (anime convention) so the face never loses its eyebrows
-    drawBrow(R, cd, P, -1, CX - f.eyeGap); drawBrow(R, cd, P, 1, CX + f.eyeGap);
+    if (wantFace) { drawBrow(R, cd, P, -1, CX - f.eyeGap); drawBrow(R, cd, P, 1, CX + f.eyeGap); }
   }
 
   // ---------- main entry ----------
@@ -316,11 +318,14 @@
     canvas.width = Math.round(region.w * scale); canvas.height = Math.round(region.h * scale);
     const R = new Ctx(canvas, scale, region.x, region.y), c = R.c;
     c.clearRect(-9999, -9999, 99999, 99999);
-    const breath = opts.breath || 0, G = { headDy: P.headY + (opts.talk ? -opts.talk * 0 : 0), blink: opts.blink || 0 };
+    // opts.layer = 'body' | 'expr' | 'hairfront' exports ONE registered layer of the hand-drawn art format (hand-drawn-asset-spec.md): head locked, no ground shadow.
+    const layer = opts.layer || 'all'; if (layer !== 'all') { P.tilt = 0; P.headY = 0; P.lean = 0; }
+    const breath = opts.breath || 0, G = { headDy: P.headY + (opts.talk ? -opts.talk * 0 : 0), blink: opts.blink || 0, layer };
     P.mOpen = Math.max(P.mOpen, (opts.talk || 0) * 0.6);
     // ground shadow
-    if (!bust) { const g = c.createRadialGradient(CX, 934, 4, CX, 934, 190); g.addColorStop(0, 'rgba(30,24,60,0.34)'); g.addColorStop(1, 'rgba(30,24,60,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(CX, 934, 190, 30, 0, 0, 7); c.fill(); }
+    if (!bust && layer === 'all') { const g = c.createRadialGradient(CX, 934, 4, CX, 934, 190); g.addColorStop(0, 'rgba(30,24,60,0.34)'); g.addColorStop(1, 'rgba(30,24,60,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(CX, 934, 190, 30, 0, 0, 7); c.fill(); }
     // back hair (long) is drawn inside drawHead; lower body first
+    if (layer === 'expr' || layer === 'hairfront') { drawHead(R, cd, P, G); return canvas; } // face-only layers: no legs, torso or arms
     drawBody(R, cd, P, opts.outfit, () => {
       c.save(); c.translate(CX, 566); c.rotate(P.lean * Math.PI / 180); c.translate(-CX, -566 - breath * 2.4);
       // hair behind the shoulders is part of drawHead(back); draw it first so the torso overlaps it

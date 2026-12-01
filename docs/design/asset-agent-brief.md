@@ -12,9 +12,12 @@ You are producing hand-drawn art for **Exchange Worlds**, a browser 2.5D pixel-a
 ## Style (from D-047, D-048, D-054, D-055, D-056)
 Three tiers that must read as one character: flat 2D pixel sprite, lit 2.5D pixel sprite, full anime illustration. Anime-style faces with large glossy eyes. Pixel work: nearest-neighbour, light from the upper left, warm rim light, hue-shifted shadows, no pure black.
 
+## First-pass scope (D-062)
+Protagonists only (man and woman), Extended tier, two outfits each (street, school). Side and back views, flat 2D battle sprites and key-moment illustrations are in scope later, once their lists exist. Code-drawn PLACEHOLDER stand-ins already fill every slot except side and back views; replace them slot by slot.
+
 ## Deliverables per character
 1. **Dialogue art, Core**: `body_base` per outfit and `expr_<emotion>` for all 18 emotions, on one 1024x1536 transparent canvas, head locked, registered across files.
-2. **Dialogue art, Extended** (when asked): extra poses, `hairfront_<pose>`, `_blink` and `_talk` for each expression.
+2. **Dialogue art, Extended** (requested for the protagonists): `body_pose_b`, `body_pose_c`, `hairfront_<pose>`, `_blink` and `_talk` for each expression, and `body_base_side` and `body_base_back` (single baked images, face drawn in).
 3. **Field sheet** per outfit: 78x112 frames, down/up/side, idle 4, walk 8, run 8, 8 columns, PNG plus JSON.
 4. The layered source files.
 

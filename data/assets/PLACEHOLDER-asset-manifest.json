@@ -31,10 +31,10 @@
     "centerX": 512,
     "feetY": 1500,
     "faceBox": [
-     352,
-     250,
-     320,
-     260
+     392,
+     100,
+     240,
+     330
     ]
    },
    "rules": [
@@ -63,6 +63,13 @@
      "_blink",
      "_talk"
     ]
+   },
+   "views": {
+    "extended": [
+     "side",
+     "back"
+    ],
+    "note": "Side and back views are single baked images (face drawn in, no expression overlays), base pose only, named body_base_side and body_base_back. How dialogue uses them is UNCONFIRMED."
    }
   },
   "field": {
@@ -86,8 +93,8 @@
    "sheetLayout": "rows = direction x animation in order down idle, down walk, down run, up ..., side ...; columns = frames; 8 columns",
    "notes": "Pixel art, nearest-neighbour, one light from the upper left, 1px warm rim light, no pure black (D-054, D-056). Exported as PNG plus a JSON frame list."
   },
-  "flat2d": {
-   "status": "UNCONFIRMED",
+  "battleFlat2d": {
+   "status": "IN SCOPE (owner, D-062); pose list and frame size UNCONFIRMED",
    "note": "Tier 1 flat 2D battle or compact sprites (D-055). Pose list and frame size depend on the combat design, which is not decided. Slot reserved only."
   },
   "cg": {
@@ -95,7 +102,7 @@
     1920,
     1080
    ],
-   "note": "Full-screen key-moment illustrations. Count UNCONFIRMED (depends on story). Slot reserved only."
+   "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only."
   },
   "statusLadder": [
    "empty",
@@ -944,6 +951,40 @@
      "pose": "base"
     },
     {
+     "id": "dialogue/street/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "street/body_base_side",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/street/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "street",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/street/body_base_back",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "street/body_base_back",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/street/body_base_back.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "street",
+     "pose": "base",
+     "view": "back"
+    },
+    {
      "id": "dialogue/street/hairfront_base",
      "group": "dialogue",
      "kind": "hairfront",
@@ -1056,6 +1097,40 @@
      "pose": "base"
     },
     {
+     "id": "dialogue/school/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school/body_base_side",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/school/body_base_back",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school/body_base_back",
+     "path": "<private-art-root>/characters/protagonist-m/dialogue/school/body_base_back.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school",
+     "pose": "base",
+     "view": "back"
+    },
+    {
      "id": "dialogue/school/hairfront_base",
      "group": "dialogue",
      "kind": "hairfront",
@@ -1152,8 +1227,23 @@
      "outfit": "school"
     }
    ],
+   "reserved": [
+    {
+     "group": "battleFlat2d",
+     "note": "Tier 1 flat 2D battle or compact sprites (D-055). Pose list and frame size depend on the combat design, which is not decided. Slot reserved only.",
+     "status": "IN SCOPE (owner, D-062); pose list and frame size UNCONFIRMED"
+    },
+    {
+     "group": "cg",
+     "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",
+     "canvas": [
+      1920,
+      1080
+     ]
+    }
+   ],
    "counts": {
-    "dialoguePNGs": 66,
+    "dialoguePNGs": 70,
     "dialogueRequired": 20,
     "fieldSheets": 2,
     "fieldFramesPerSheet": 60
@@ -1997,6 +2087,40 @@
      "pose": "base"
     },
     {
+     "id": "dialogue/street/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "street/body_base_side",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/street/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "street",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/street/body_base_back",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "street/body_base_back",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/street/body_base_back.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "street",
+     "pose": "base",
+     "view": "back"
+    },
+    {
      "id": "dialogue/street/hairfront_base",
      "group": "dialogue",
      "kind": "hairfront",
@@ -2109,6 +2233,40 @@
      "pose": "base"
     },
     {
+     "id": "dialogue/school/body_base_side",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school/body_base_side",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school/body_base_side.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school",
+     "pose": "base",
+     "view": "side"
+    },
+    {
+     "id": "dialogue/school/body_base_back",
+     "group": "dialogue",
+     "kind": "body",
+     "name": "school/body_base_back",
+     "path": "<private-art-root>/characters/protagonist-w/dialogue/school/body_base_back.png",
+     "required": false,
+     "tier": "extended",
+     "status": "empty",
+     "size": [
+      1024,
+      1536
+     ],
+     "outfit": "school",
+     "pose": "base",
+     "view": "back"
+    },
+    {
      "id": "dialogue/school/hairfront_base",
      "group": "dialogue",
      "kind": "hairfront",
@@ -2205,8 +2363,23 @@
      "outfit": "school"
     }
    ],
+   "reserved": [
+    {
+     "group": "battleFlat2d",
+     "note": "Tier 1 flat 2D battle or compact sprites (D-055). Pose list and frame size depend on the combat design, which is not decided. Slot reserved only.",
+     "status": "IN SCOPE (owner, D-062); pose list and frame size UNCONFIRMED"
+    },
+    {
+     "group": "cg",
+     "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",
+     "canvas": [
+      1920,
+      1080
+     ]
+    }
+   ],
    "counts": {
-    "dialoguePNGs": 66,
+    "dialoguePNGs": 70,
     "dialogueRequired": 20,
     "fieldSheets": 2,
     "fieldFramesPerSheet": 60
@@ -2523,6 +2696,21 @@
      ],
      "frames": 60,
      "outfit": "default"
+    }
+   ],
+   "reserved": [
+    {
+     "group": "battleFlat2d",
+     "note": "Tier 1 flat 2D battle or compact sprites (D-055). Pose list and frame size depend on the combat design, which is not decided. Slot reserved only.",
+     "status": "IN SCOPE (owner, D-062); pose list and frame size UNCONFIRMED"
+    },
+    {
+     "group": "cg",
+     "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",
+     "canvas": [
+      1920,
+      1080
+     ]
     }
    ],
    "counts": {
