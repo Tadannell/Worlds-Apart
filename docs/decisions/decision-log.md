@@ -13,7 +13,7 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 3. Fill *Affects* (which docs, data folders or code need to change).
 4. If it changes an earlier decision, mark the old one `Superseded by D-###` — never delete it.
 
-## Decisions (D-001–033 recovered from Rounds 1–6; D-034–041 decided in Round 7; D-042–044 calendar; all Approved by owner unless marked)
+## Decisions (D-001–033 recovered from Rounds 1–6; D-034–041 decided in Round 7; D-042–046; all Approved by owner unless marked)
 
 | ID | Area | Decision | Bible ref | Status | Affects |
 |---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | D-019 | Calendar | Real school-year calendar (months, weeks, weekends, breaks, holidays, events); time advances via meaningful activities, not minute simulation | 11 | Approved | calendar, architecture |
 | D-020 | Calendar | Each major hobby world ≈ one month; a month offers as many major completable opportunities as it has weeks | 11 | Approved | calendar, world |
 | D-021 | Calendar | Not every month is a new hobby world (festivals, holidays, relationships, development, consequences) | 11 | Approved | calendar, world |
-| D-022 | Calendar | **6–8 major hobby worlds** | 11 | **Hypothesis — not locked** | world, calendar |
+| D-022 | Calendar | **6–8 major hobby worlds** | 11 | Superseded by D-045 | world, calendar |
 | D-023 | Progression | Two interlocking tracks: traditional RPG attributes and thematic attributes; they mirror each other | 12 | Approved | architecture, characters |
 | D-024 | Progression | Thematic systems mostly invisible/natural feedback, not spreadsheet management | 12 | Approved | UI, architecture |
 | D-025 | Progression | Specific pairings (Strength↔Confidence etc.) and formulas | 12 | **Hypothesis — illustrative only** | architecture |
@@ -61,6 +61,8 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | D-042 | Calendar | The school calendar is **modeled after the Japan school calendar**: three terms separated by breaks — first term April to ~July 20; summer break ~40 days (late July–Aug 31); second term early Sept–late Dec; winter break ~10 days (late Dec–early Jan); third term early Jan–mid/late March; spring break ~10 days (late March–early April) | 19 | Approved (owner, 2026-12-01); tension with D-003/D-004 resolved by D-043 | calendar, world, architecture, visual |
 | D-043 | Calendar | The calendar appears in-game as **structure only, nothing named**: three terms and breaks called generically ("First Term" etc.); **no real month names, country name or real holidays** in game content. D-003 stands unchanged | 19 | Approved (owner, 2026-12-01) | calendar, dialogue, visual, UI, data |
 | D-044 | Calendar | The protagonist **arrives in April** (start of first term); the finale falls in **January–February** (1–2 months before the exchange ends, D-030). About 10 playable months including summer and winter breaks | 19 | Approved (owner, 2026-12-01) | calendar, world, architecture |
+| D-045 | Worlds | The game has **6 major hobby worlds** (one month each, D-020), leaving ~4 of the ~10 playable months for festivals, breaks, relationships and consequences | 20 | Approved (owner, 2026-12-01) | world, calendar |
+| D-046 | Combat | Each world's culminating event ("boss") has **two routes**: combat or a non-combat route. The **finale is never combat** | 20 | Approved (owner, 2026-12-01) | world, architecture, enemies |
 
 ## Process decisions (recovered from export §2, §5, §8 — *recommended*, owner to confirm)
 
@@ -72,6 +74,8 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | P-004 | Build | ~~Initial implementation target Lovable; Claude Code later~~ **Superseded by P-006** | Superseded by P-006 |
 | P-006 | Build | The game is built in **Claude Code, not Lovable**. Engine/framework within Claude Code is still undecided | **Approved** (owner, 2026-12-01) |
 | P-007 | Repo | Exchange Worlds lives in its **own dedicated GitHub repo**, kept completely separate from the pocketkakeibo repo | **Approved** (owner, 2026-12-01) |
+| P-008 | Build | The proof of concept uses **dependency-free HTML5 Canvas + vanilla JS** (package installs unavailable in the build session). Production engine/framework is still undecided | **Approved** (owner, 2026-12-01) |
+| P-009 | Build | PoC scope: **language-limited dialogue + one school area + one portal** to a placeholder hobby space. All PoC content labelled PLACEHOLDER; no real story, characters or art | **Approved** (owner, 2026-12-01) |
 | P-005 | Art | Establish visual language through a few prototypes before generating any large asset library | Recommended — confirm |
 
 ## Uninterpreted fragments (do NOT expand)
@@ -92,3 +96,5 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | 2026-12-01 | Round 7 Q41–44 answered (D-038–041); Bible §18 extended. **Round 7 complete.** |
 | 2026-12-01 | Owner specified calendar model (D-042). Flagged tension with D-003/D-004 (unidentified country; no explicit cultural markers). Bible §19 added. |
 | 2026-12-01 | Calendar shown structure-only (D-043); April arrival, Jan–Feb finale (D-044). Tension with D-003 resolved without amending it. D-022 (6–8 worlds) remains a hypothesis; ~10 months fits 6–7 comfortably, 8 is tight. |
+| 2026-12-01 | Owner decided 6 worlds (D-045, supersedes D-022) and two-route bosses / non-combat finale (D-046). PoC approach and scope approved (P-008, P-009). |
+| 2026-12-01 | PoC built and verified in headless browser (`src/poc/`). Implements D-006, D-007, D-009, D-035, D-036, D-038 at placeholder level. |

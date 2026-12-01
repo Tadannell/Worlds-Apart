@@ -9,15 +9,19 @@ When answered: record in `decision-log.md`, amend the relevant document, then mo
 ## B. Gaps and tensions found in reconciliation (2026-12-01)
 
 - **Q31–33 fragments:** recorded answers "C", "D", "Never" exist but the question text and choices are lost. Possible link: Q32 ("odds slim") ↔ Bible §10 poor exchange year. *Inference only — owner to confirm.* See D-FRAG-31..33.
-- **Number of hobby worlds vs ~10 playable months (D-044):** 6–7 worlds leaves 2–3 spare months; 8 leaves ~1. Owner to decide (D-022 still hypothesis). Also: how are weeks/opportunities counted across breaks?
-- **Bosses/culminating events:** are they avoidable? Does the finale involve combat? Not stated.
+- **Month map (D-045):** which of the ~10 months hold the 6 worlds, and what fills the other ~4 (festival, break, relationship, consequence months)? How are weeks/opportunities counted across breaks?
+- **Non-combat boss routes (D-046):** what does a non-combat resolution look like per world? (Design per world; none specified.)
 - **Protagonist:** name, gender, appearance not set. Character creator, or does "different protagonists" (§17) mean different growth only?
 - **Stat pairings (§12):** illustrative only; exact mappings/formulas undesigned.
 - **Gift context:** the game is being made for the owner's wife; this is not yet in either source doc. Owner to say whether it should shape tone/content and be recorded as canon.
 - **Visual Bible:** not yet written; only a brief exists. Pixel-art direction beyond "16-bit JRPG inspiration" is undecided.
 - **Content boundaries / audience rating:** "accessible to younger players" and "meaningful to adults" are stated; no explicit content limits recorded.
 
+- **From the PoC:** (1) Dialogue authoring cost — each line needs per-word `lv` unlock levels and glyph strings (D-035); decide an authoring format/tooling before writing real dialogue. (2) Growth tuning values are placeholders; real language growth design (D-037) is open. (3) Pixel font, UI frame and palette belong to the Visual Bible. (4) Is a non-verbal route needed for *every* scene and puzzle (D-038)? Defines authoring requirements for each world.
+
 ## Resolved
+- **Number of hobby worlds** → D-045 (6)
+- **Bosses / finale and combat** → D-046 (two routes; finale never combat)
 - **Calendar vs unidentified setting** → D-043 (structure only, nothing named)
 - **Exchange start / finale timing** → D-044 (April arrival, Jan–Feb finale)
 - **Q41** Staying limited is a legitimate playthrough → D-038

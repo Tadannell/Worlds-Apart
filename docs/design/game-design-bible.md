@@ -443,3 +443,10 @@ The school calendar is modeled after the Japan school calendar. For elementary, 
 
 **Timeline (D-044):** The protagonist arrives in April, at the start of the first term. The finale falls in January–February, 1–2 months before the exchange would end.
 
+---
+
+## 20. World Count and Culminating Events (owner, 2026-12-01)
+
+- **World count (D-045):** 6 major hobby worlds, one month each (§11), leaving roughly four of the ~10 playable months for festivals, breaks, relationships and consequences.
+- **Culminating events (D-046):** Each world's culminating event ("boss") can be resolved by combat or by a non-combat route. The finale is never combat.
+
