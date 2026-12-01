@@ -6,7 +6,7 @@
 **Note:** `starter-prompt.md` names Lovable. That is superseded by P-006 (build in Claude Code).
 
 ## Approved decisions that apply
-- Platform and tooling: P-006 (Claude Code), P-007 (own repo), P-010 (Babylon.js), D-067 (build on the owner's computer where npm works).
+- Platform and tooling: P-006 (Claude Code), P-007 (own repo), P-010 (Babylon.js), D-067 (build on the owner's computer where npm works), D-071 (TypeScript for core and systems, plain Node tests, Vite as local dev server and bundler; no hosted dev server).
 - Look: D-047, D-048, D-054, D-055, D-056 (2.5D pixel art, lit sprites, bloom, tilt-shift, parallax).
 - Language: D-006, D-007, D-034 to D-038 (permanent progress, display changes with proficiency, per-word unlocks).
 - Calendar: D-019, D-042 to D-044 (real school-year structure, April arrival, January-February finale, structure only).
@@ -62,7 +62,7 @@ Language and culture are part of puzzles alongside hobby knowledge (D-014); a st
 ## Vertical slice plan (P-003, proposed milestones)
 | Milestone | Delivers | Needs from owner |
 |---|---|---|
-| M0 Scaffold | npm project, Babylon installed, dev server, existing tests green | approve tooling (see questions) |
+| M0 Scaffold | npm project, Vite, TypeScript, Babylon installed, dev server at localhost, existing tests green | none (tooling approved, D-071) |
 | M1 Core | state, events, calendar, save/load with autosave, tests | save slots rule |
 | M2 Walk | Babylon 2.5D scene, tile movement, walk/run, camera, one placeholder area | none |
 | M3 Dialogue | line format, language display, portrait stage, felt vs shown | dialogue authoring format |
@@ -75,4 +75,6 @@ Language and culture are part of puzzles alongside hobby knowledge (D-014); a st
 Story, characters, worlds, month map, non-combat boss routes, hobbies, party members, UI frame, pixel font, palette, audio, accessibility options, localization.
 
 ## Open questions
-See `../decisions/open-questions.md`. Tooling needing owner approval: bundler and dev server (Vite is proposed), TypeScript or plain JavaScript (TypeScript proposed for the core and systems), test runner (the existing plain Node tests are proposed to continue).
+See `../decisions/open-questions.md`. Tooling is approved (D-071). Still open: how the finished game is shared. Note that GitHub Pages publishes publicly and private-repo Pages needs a paid plan, and likeness art must never be in the public repo (D-053), so a public build would use placeholder art only.
+
+Testing note: plain Node tests do not run TypeScript directly. The proposal is to compile with Vite/esbuild or run tests against the built output; the first local session should pick the simplest route and log it.

@@ -6,8 +6,8 @@ The cloud workspace cannot install packages or load CDNs, so the Babylon.js engi
 `CLAUDE.md`, `docs/00-index.md`, `docs/design/game-design-bible.md`, `docs/decisions/decision-log.md` (check what is Approved vs Recommended), `docs/decisions/open-questions.md`, then `technical-architecture.md` (a DRAFT, D-070).
 
 ## First session checklist
-1. Confirm with the owner which of these are approved: bundler and dev server (Vite proposed), TypeScript for core and systems (proposed), the folder layout in the architecture draft. Log each as a decision before building on it. Do not mark them approved yourself.
-2. `npm init`, install Babylon.js (P-010). Do not add other frameworks without owner approval.
+1. Tooling is approved (D-071): TypeScript for core and systems, plain Node tests, Vite as the local dev server and bundler. The folder layout and the rest of the architecture draft (D-070) are still Recommended; confirm them with the owner and log the outcome before building on them. Do not mark anything approved yourself.
+2. `npm init`; install Vite, TypeScript and Babylon.js (`@babylonjs/core`) (P-010, D-071). Do not add other frameworks without owner approval. Plain Node tests do not run TypeScript directly: choose the simplest route (test the built output, or a small compile step), and log it.
 3. Run the existing checks: `node tests/emotion-construct.test.js`, `node tests/hand-drawn-art.test.js`. Both must pass.
 4. Port the interim prototype `src/poc3d/` (Three.js, P-011) to Babylon.js: tilted camera, lit sprites, bloom, tilt-shift, parallax (D-047, D-048). Keep `window.__EW_SPRITES` style hooks so private likeness art can be injected without entering the repo (D-053).
 5. Work through milestones M0 to M7 in order. For each: acceptance criteria, implementation plan, change, tests, owner review, decision-log update (workflow in `CLAUDE.md`).
@@ -19,6 +19,9 @@ The cloud workspace cannot install packages or load CDNs, so the Babylon.js engi
 
 ## Rules that matter most
 Never invent canon. Never name a real country or tie the language to a real one (D-003). Likeness art, palettes and photos never enter the repo (D-053). The Game Design Bible outranks everything else. Flag scope growth before adding anything.
+
+## Sharing the game
+How the finished game is shared is undecided (D-071). GitHub Pages is public by default and private-repo Pages needs a paid plan; likeness art must stay out of the public repo (D-053), so any public build uses placeholder art. Do not set up deployment until the owner decides.
 
 ## Known unverified things
 Babylon.js has never been run in this project. The Three.js prototype and the portrait stage have been checked only in headless Chromium, not on real devices.
