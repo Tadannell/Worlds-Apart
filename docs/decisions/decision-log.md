@@ -13,7 +13,7 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 3. Fill *Affects* (which docs, data folders or code need to change).
 4. If it changes an earlier decision, mark the old one `Superseded by D-###` — never delete it.
 
-## Decisions (D-001–033 recovered from Rounds 1–6; D-034–041 decided in Round 7; D-042–047; all Approved by owner unless marked)
+## Decisions (D-001–033 recovered from Rounds 1–6; D-034–041 decided in Round 7; D-042–048; all Approved by owner unless marked)
 
 | ID | Area | Decision | Bible ref | Status | Affects |
 |---|---|---|---|---|---|
@@ -64,6 +64,7 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | D-045 | Worlds | The game has **6 major hobby worlds** (one month each, D-020), leaving ~4 of the ~10 playable months for festivals, breaks, relationships and consequences | 20 | Approved (owner, 2026-12-01) | world, calendar |
 | D-046 | Combat | Each world's culminating event ("boss") has **two routes**: combat or a non-combat route. The **finale is never combat** | 20 | Approved (owner, 2026-12-01) | world, architecture, enemies |
 | D-047 | Art | Visual design follows **2.5D pixel art**, straying from the earlier 16-bit idea. Target: the visual mechanics of 2.5D in the Final Fantasy resonance and the Octopath Traveler series (owner's wording: "same visual mechanics of 2.5D in final fantasy resonance and the octopath traveler series"). Which specific mechanics: not yet defined | 21 | **Approved** (owner, 2026-12-01) — details open | visual, architecture, world, assets, PoC |
+| D-048 | Art | The 2.5D look includes all four mechanics: **tilted camera with diorama depth**, **dynamic lighting and bloom**, **tilt-shift depth-of-field blur**, and **layered parallax** (owner picked all four). Reference: "Octopath Traveler" plus a specific Final Fantasy game (title not yet named) | 21 | **Approved** (owner, 2026-12-01) — FF reference title open | visual, architecture, assets |
 
 ## Process decisions (recovered from export §2, §5, §8 — *recommended*, owner to confirm)
 
@@ -77,6 +78,7 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | P-007 | Repo | Exchange Worlds lives in its **own dedicated GitHub repo**, kept completely separate from the pocketkakeibo repo | **Approved** (owner, 2026-12-01) |
 | P-008 | Build | The proof of concept uses **dependency-free HTML5 Canvas + vanilla JS** (package installs unavailable in the build session). Production engine/framework is still undecided | **Approved** (owner, 2026-12-01) |
 | P-009 | Build | PoC scope: **language-limited dialogue + one school area + one portal** to a placeholder hobby space. All PoC content labelled PLACEHOLDER; no real story, characters or art | **Approved** (owner, 2026-12-01) |
+| P-010 | Build | **Babylon.js (WebGL)** is the engine, starting with the next 2.5D prototype. Replaces the Canvas-only approach of P-008 for anything visual; P-009 scope (language-limited dialogue, one school area, one portal) is unchanged in intent | **Approved** (owner, 2026-12-01) |
 | P-005 | Art | Establish visual language through a few prototypes before generating any large asset library | Recommended — confirm |
 
 ## Uninterpreted fragments (do NOT expand)
@@ -101,3 +103,4 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | 2026-12-01 | PoC built and verified in headless browser (`src/poc/`). Implements D-006, D-007, D-009, D-035, D-036, D-038 at placeholder level. |
 | 2026-12-01 | Owner flagged that the PoC art does not match their vision. Confirmed no art style is decided; PoC visuals are placeholders. Visual direction awaiting owner references. |
 | 2026-12-01 | Owner set visual direction: 2.5D pixel art, not 16-bit (D-047); amends D-001. Consequences (WebGL/3D rendering, engine decision, PoC visuals superseded, production cost) logged as open questions. |
+| 2026-12-01 | Owner chose all four 2.5D mechanics (D-048) and Babylon.js as the engine (P-010). FF reference title still to be named. |

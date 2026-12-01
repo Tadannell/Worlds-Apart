@@ -458,4 +458,4 @@ The school calendar is modeled after the Japan school calendar. For elementary, 
 
 Visual design follows 2.5D pixel art. It strays from the earlier 16-bit idea. The intent is the same visual mechanics of 2.5D as in the Final Fantasy resonance and the Octopath Traveler series.
 
-Which specific mechanics that covers is not yet defined (see open questions).
+The 2.5D look includes (D-048): a tilted camera with diorama depth; dynamic lighting and bloom; tilt-shift depth-of-field blur; and layered parallax. References: Octopath Traveler, plus a specific Final Fantasy game whose title is not yet named.

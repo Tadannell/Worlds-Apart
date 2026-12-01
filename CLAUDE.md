@@ -20,7 +20,7 @@ A compact (10–15 hour) browser-based 2.5D pixel-art RPG (D-047; not 16-bit), a
 - Never identify the protagonist's home country, the destination country, or tie the fictional language to a real language (D-003).
 - The game is built in Claude Code, **not Lovable** (P-006). Ignore Lovable references in `docs/source/` and the `starter-prompt.md` files; they are historical.
 - This repo is separate from every other project (P-007). Never mix in code or files from other repos.
-- Do not choose an engine/framework without owner approval (still undecided).
+- Engine: **Babylon.js (WebGL)**, chosen by the owner (P-010). Do not switch engines or add frameworks without owner approval.
 
 ## Workflow per feature
 Design reference (Bible § + D-###) → acceptance criteria → implementation plan → change → tests/build → owner review → decision-log update.
@@ -34,6 +34,6 @@ The visual "Exchange Worlds Bible" artifact is generated from these docs. After 
 | Original source material (never edit) | `docs/source/` |
 | Authored game content as data (no hard-coding) | `data/<domain>/` |
 | Art / audio / UI assets | `assets/` |
-| Game code | `src/` (engine TBD — see open questions) |
+| Game code | `src/` (Babylon.js, P-010) |
 | Tests | `tests/` |
 | Tools / generators | `tools/` |
