@@ -1,5 +1,5 @@
 {
-  "_header": "Slot template for hand-drawn character art (D-060, D-062 approved by owner; D-061 layout Recommended, not approved). Sizes and counts are proposals. Expanded per character by tools/build-asset-manifest.py.",
+  "_header": "Slot template for hand-drawn character art (D-060, D-062, D-063 approved by owner; D-061 and D-064 layout Recommended, not approved). Sizes and counts are proposals. Expanded per character by tools/build-asset-manifest.py.",
   "version": 1,
   "dialogue": {
     "canvas": [
@@ -45,10 +45,9 @@
     },
     "views": {
       "extended": [
-        "side",
-        "back"
+        "side"
       ],
-      "note": "Side and back views are single baked images (face drawn in, no expression overlays), base pose only, named body_base_side and body_base_back. How dialogue uses them is UNCONFIRMED."
+      "note": "Side view (D-063): one baked image, base pose only, face drawn in, no expression overlays, named body_base_side, drawn facing RIGHT; the stage mirrors it for a figure on the right. No back view for dialogue (D-063)."
     }
   },
   "field": {
@@ -87,7 +86,101 @@
     "approved"
   ],
   "battleFlat2d": {
-    "status": "IN SCOPE (owner, D-062); pose list and frame size UNCONFIRMED",
-    "note": "Tier 1 flat 2D battle or compact sprites (D-055). Pose list and frame size depend on the combat design, which is not decided. Slot reserved only."
+    "status": "Pose list PROPOSED (D-064, Recommended - confirm); frame size and facing are proposals",
+    "frame": [
+      128,
+      128
+    ],
+    "anchors": {
+      "centerX": 64,
+      "feetY": 120
+    },
+    "facing": "left (toward enemies); the engine flips if the party stands on the other side",
+    "columns": 8,
+    "fps": {
+      "default": 10
+    },
+    "poses": [
+      {
+        "id": "ready",
+        "frames": 4,
+        "loop": true,
+        "note": "battle idle"
+      },
+      {
+        "id": "advance",
+        "frames": 4,
+        "loop": true,
+        "note": "step or run toward a target; the return trip is the same frames reversed (no new art)"
+      },
+      {
+        "id": "attack",
+        "frames": 6,
+        "loop": false,
+        "note": "basic action; per-weapon variants UNCONFIRMED"
+      },
+      {
+        "id": "skill",
+        "frames": 6,
+        "loop": false,
+        "note": "ability use, 3 wind-up + 3 release; hobby-specific variants UNCONFIRMED"
+      },
+      {
+        "id": "item",
+        "frames": 4,
+        "loop": false,
+        "note": "use an item"
+      },
+      {
+        "id": "defend",
+        "frames": 3,
+        "loop": false,
+        "note": "brace; last frame is held"
+      },
+      {
+        "id": "hit",
+        "frames": 2,
+        "loop": false,
+        "note": "damage reaction"
+      },
+      {
+        "id": "weak",
+        "frames": 4,
+        "loop": true,
+        "note": "low-health idle"
+      },
+      {
+        "id": "down",
+        "frames": 5,
+        "loop": false,
+        "note": "knocked out; last frame is held"
+      },
+      {
+        "id": "revive",
+        "frames": 4,
+        "loop": false,
+        "note": "getting back up"
+      },
+      {
+        "id": "victory",
+        "frames": 6,
+        "loop": true,
+        "note": "battle won; last 2 frames loop"
+      },
+      {
+        "id": "flee",
+        "frames": 6,
+        "loop": true,
+        "note": "only if escaping a battle is a mechanic (UNCONFIRMED)"
+      },
+      {
+        "id": "entrance",
+        "frames": 4,
+        "loop": false,
+        "note": "optional battle-start pose"
+      }
+    ],
+    "sheetLayout": "one row per pose in the order above, up to 8 columns; 13 rows x 128 px = 1024 x 1664 sheet, 58 frames",
+    "notes": "Flat 2D pixel art, tier 1 (D-055), same shading rules as D-054. Non-combat boss route poses (D-046) are NOT listed: how that route is shown is UNCONFIRMED."
   }
 }

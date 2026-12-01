@@ -4,6 +4,7 @@
 //   const stage = EWStage.create(containerEl, { chars: {id: def}, emotions: EW_DATA.emotions, player: 'protagonist-m', cast: {left:'protagonist-m', right:'npc'} });
 //   stage.setLanguageLevel(0..4);               // D-007 stage; gates what the PLAYER'S face can show (D-006)
 //   stage.say({ speaker:'npc', emo:'curious', text:'...' });
+//   stage.setView(id, 'front'|'side');          // hand-drawn characters only; side falls back to front until that art exists (D-063); say({view}) also works
 //   stage.setBust(true|false);                  // bust close-up panel for the speaker
 //   stage.state()                               // for tests: {shown, felt, speaker, innerVoice, ...}
 (function (root) {
@@ -36,11 +37,11 @@
     function refresh(f, mode, force) {
       // re-render only when the quantised visual state changes (cheap enough for a 2.5D dialogue scene)
       const talkQ = f.talk > 0.66 ? 2 : f.talk > 0.25 ? 1 : 0, breathQ = Math.round(Math.sin(S.time * 1.7) * 2), blinkQ = f.blink > 0.5 ? 1 : f.blink > 0.15 ? 0.5 : 0;
-      const key = [mode, f.from, f.to, Math.round(f.t * 8), talkQ, breathQ, blinkQ].join('|'), slot = mode === 'bust' ? 'bkey' : 'key';
+      const key = [mode, f.view || 'front', f.from, f.to, Math.round(f.t * 8), talkQ, breathQ, blinkQ].join('|'), slot = mode === 'bust' ? 'bkey' : 'key';
       if (!force && f[slot] === key) return; f[slot] = key; S.renders++;
       const cd = chars[f.id], target = mode === 'bust' ? 260 : 442;
       f.empty = !!(cd.art && !cd.art.body('base'));
-      if (cd.art) EWArt.render(mode === 'bust' ? f.bust : f.canvas, cd.art, { from: f.from, to: f.to, t: ease(clamp(f.t, 0, 1)), gesture: E.defs[f.t < 0.5 ? f.from : f.to].gesture, blink: blinkQ, talk: talkQ / 2, breath: breathQ / 2 }, { mode, targetHeight: target }); // hand-drawn PNG layers (D-060)
+      if (cd.art) EWArt.render(mode === 'bust' ? f.bust : f.canvas, cd.art, { from: f.from, to: f.to, t: ease(clamp(f.t, 0, 1)), gesture: E.defs[f.t < 0.5 ? f.from : f.to].gesture, view: f.view, flip: f.side === 'right', blink: blinkQ, talk: talkQ / 2, breath: breathQ / 2 }, { mode, targetHeight: target }); // hand-drawn PNG layers (D-060)
       else EWPortrait.render(mode === 'bust' ? f.bust : f.canvas, cd, pose(f), { mode, outfit: (opts.outfits || {})[f.id], scale: mode === 'bust' ? BUST_SCALE : FIG_SCALE, breath: breathQ / 2, blink: blinkQ, talk: talkQ / 2 });
     }
 
@@ -55,7 +56,9 @@
       S.shown = shownEmotion(E, S.felt, S.level, isPlayer(line.speaker));
       Object.keys(S.figs).forEach((id) => { if (id !== line.speaker) setEmotion(id, S.figs[id].to); });
       setEmotion(line.speaker, S.shown);
+      if (line.view !== undefined) setView(line.speaker, line.view);
     }
+    function setView(id, v) { const f = S.figs[id]; if (f) { f.view = v === 'side' ? 'side' : 'front'; f.key = f.bkey = ''; } }
     function setLanguageLevel(n) { S.level = clamp(n | 0, 0, E.levels - 1); if (S.speaker && isPlayer(S.speaker)) S.shown = shownEmotion(E, S.felt, S.level, true), setEmotion(S.speaker, S.shown); }
     function setCast(c) { S.cast = Object.assign(S.cast, c); sync(); }
     function setBust(v) { S.bust = !!v; }
@@ -133,7 +136,7 @@
     }
     sync(); raf = requestAnimationFrame(frame);
     return {
-      canvas: cv, say, setLanguageLevel, setCast, setBust,
+      canvas: cv, say, setLanguageLevel, setCast, setBust, setView,
       invalidate() { Object.keys(S.figs).forEach((id) => { S.figs[id].key = ''; S.figs[id].bkey = ''; S.figs[id].ivKey = ''; }); },
       destroy() { running = false; cancelAnimationFrame(raf); cv.remove(); },
       state() { return { speaker: S.speaker, felt: S.felt, shown: S.shown, level: S.level, innerVoice: !!(S.speaker && isPlayer(S.speaker) && S.felt !== S.shown), renders: S.renders, cast: Object.assign({}, S.cast) }; },

@@ -30,10 +30,12 @@ for ch in chars:
                         add('dialogue', 'body', '%s/body_base_%s' % (o, v), '%s/dialogue/%s/body_base_%s.png' % (base, o, v), False, size=D['canvas'], outfit=o, pose='base', view=v)
                 add('dialogue', 'hairfront', '%s/hairfront_%s' % (o, p), '%s/dialogue/%s/hairfront_%s.png' % (base, o, p), False, size=D['canvas'], outfit=o, pose=p)
         frames = sum(F['animations'].values()) * len(F['directions'])
+        if ch.get('battle'):
+            B = tpl['battleFlat2d']; rows = len(B['poses']); add('battle', 'sheet', '%s/battle' % o, '%s/battle/%s/sheet.png' % (base, o), True, frame=B['frame'], frames=sum(q['frames'] for q in B['poses']), rows=rows, outfit=o)
         add('field', 'sheet', '%s/sheet' % o, '%s/field/%s/sheet.png' % (base, o), True, frame=F['frame'], frames=frames, outfit=o)
-    reserved = [dict(group='battleFlat2d', note=tpl['battleFlat2d']['note'], status=tpl['battleFlat2d']['status']), dict(group='cg', note=tpl['cg']['note'], canvas=tpl['cg']['canvas'])]
+    reserved = [dict(group='cg', note=tpl['cg']['note'], canvas=tpl['cg']['canvas'])]
     c = dict(id=ch['id'], label=ch['label'], visibility=ch['visibility'], tier=tier, outfits=ch['outfits'], root=base, slots=slots, reserved=reserved)
-    c['counts'] = {'dialoguePNGs': sum(1 for s in slots if s['group'] == 'dialogue'), 'dialogueRequired': sum(1 for s in slots if s['group'] == 'dialogue' and s['required']), 'fieldSheets': sum(1 for s in slots if s['group'] == 'field'), 'fieldFramesPerSheet': frames}
+    c['counts'] = {'dialoguePNGs': sum(1 for s in slots if s['group'] == 'dialogue'), 'dialogueRequired': sum(1 for s in slots if s['group'] == 'dialogue' and s['required']), 'fieldSheets': sum(1 for s in slots if s['group'] == 'field'), 'fieldFramesPerSheet': frames, 'battleSheets': sum(1 for s in slots if s['group'] == 'battle')}
     out['characters'].append(c); total[ch['id']] = c['counts']
 dest = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root / 'data/assets/PLACEHOLDER-asset-manifest.json'
 dest.write_text(json.dumps(out, indent=1)); print(dest); [print(k, v) for k, v in total.items()]

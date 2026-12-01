@@ -13,13 +13,14 @@ You are producing hand-drawn art for **Exchange Worlds**, a browser 2.5D pixel-a
 Three tiers that must read as one character: flat 2D pixel sprite, lit 2.5D pixel sprite, full anime illustration. Anime-style faces with large glossy eyes. Pixel work: nearest-neighbour, light from the upper left, warm rim light, hue-shifted shadows, no pure black.
 
 ## First-pass scope (D-062)
-Protagonists only (man and woman), Extended tier, two outfits each (street, school). Side and back views, flat 2D battle sprites and key-moment illustrations are in scope later, once their lists exist. Code-drawn PLACEHOLDER stand-ins already fill every slot except side and back views; replace them slot by slot.
+Protagonists only (man and woman), Extended tier, two outfits each (street, school). Side-view dialogue art (no back view), flat 2D battle sprites (proposed list in `battle-sprite-poses.md`) and key-moment illustrations (list not yet defined) are also in scope. Code-drawn PLACEHOLDER stand-ins fill every dialogue slot except the side view; there are no battle stand-ins. Replace them slot by slot.
 
 ## Deliverables per character
 1. **Dialogue art, Core**: `body_base` per outfit and `expr_<emotion>` for all 18 emotions, on one 1024x1536 transparent canvas, head locked, registered across files.
-2. **Dialogue art, Extended** (requested for the protagonists): `body_pose_b`, `body_pose_c`, `hairfront_<pose>`, `_blink` and `_talk` for each expression, and `body_base_side` and `body_base_back` (single baked images, face drawn in).
-3. **Field sheet** per outfit: 78x112 frames, down/up/side, idle 4, walk 8, run 8, 8 columns, PNG plus JSON.
-4. The layered source files.
+2. **Dialogue art, Extended** (requested for the protagonists): `body_pose_b`, `body_pose_c`, `hairfront_<pose>`, `_blink` and `_talk` for each expression, and `body_base_side` (one baked image facing right, face drawn in; no back view).
+3. **Battle sheet** per outfit (when asked): 128x128 frames, 13 poses, drawn facing left, 1024 x 1664 PNG plus JSON; see `battle-sprite-poses.md`.
+4. **Field sheet** per outfit: 78x112 frames, down/up/side, idle 4, walk 8, run 8, 8 columns, PNG plus JSON.
+5. The layered source files.
 
 ## Emotion ids and what each should look like
 neutral, content, curious, confused, surprised, nervous, excited, joy, embarrassed, worried, sad, tired, thoughtful, determined, frustrated, angry, moved, bittersweet. A reference sheet from the code-drawn rig is available from the owner (private). Each id keeps its meaning even if the drawing is quite different.

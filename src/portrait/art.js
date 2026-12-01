@@ -7,7 +7,7 @@
 //   const art = EWArt.character({ id, emotions: EW_DATA.emotions, size:[1024,1536], outfit:'street', poseForGesture:{fist:'pose_b'} });
 //   art.set('street/body_base', imageOrCanvas); art.set('expr_joy', img); ...   // slot names as in the manifest
 //   EWArt.render(canvas, art, { from:'neutral', to:'joy', t:0.5, gesture:'wave', blink:0, talk:0, breath:0 }, { mode:'full'|'bust', targetHeight:442 });
-//   S.view: 'front' (default) | 'side' | 'back' -> baked single image, no overlays (how dialogue uses them is UNCONFIRMED)
+//   S.view: 'front' (default) | 'side' -> baked single image drawn facing right, no overlays; S.flip mirrors it (D-063). No back view for dialogue.
 //   art.missing()  -> required slots with no image yet
 (function (root) {
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -37,12 +37,14 @@
     const scale = opts.targetHeight ? opts.targetHeight / reg.h : (opts.scale || 1);
     canvas.width = Math.max(1, Math.round(reg.w * scale)); canvas.height = Math.max(1, Math.round(reg.h * scale));
     const c = canvas.getContext('2d'); c.clearRect(0, 0, canvas.width, canvas.height); c.imageSmoothingQuality = 'high';
-    const view = S.view && S.view !== 'front' ? S.view : null, body = A.body(A.poseFor(S.gesture), view);
+    // side view (D-063): a baked image drawn facing right; S.flip mirrors it. If it has not been delivered yet, fall back to the front view.
+    let view = S.view && S.view !== 'front' ? S.view : null; if (view && !A.body('base', view)) view = null;
+    const body = A.body(A.poseFor(S.gesture), view), flip = !!(view && S.flip);
     if (!body) return canvas; // nothing drawn yet: the caller shows its placeholder
     const t = clamp(S.t == null ? 1 : S.t, 0, 1), to = S.to || S.emotion || 'neutral', from = S.from || to;
     const variant = (S.blink || 0) > 0.5 ? '_blink' : (S.talk || 0) > 0.5 ? '_talk' : '';
     const bob = !A.expr(to, '_talk') && (S.talk || 0) > 0.5 ? 2 : 0; // no drawn talk frame: a 2px head-bob instead of a mouth flap
-    c.save(); c.scale(scale, scale); c.translate(-reg.x, -reg.y);
+    c.save(); if (flip) { c.translate(canvas.width, 0); c.scale(-1, 1); } c.scale(scale, scale); c.translate(-reg.x, -reg.y);
     c.translate(A.size[0] / 2, A.size[1] - 36); c.scale(1, 1 + (S.breath || 0) * 0.004); c.translate(-A.size[0] / 2, -(A.size[1] - 36 - bob));
     c.drawImage(body, 0, 0);
     if (view) { c.restore(); return canvas; } // baked view: no expression overlays or front hair
