@@ -1,0 +1,94 @@
+# Decision Log
+
+Every choice on story, gameplay, visual design, language, architecture and process gets a row here **before** it is built on.
+
+**Status ladder** (from the operating handoff §5.4): Proposed → Designed → Approved → Implemented → Tested → Verified in running build.
+**Rule:** Only the owner moves a decision to *Approved*. Claude/Claude Code may propose; neither may promote their own proposal.
+**Hypothesis** = discussed but explicitly not locked.
+**Bible ref** = section number in `../design/game-design-bible.md`.
+
+## How to add an entry
+1. Next free ID (`D-###`).
+2. One row, owner's wording where possible.
+3. Fill *Affects* (which docs, data folders or code need to change).
+4. If it changes an earlier decision, mark the old one `Superseded by D-###` — never delete it.
+
+## Decisions (D-001–033 recovered from Rounds 1–6; D-034–041 decided in Round 7; D-042–044 calendar; all Approved by owner unless marked)
+
+| ID | Area | Decision | Bible ref | Status | Affects |
+|---|---|---|---|---|---|
+| D-001 | Scope | Compact browser-based RPG inspired by classic 16-bit Japanese RPGs; pixel art; 10–15 hours maximum | 0 | Approved | all |
+| D-002 | Premise | Protagonist is a high-school exchange student who *voluntarily* leaves home | 0, 3 | Approved | story, characters |
+| D-003 | Setting | Home country, destination country and local language are never identified; language not tied to a real-world language | 2 | Approved | world, language, visual |
+| D-004 | Setting | Subtle indications the setting differs from the protagonist's home; avoid explicit cultural markers; no stereotypes; no culture declared morally superior | 2, 10 | Approved | world, language, visual, dialogue |
+| D-005 | Tone | Whimsical but surprisingly deep; fun for young players, resonant for adults; character-driven; never preachy | 1 | Approved | all |
+| D-006 | Protagonist | Starts quiet, language-limited, culturally uncertain, excited, willing; expression grows with language/confidence; not a conventional silent protagonist | 3 | Approved | characters, language, dialogue |
+| D-007 | Language | Language progression is both presentation and mechanic: unfamiliar → recognizable words → simple phrases → conversational → complex. Affects dialogue choices, expression, relationships, puzzles, jokes, arguments, internal monologue | 4 | Approved | language, dialogue, puzzles |
+| D-008 | Worlds | Hobbies/clubs become distinct "worlds"; shaped by hobby, students, emotion, skill, relationships, conflicts and protagonist's interpretation | 5 | Approved | world |
+| D-009 | Worlds | Tonal progression **Magical → Psychological → Ordinary**; the game never definitively explains what the worlds were | 5 | Approved | world, visual |
+| D-010 | Narrative | Two-arc principle: every major world tells the local student's story and the protagonist's story; connection, not rescue | 6 | Approved | world, characters |
+| D-011 | Combat | Classic-to-moderate JRPG; encounters avoidable; combat not required to finish; avoiding engagement generally reduces richness | 7 | Approved | architecture, enemies |
+| D-012 | Combat | Enemies may be world creatures, hobby complications or symbolic fears; symbolism never explained (example: "The Off-Key") | 7 | Approved | data/enemies |
+| D-013 | Loop | School = social/exploration RPG; hobby worlds = adventure RPG | 8 | Approved | architecture, world |
+| D-014 | Loop | Talking grows in possibility/length with language; language and culture are part of puzzles alongside hobby knowledge | 8 | Approved | puzzles, dialogue |
+| D-015 | Loop | Easter eggs supported by architecture, implemented later | 8 | Approved | architecture |
+| D-016 | Exploration | Moderately rewarding, with real tradeoffs (time, energy, missed opportunities, danger, social cost); never universally optimal | 9 | Approved | design, calendar |
+| D-017 | Failure | Social/non-combat failure produces a different outcome, not game over; a genuinely poor exchange year is possible but odds slim | 10 | Approved | design, architecture |
+| D-018 | Failure | No morality system; no judgment of player choices | 10 | Approved | all |
+| D-019 | Calendar | Real school-year calendar (months, weeks, weekends, breaks, holidays, events); time advances via meaningful activities, not minute simulation | 11 | Approved | calendar, architecture |
+| D-020 | Calendar | Each major hobby world ≈ one month; a month offers as many major completable opportunities as it has weeks | 11 | Approved | calendar, world |
+| D-021 | Calendar | Not every month is a new hobby world (festivals, holidays, relationships, development, consequences) | 11 | Approved | calendar, world |
+| D-022 | Calendar | **6–8 major hobby worlds** | 11 | **Hypothesis — not locked** | world, calendar |
+| D-023 | Progression | Two interlocking tracks: traditional RPG attributes and thematic attributes; they mirror each other | 12 | Approved | architecture, characters |
+| D-024 | Progression | Thematic systems mostly invisible/natural feedback, not spreadsheet management | 12 | Approved | UI, architecture |
+| D-025 | Progression | Specific pairings (Strength↔Confidence etc.) and formulas | 12 | **Hypothesis — illustrative only** | architecture |
+| D-026 | Hobbies | Protagonist can adopt hobbies from others; need not be good at everything | 13 | Approved | characters |
+| D-027 | Party | Party members grow via combat, hobby and relationships | 13 | Approved | characters |
+| D-028 | World | Clubs and school progress without the player; ignored clubs develop independently; some opportunities become inaccessible; player won't see everything missed | 14 | Approved | architecture, world |
+| D-029 | Tracking | Internally track exchange quality (connection, language, cultural understanding, adventure, growth, happiness) — never shown as a score | 15 | Approved | architecture, UI |
+| D-030 | Ending | Game ends ~1–2 months before the exchange ends; no airport, no return home, no definitive goodbye; anticipation, not closure | 16 | Approved | story |
+| D-031 | Ending | One final narrative sequence with substantial internal variation, not separate named endings | 16 | Approved | story, architecture |
+| D-032 | Identity | Different players can build fundamentally different protagonists; no single optimal build | 17 | Approved | design |
+| D-033 | Arc | Protagonist arc combines "I became a different person" / "I discovered who I already was" / "I became someone who could exist in both worlds" | 17 | Approved | story |
+| D-034 | Language | Fictional language gets a **light designed vocabulary**: a small set of recurring invented words and greetings plus glyphs, no full grammar. Must not resemble any real language (D-003) | 18 | Approved (Q37) | language, dialogue, visual |
+| D-035 | Language | Presentation of unintelligible speech **changes with language proficiency** (option D): unreadable symbols early → mixed words and symbols → full readable text, e.g. `△□□ ○△△` → `△□□ ... club?` → `Do you want to come to the club?` | 18 | Approved (Q38) | dialogue, UI, language |
+| D-036 | Language | Language progress is **permanent**; ability never regresses | 18 | Approved (Q39) | architecture, language |
+| D-037 | Language | Language growth comes from **all sources with different benefits** (talking, time in the culture, handling situations, formal learning); exact benefit split still to be designed | 18 | Approved (Q40) — split undesigned | language, architecture, puzzles |
+| D-038 | Language | A player may **deliberately stay linguistically limited** (gestures, context, friends, shared hobbies) and still have a fully legitimate full playthrough — a different route, not a lesser one | 18 | Approved (Q41) | puzzles, dialogue, world — requires non-verbal paths |
+| D-039 | Culture | Cultural understanding is **hidden**, shown through feedback (NPC reactions, new dialogue options, fewer misreads); no visible number or meter | 18 | Approved (Q42) | UI, architecture, dialogue |
+| D-040 | Culture | Cultural misunderstandings are sometimes funny — **mutual and warm**; locals misread the protagonist too; never stereotyping | 18 | Approved (Q43) | dialogue, characters |
+| D-041 | Story | The protagonist can teach locals things from home at **a few key moments**, moving from only learning to also contributing; shared things must not identify the home culture (D-003) | 18 | Approved (Q44) | story, world, characters |
+| D-042 | Calendar | The school calendar is **modeled after the Japan school calendar**: three terms separated by breaks — first term April to ~July 20; summer break ~40 days (late July–Aug 31); second term early Sept–late Dec; winter break ~10 days (late Dec–early Jan); third term early Jan–mid/late March; spring break ~10 days (late March–early April) | 19 | Approved (owner, 2026-12-01); tension with D-003/D-004 resolved by D-043 | calendar, world, architecture, visual |
+| D-043 | Calendar | The calendar appears in-game as **structure only, nothing named**: three terms and breaks called generically ("First Term" etc.); **no real month names, country name or real holidays** in game content. D-003 stands unchanged | 19 | Approved (owner, 2026-12-01) | calendar, dialogue, visual, UI, data |
+| D-044 | Calendar | The protagonist **arrives in April** (start of first term); the finale falls in **January–February** (1–2 months before the exchange ends, D-030). About 10 playable months including summer and winter breaks | 19 | Approved (owner, 2026-12-01) | calendar, world, architecture |
+
+## Process decisions (recovered from export §2, §5, §8 — *recommended*, owner to confirm)
+
+| ID | Area | Decision | Status |
+|---|---|---|---|
+| P-001 | Process | Documents, not chats, are the source of truth | Recommended — confirm |
+| P-002 | Process | Game Design Bible outranks all other docs; conflicts must be flagged, never silently resolved | Recommended — confirm |
+| P-003 | Build | Build a small vertical slice first (School → NPC → language-limited dialogue → club → hobby world → exploration → puzzle → optional combat → growth → return to school), not the whole game in one pass | Recommended — confirm |
+| P-004 | Build | ~~Initial implementation target Lovable; Claude Code later~~ **Superseded by P-006** | Superseded by P-006 |
+| P-006 | Build | The game is built in **Claude Code, not Lovable**. Engine/framework within Claude Code is still undecided | **Approved** (owner, 2026-12-01) |
+| P-007 | Repo | Exchange Worlds lives in its **own dedicated GitHub repo**, kept completely separate from the pocketkakeibo repo | **Approved** (owner, 2026-12-01) |
+| P-005 | Art | Establish visual language through a few prototypes before generating any large asset library | Recommended — confirm |
+
+## Uninterpreted fragments (do NOT expand)
+
+| ID | Original Q# | Recorded answer | Note |
+|---|---|---|---|
+| D-FRAG-31 | 31 | C | Question and choices lost |
+| D-FRAG-32 | 32 | D (+ "odds of the described event happening are slim") | Question lost; possibly relates to D-017 — unconfirmed |
+| D-FRAG-33 | 33 | "Never" | Question lost |
+
+## Session log
+
+| Date | What changed |
+|---|---|
+| 2026-12-01 | Repo scaffolded; Rounds 1–6 transcribed from export into this log; reconciliation gaps recorded in `open-questions.md`. No new canon added. |
+| 2026-12-01 | Owner decided: build in Claude Code, not Lovable (P-006); separate repo from pocketkakeibo (P-007). Resolves the "tooling roles" and "repo vs Lovable layout" open questions. |
+| 2026-12-01 | Round 7 Q37–40 answered (D-034–037); Bible §18 added. Q41–44 remain open. |
+| 2026-12-01 | Round 7 Q41–44 answered (D-038–041); Bible §18 extended. **Round 7 complete.** |
+| 2026-12-01 | Owner specified calendar model (D-042). Flagged tension with D-003/D-004 (unidentified country; no explicit cultural markers). Bible §19 added. |
+| 2026-12-01 | Calendar shown structure-only (D-043); April arrival, Jan–Feb finale (D-044). Tension with D-003 resolved without amending it. D-022 (6–8 worlds) remains a hypothesis; ~10 months fits 6–7 comfortably, 8 is tight. |

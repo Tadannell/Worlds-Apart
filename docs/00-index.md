@@ -1,0 +1,30 @@
+# Document Index & Authority Order
+
+When two documents disagree, the higher one wins. Flag the conflict; never silently resolve it.
+
+1. `design/game-design-bible.md` — canonical (narrative, themes, mechanics, tone, world structure, protagonist, player experience)
+2. `decisions/decision-log.md` — what is Approved / Hypothesis / Proposed
+3. Domain documents (elaborate on the Bible, must not contradict it):
+   - `visual/visual-bible.md` (02)
+   - `world/world-bible.md` (03)
+   - `characters/character-bible.md` (04)
+   - `language/dialogue-language-bible.md` (05)
+   - `architecture/technical-architecture.md` (06)
+   - `playtest/playtest-plan.md` (07)
+4. `decisions/open-questions.md` — everything UNCONFIRMED
+5. `source/` — original material, kept verbatim, never edited
+
+## Traceability
+Content in `data/` and `assets/` should cite the decision IDs (`D-###`) it implements.
+Each domain folder holds its `starter-prompt.md` (verbatim from the export) so the scope of that workstream is recorded.
+
+## Status of each document
+| Document | Status |
+|---|---|
+| Game Design Bible | Rounds 1–6 established; Round 7 open |
+| Visual Bible | Not started |
+| World Bible | Not started |
+| Character Bible | Not started |
+| Dialogue & Language Bible | Not started |
+| Technical Architecture | Not started |
+| Playtest Plan | Not started |
