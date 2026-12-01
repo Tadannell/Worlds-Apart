@@ -22,6 +22,8 @@ When answered: record in `decision-log.md`, amend the relevant document, then mo
 
 - **From the PoC:** (1) Dialogue authoring cost — each line needs per-word `lv` unlock levels and glyph strings (D-035); decide an authoring format/tooling before writing real dialogue. (2) Growth tuning values are placeholders; real language growth design (D-037) is open. (3) Pixel font, UI frame and palette belong to the Visual Bible. (4) Is a non-verbal route needed for *every* scene and puzzle (D-038)? Defines authoring requirements for each world.
 
+- **⚠ Emotion construct and portraits (D-057..D-059, Recommended):** Owner to confirm or change the 18 emotions, the language level at which each becomes visible on the protagonist's face (D-058), and the portrait staging (D-059). Open: how many speaking NPCs are planned (each needs a face, hair and outfit definition); whether side and back views are wanted (first version is front view only); whether hand-painted portraits should replace the rig for key story characters; protagonist names, ages and outfits (still UNCONFIRMED).
+
 ## Resolved
 - **Number of hobby worlds** → D-045 (6)
 - **Bosses / finale and combat** → D-046 (two routes; finale never combat)
