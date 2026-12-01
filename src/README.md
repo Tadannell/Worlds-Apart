@@ -3,4 +3,6 @@
 Game code, built in Claude Code (P-006).
 
 - `poc/` — dependency-free proof of concept (P-008, P-009). See `poc/README.md`.
-- **Engine: Babylon.js (WebGL), P-010.** The 2.5D prototype has not been built yet; package installs and CDN access are unavailable in the cloud build session, so it needs to be built where npm works.
+- **Engine: Babylon.js (WebGL), P-010.** Built by Claude Code on the owner's computer (D-067); see `../docs/architecture/local-build-handoff.md`.
+- `poc3d/` — interim Three.js 2.5D prototype (P-011).
+- `portrait/` — dialogue portrait rig, hand-drawn art layer renderer, stage and outfit resolver (D-057 to D-066).

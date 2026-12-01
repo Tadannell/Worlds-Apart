@@ -1,16 +1,78 @@
 # Technical Architecture
 
 **Workstream:** 06
-**Status:** NOT STARTED — contains no decisions yet. Everything here is UNCONFIRMED until approved and logged.
-**Authority:** Elaborates `../design/game-design-bible.md`; must not contradict it. Flag conflicts; do not silently resolve them.
-**Note:** `starter-prompt.md` names Lovable as the target. That is superseded by P-006 (build in Claude Code). Adapt the brief accordingly.
-**Brief:** `starter-prompt.md` (verbatim from export §6) defines this document's responsibilities.
+**Status:** **DRAFT PROPOSED by Claude (D-070), not approved.** Every structural choice below is a recommendation until the owner approves it. Content (story, characters, worlds) is not decided here and is never invented here.
+**Authority:** Elaborates `../design/game-design-bible.md`; must not contradict it.
+**Note:** `starter-prompt.md` names Lovable. That is superseded by P-006 (build in Claude Code).
 
 ## Approved decisions that apply
-_(Add decision IDs from `../decisions/decision-log.md` as they are relevant. Do not restate them here — link them.)_
+- Platform and tooling: P-006 (Claude Code), P-007 (own repo), P-010 (Babylon.js), D-067 (build on the owner's computer where npm works).
+- Look: D-047, D-048, D-054, D-055, D-056 (2.5D pixel art, lit sprites, bloom, tilt-shift, parallax).
+- Language: D-006, D-007, D-034 to D-038 (permanent progress, display changes with proficiency, per-word unlocks).
+- Calendar: D-019, D-042 to D-044 (real school-year structure, April arrival, January-February finale, structure only).
+- Combat: D-011, D-012, D-046, D-065, D-066, D-068 (classic turn-based, avoidable, side view, percent-based fleeing, two-route bosses, finale never combat).
+- Saving: D-069 (save anywhere plus a weekly autosave).
+- Progression and tracking: D-017, D-018, D-023, D-024, D-028, D-029, D-032.
+- Dialogue art, emotions, outfits: D-057 to D-066.
+- Privacy: D-053 (likeness art never in the repo).
 
-## Content
-_(empty)_
+## Principles (proposed)
+1. **The engine knows no story.** All content (dialogue, worlds, enemies, items, calendar entries) is data in `data/`. Code never names a character, place or plot point.
+2. **Logic is separate from rendering.** Game rules are plain modules with no Babylon or DOM access, so they run and are tested in Node. Rendering and UI read state and send commands.
+3. **One serializable game state.** Everything saved lives in a single versioned object.
+4. **Open design stays a stub behind an interface.** Where design is undecided the engine provides the seam and a placeholder, not a guess.
+5. **Placeholders are labelled** `PLACEHOLDER` in filename and header, and cite decision IDs.
+
+## Layers and modules (proposed)
+| Layer | Folder | Responsibility |
+|---|---|---|
+| Core | `src/core/` | state container, event bus, commands, calendar clock, save/load, random source (seedable) |
+| Systems | `src/systems/` | language, dialogue, exploration/world, social, puzzle, combat, progression, exchange tracking |
+| Presentation | `src/render/`, `src/ui/` | Babylon 2.5D scene, sprite/animation, portrait stage (`src/portrait/` moves to `src/ui/portrait/`), menus, text with D-035 symbol display |
+| Content loading | `src/content/` | validates and loads `data/`, asset manifest, outfit resolver, private art-root hook |
+| Tools | `tools/` | manifest builder, Bible data builder, dialogue linter, asset checks |
+
+## Game state (proposed shape)
+`version`, `player` (protagonist choice D-051, outfit state keys), `language` (permanent per-word unlock levels, overall stage 0-4), `calendar` (date, week, opportunities used), `attributes` (two mirrored tracks, hidden, D-023/D-024), `exchange` (hidden quality measures, D-029), `world` (flags, area state, club progress that runs without the player, D-028), `party`, `inventory`, `relationships`. Stat pairings and formulas are UNCONFIRMED (D-025 is a hypothesis), so attributes are named slots with no formulas yet.
+
+## Time and calendar
+Time advances through meaningful activities, not minutes (D-019). The clock exposes the current week and what the structure offers; it carries no month or holiday names (D-043). Advancing a week triggers club/school autonomy updates (D-028) and an **autosave** (D-069).
+
+## Saving (D-069)
+Save anywhere in the field plus an automatic save when the week advances. Format: versioned JSON with explicit migrations. Storage: browser local storage, plus export/import of the file. Number of slots and what blocks saving (for example mid-battle) are UNCONFIRMED; the proposal is slots in a list, saving blocked only during battle and scripted scenes.
+
+## Language and dialogue
+Dialogue lines carry `speaker`, `emo` (felt emotion id), optional `view` (`side`), and text made of words with unlock levels, shown as symbols, mixed, or readable depending on proficiency (D-035). The protagonist's face shows only what the language level allows, with an inner-voice frame for the rest (D-058). Progress never regresses (D-036). Authoring format and tooling are open (see questions); a JSON line format plus a linter is the proposal.
+
+## Exploration and rendering
+Tile movement with walk and run (D-056), distance-driven animation, a tilted camera with parallax layers, lit sprites, bloom and tilt-shift (D-047, D-048). Sprites come from sheets named in the asset manifest; likeness art is loaded from a private art root and missing art falls back to placeholders (D-053, D-060).
+
+## Combat (D-068 and related)
+Classic turn-based: each round every combatant chooses an action from a menu (attack, skill, item, defend, flee). Encounters are avoidable and optional (D-011). Fleeing succeeds by a percentage chance per attempt (D-066); percentages are UNCONFIRMED. Side-view camera (D-065); battle sprite sheet follows the outfit worn when the battle starts. Turn order rule, party size, stats, damage and abilities are UNCONFIRMED and stay stubs behind a `Battle` interface. Boss events resolve through a generic resolution interface with two routes, combat or non-combat (D-046); the finale never uses combat. How non-combat routes play is UNCONFIRMED.
+
+## Puzzles
+Language and culture are part of puzzles alongside hobby knowledge (D-014); a stretch of puzzle types is undecided, so the engine offers a puzzle interface and one placeholder type.
+
+## Testing (proposed)
+- Pure-logic unit tests in Node, as already used in `tests/`.
+- Headless browser smoke and screenshot checks (Playwright) on the owner's machine.
+- Content validation in `tools/` (manifest, dialogue schema, decision-ID citations).
+- Verification ladder from the decision log: Implemented, Tested, Verified in running build.
+
+## Vertical slice plan (P-003, proposed milestones)
+| Milestone | Delivers | Needs from owner |
+|---|---|---|
+| M0 Scaffold | npm project, Babylon installed, dev server, existing tests green | approve tooling (see questions) |
+| M1 Core | state, events, calendar, save/load with autosave, tests | save slots rule |
+| M2 Walk | Babylon 2.5D scene, tile movement, walk/run, camera, one placeholder area | none |
+| M3 Dialogue | line format, language display, portrait stage, felt vs shown | dialogue authoring format |
+| M4 Hub and portal | school-like area, club door, transition to a placeholder hobby space | none (placeholders) |
+| M5 Puzzle | one placeholder puzzle using language | puzzle types |
+| M6 Combat | turn-based battle with placeholder enemy, flee chance, side view | turn order, party size |
+| M7 Growth and return | attribute growth, return to hub, week advance and autosave | stat formulas (can be placeholder) |
+
+## Not decided here
+Story, characters, worlds, month map, non-combat boss routes, hobbies, party members, UI frame, pixel font, palette, audio, accessibility options, localization.
 
 ## Open questions
-_(Link to or add items in `../decisions/open-questions.md`.)_
+See `../decisions/open-questions.md`. Tooling needing owner approval: bundler and dev server (Vite is proposed), TypeScript or plain JavaScript (TypeScript proposed for the core and systems), test runner (the existing plain Node tests are proposed to continue).
