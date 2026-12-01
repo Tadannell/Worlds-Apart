@@ -1,0 +1,8 @@
+{
+  "_header": "PLACEHOLDER (D-060, D-061). The list of key story characters is UNCONFIRMED: only the two protagonists are known (D-051). 'key-character-template' is a stand-in row so the pipeline can be tested; it is not a character. Owner decides who counts as key. No names, ages or looks are canon.",
+  "characters": [
+    { "id": "protagonist-m", "label": "Protagonist (man)", "visibility": "private", "outfits": ["street", "school"], "emotions": "all", "tier": "extended" },
+    { "id": "protagonist-w", "label": "Protagonist (woman)", "visibility": "private", "outfits": ["street", "school"], "emotions": "all", "tier": "extended" },
+    { "id": "key-character-template", "label": "Key character (template row)", "visibility": "public", "outfits": ["default"], "emotions": "all", "tier": "core" }
+  ]
+}

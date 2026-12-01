@@ -38,7 +38,10 @@
       const talkQ = f.talk > 0.66 ? 2 : f.talk > 0.25 ? 1 : 0, breathQ = Math.round(Math.sin(S.time * 1.7) * 2), blinkQ = f.blink > 0.5 ? 1 : f.blink > 0.15 ? 0.5 : 0;
       const key = [mode, f.from, f.to, Math.round(f.t * 8), talkQ, breathQ, blinkQ].join('|'), slot = mode === 'bust' ? 'bkey' : 'key';
       if (!force && f[slot] === key) return; f[slot] = key; S.renders++;
-      EWPortrait.render(mode === 'bust' ? f.bust : f.canvas, chars[f.id], pose(f), { mode, outfit: (opts.outfits || {})[f.id], scale: mode === 'bust' ? BUST_SCALE : FIG_SCALE, breath: breathQ / 2, blink: blinkQ, talk: talkQ / 2 });
+      const cd = chars[f.id], target = mode === 'bust' ? 260 : 442;
+      f.empty = !!(cd.art && !cd.art.body('base'));
+      if (cd.art) EWArt.render(mode === 'bust' ? f.bust : f.canvas, cd.art, { from: f.from, to: f.to, t: ease(clamp(f.t, 0, 1)), gesture: E.defs[f.t < 0.5 ? f.from : f.to].gesture, blink: blinkQ, talk: talkQ / 2, breath: breathQ / 2 }, { mode, targetHeight: target }); // hand-drawn PNG layers (D-060)
+      else EWPortrait.render(mode === 'bust' ? f.bust : f.canvas, cd, pose(f), { mode, outfit: (opts.outfits || {})[f.id], scale: mode === 'bust' ? BUST_SCALE : FIG_SCALE, breath: breathQ / 2, blink: blinkQ, talk: talkQ / 2 });
     }
 
     function sync() {
@@ -74,6 +77,11 @@
         const f = S.figs[id]; if (f.canvas.width < 2) return;
         const speaking = S.speaker === id, home = f.side === 'left' ? 24 : W - 24 - f.canvas.width;
         f.x = lerp(f.x, speaking ? home + (f.side === 'left' ? 34 : -34) : home, 0.14); f.dim = lerp(f.dim, speaking || !S.speaker ? 0 : 1, 0.12);
+        if (f.empty) { // hand-drawn art not delivered yet: show an honest empty slot instead of a fake figure
+          const w = f.canvas.width, h = f.canvas.height; g.save(); g.setLineDash([8, 6]); g.strokeStyle = 'rgba(190,205,255,0.5)'; g.lineWidth = 2; roundRect(f.x + 20, 28, w - 40, h - 30, 16); g.stroke(); g.setLineDash([]);
+          g.fillStyle = 'rgba(190,205,255,0.08)'; g.beginPath(); g.ellipse(f.x + w / 2, 120, 46, 56, 0, 0, 7); g.fill(); roundRect(f.x + w / 2 - 70, 180, 140, 230, 40); g.fill();
+          g.fillStyle = 'rgba(220,228,255,0.8)'; g.font = '600 15px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('no hand-drawn art yet', f.x + w / 2, 300); g.font = '13px system-ui, sans-serif'; g.fillText(f.id, f.x + w / 2, 322); g.restore(); return;
+        }
         let src = f.canvas;
         if (f.dim > 0.01) {
           if (!f.mask) f.mask = document.createElement('canvas');
@@ -101,7 +109,7 @@
       // inner voice: the FELT emotion is shown here when the player's face cannot show it yet (D-006)
       if (S.speaker && isPlayer(S.speaker) && S.felt !== S.shown) {
         const f = fig(S.speaker); const iv = f.innerCanvas || (f.innerCanvas = document.createElement('canvas'));
-        if (f.ivKey !== S.felt) { f.ivKey = S.felt; EWPortrait.render(iv, chars[S.speaker], Object.assign({}, E.defs[S.felt].p, { gesture: 'down' }), { mode: 'bust', outfit: (opts.outfits || {})[S.speaker], scale: 0.3 }); }
+        if (f.ivKey !== S.felt) { f.ivKey = S.felt; if (chars[S.speaker].art) EWArt.render(iv, chars[S.speaker].art, { to: S.felt, gesture: 'down' }, { mode: 'bust', targetHeight: 156 }); else EWPortrait.render(iv, chars[S.speaker], Object.assign({}, E.defs[S.felt].p, { gesture: 'down' }), { mode: 'bust', outfit: (opts.outfits || {})[S.speaker], scale: 0.3 }); }
         const w = iv.width * 0.8, h = iv.height * 0.8, x = bx + bw - w - 18, y = by - h * 0.62;
         g.fillStyle = 'rgba(40,30,80,0.92)'; roundRect(x - 10, y - 10, w + 20, h * 0.62 + 40, 12); g.fill(); g.strokeStyle = '#b59cff'; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]);
         g.save(); roundRect(x, y, w, h * 0.62, 8); g.clip(); g.fillStyle = '#aebcd4'; g.fillRect(x, y, w, h); g.drawImage(iv, x, y - 4, w, h); g.restore();
@@ -126,6 +134,7 @@
     sync(); raf = requestAnimationFrame(frame);
     return {
       canvas: cv, say, setLanguageLevel, setCast, setBust,
+      invalidate() { Object.keys(S.figs).forEach((id) => { S.figs[id].key = ''; S.figs[id].bkey = ''; S.figs[id].ivKey = ''; }); },
       destroy() { running = false; cancelAnimationFrame(raf); cv.remove(); },
       state() { return { speaker: S.speaker, felt: S.felt, shown: S.shown, level: S.level, innerVoice: !!(S.speaker && isPlayer(S.speaker) && S.felt !== S.shown), renders: S.renders, cast: Object.assign({}, S.cast) }; },
       shownEmotion: (felt, level, player) => shownEmotion(E, felt, level, player !== false)

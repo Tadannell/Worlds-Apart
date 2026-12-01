@@ -24,6 +24,8 @@ When answered: record in `decision-log.md`, amend the relevant document, then mo
 
 - **⚠ Emotion construct and portraits (D-057..D-059, Recommended):** Owner to confirm or change the 18 emotions, the language level at which each becomes visible on the protagonist's face (D-058), and the portrait staging (D-059). Open: how many speaking NPCs are planned (each needs a face, hair and outfit definition); whether side and back views are wanted (first version is front view only); whether hand-painted portraits should replace the rig for key story characters; protagonist names, ages and outfits (still UNCONFIRMED).
 
+- **⚠ Hand-drawn art (D-060, D-061):** Which characters are "key" (only the two protagonists are known)? Outfits per character? Who draws or generates the assets, and how is a consistent layered, head-locked set guaranteed (image generators struggle with this)? Are side views, battle sprites (flat 2D, depends on combat design) and key-moment illustrations in scope, and how many? Where does the owner keep the private art root for protagonist files (D-053)? Is Core (1 body + 18 expressions) enough for the first playable, with Extended later?
+
 ## Resolved
 - **Number of hobby worlds** → D-045 (6)
 - **Bosses / finale and combat** → D-046 (two routes; finale never combat)

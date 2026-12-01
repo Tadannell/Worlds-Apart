@@ -1,0 +1,28 @@
+{
+  "_header": "Slot template for hand-drawn character art (D-060, D-061 — D-061 is Recommended, not approved). Sizes and counts are proposals. Expanded per character by tools/build-asset-manifest.py.",
+  "version": 1,
+  "dialogue": {
+    "canvas": [1024, 1536],
+    "anchors": { "centerX": 512, "feetY": 1500, "faceBox": [352, 250, 320, 260] },
+    "rules": [
+      "Every dialogue PNG uses the same 1024x1536 canvas, transparent background, 32-bit PNG, sRGB.",
+      "The head and face stay in the same place in every pose and every overlay (head locked); only body and arms change between poses.",
+      "body_<pose>: whole figure with NO eyebrows, eyes, mouth, blush or tears drawn on the face.",
+      "expr_<emotion>: only brows, eyes, mouth, blush, tears, sweat and small face effects, registered to the same canvas.",
+      "hairfront_<pose>: optional strands that must sit in front of the face overlay (fringe over brows)."
+    ],
+    "poses": { "core": ["base"], "extended": ["base", "pose_b", "pose_c"] },
+    "overlayVariants": { "core": [""], "extended": ["", "_blink", "_talk"] }
+  },
+  "field": {
+    "frame": [78, 112],
+    "directions": ["down", "up", "side"],
+    "mirroredDirections": { "left": "side (flipped by the engine)" },
+    "animations": { "idle": 4, "walk": 8, "run": 8 },
+    "sheetLayout": "rows = direction x animation in order down idle, down walk, down run, up ..., side ...; columns = frames; 8 columns",
+    "notes": "Pixel art, nearest-neighbour, one light from the upper left, 1px warm rim light, no pure black (D-054, D-056). Exported as PNG plus a JSON frame list."
+  },
+  "flat2d": { "status": "UNCONFIRMED", "note": "Tier 1 flat 2D battle or compact sprites (D-055). Pose list and frame size depend on the combat design, which is not decided. Slot reserved only." },
+  "cg": { "canvas": [1920, 1080], "note": "Full-screen key-moment illustrations. Count UNCONFIRMED (depends on story). Slot reserved only." },
+  "statusLadder": ["empty", "placeholder", "received", "reviewed", "approved"]
+}
