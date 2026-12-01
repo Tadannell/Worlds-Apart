@@ -20,3 +20,12 @@ assert.strictEqual(P.counts.dialogueRequired, 20); assert.strictEqual(P.counts.d
 assert(P.root.startsWith('<private-art-root>'), 'likeness art is never routed into the public repo (D-053)');
 assert(M.characters.filter((c) => c.visibility === 'public').every((c) => c.root.startsWith('assets/art/')));
 console.log('hand-drawn art checks passed');
+// story-driven outfit resolver (D-066)
+const ctx2 = { window: {} }; vm.createContext(ctx2); vm.runInContext(fs.readFileSync(path.join(root, 'src/portrait/outfit.js'), 'utf8'), ctx2);
+const O = ctx2.window.EWOutfit, sched = { default: 'street', rules: [{ outfit: 'school', when: { setting: 'school' } }, { outfit: 'winter', when: { month: { from: 12, to: 12 }, setting: ['town', 'park'] } }, { outfit: 'ghost', when: { setting: 'x' } }] };
+assert.strictEqual(O.resolve(sched, {}), 'street'); assert.strictEqual(O.resolve(sched, { setting: 'school' }), 'school');
+assert.strictEqual(O.resolve(sched, { setting: 'park', month: 12 }, ['street', 'school', 'winter']), 'winter'); assert.strictEqual(O.resolve(sched, { setting: 'park', month: 11 }), 'street', 'range must match');
+assert.strictEqual(O.resolve(sched, { setting: 'x' }, ['street', 'school']), 'street', 'rule naming an unknown outfit is skipped');
+assert.strictEqual(O.resolve({ default: 'a', rules: [{ outfit: 'b', when: {} }] }, { q: 1 }), 'a', 'an empty condition never matches');
+const live = JSON.parse(fs.readFileSync(path.join(root, 'data/characters/PLACEHOLDER-outfit-schedule.json'), 'utf8')); assert.strictEqual(live.characters['protagonist-m'].rules.length, 0, 'no invented outfit rules');
+console.log('outfit resolver checks passed');

@@ -15,6 +15,9 @@ Three tiers that must read as one character: flat 2D pixel sprite, lit 2.5D pixe
 ## First-pass scope (D-062)
 Protagonists only (man and woman), Extended tier, two outfits each (street, school). Side-view dialogue art (no back view), flat 2D battle sprites (proposed list in `battle-sprite-poses.md`) and key-moment illustrations (list not yet defined) are also in scope. Code-drawn PLACEHOLDER stand-ins fill every dialogue slot except the side view; there are no battle stand-ins. Replace them slot by slot.
 
+## Outfits and hobby abilities (D-066)
+Outfits change with the story, so expect more than the two stand-in outfits; the owner will supply the list. Each outfit needs its own bodies, front hair, side view, field sheet and battle sheet. Expressions are shared. Hobby ability poses come later, one sheet per hobby and outfit, once hobbies are decided.
+
 ## Deliverables per character
 1. **Dialogue art, Core**: `body_base` per outfit and `expr_<emotion>` for all 18 emotions, on one 1024x1536 transparent canvas, head locked, registered across files.
 2. **Dialogue art, Extended** (requested for the protagonists): `body_pose_b`, `body_pose_c`, `hairfront_<pose>`, `_blink` and `_talk` for each expression, and `body_base_side` (one baked image facing right, face drawn in; no back view).

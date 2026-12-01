@@ -1,5 +1,5 @@
 {
- "_header": "PLACEHOLDER (D-060, D-061). The list of key story characters is UNCONFIRMED: only the two protagonists are known (D-051). 'key-character-template' is a stand-in row so the pipeline can be tested; it is not a character. Owner decides who counts as key. No names, ages or looks are canon. 'battle': whether the character gets a battle sheet; who fights is UNCONFIRMED (protagonists set true per owner scope D-062).",
+ "_header": "PLACEHOLDER (D-060, D-061). The list of key story characters is UNCONFIRMED: only the two protagonists are known (D-051). 'key-character-template' is a stand-in row so the pipeline can be tested; it is not a character. Owner decides who counts as key. No names, ages or looks are canon. 'battle': whether the character gets a battle sheet; who fights is UNCONFIRMED (protagonists set true per owner scope D-062). Outfits follow the story's settings and seasons (D-066); the outfit lists below are stand-in ids only and will grow.",
  "characters": [
   {
    "id": "protagonist-m",

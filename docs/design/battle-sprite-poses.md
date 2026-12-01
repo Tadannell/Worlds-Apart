@@ -1,11 +1,11 @@
 # Battle sprite pose list (D-064)
 
-Status: the pose list is **Proposed by Claude, not approved** (D-064). The owner has since approved three points (D-065): flee and entrance poses are wanted, battles use a side-view camera, and a battle uses the outfit worn when it starts. Frame size, facing and frame counts are still proposals. Nothing here is canon.
+Status: the pose list is **Proposed by Claude, not approved** (D-064). The owner has since approved points in D-065 and D-066. D-065: flee and entrance poses are wanted, battles use a side-view camera, and a battle uses the outfit worn when it starts. D-066: outfits change with the story, hobby abilities get their own poses, and fleeing is a percentage chance per attempt. Frame size, facing and frame counts are still proposals. Nothing here is canon.
 
 ## What is decided and what is not
 Decided (Bible §7 and D-011, D-012, D-027, D-046): classic-to-moderate JRPG combat; encounters are avoidable; party members grow through combat; enemies can be creatures, hobby complications or symbolic fears; each world's culminating event has a combat route and a non-combat route; the finale is never combat.
 
-**Not decided:** turn system, party size, who fights, weapons or equipment visuals, how abilities look, how fleeing works as a mechanic (the pose is wanted), and how the non-combat boss route is shown. The list below only uses what a classic JRPG needs and marks the dependent poses.
+**Not decided:** turn system, party size, who fights, weapons or equipment visuals, how abilities look, the flee percentages and modifiers (fleeing is a percentage chance per attempt, D-066), and how the non-combat boss route is shown. The list below only uses what a classic JRPG needs and marks the dependent poses.
 
 ## Format (tier 1, flat 2D pixel art, D-055)
 - Frame 128x128, feet baseline y=120, centre x=64. One sheet per outfit, one row per pose, up to 8 columns. 13 rows x 128 px, so the sheet is **1024 x 1664 px**, 58 frames.
@@ -33,11 +33,13 @@ Decided (Bible §7 and D-011, D-012, D-027, D-046): classic-to-moderate JRPG com
 
 ## Not covered yet
 - Non-combat boss route poses (D-046): how that route is presented is UNCONFIRMED. Candidates would be listening, offering or gesturing poses, but nothing is proposed until the route design exists.
-- Per-weapon, per-ability and per-hobby variants.
+- **Hobby ability poses (D-066):** every hobby ability needs its own poses. Hobbies are not all decided, so nothing is specified. Plan: one extra sheet per hobby and outfit (`skill_<hobby>.png`, 128x128 frames) so the main sheet never changes. Abilities per hobby and frames per ability are UNCONFIRMED. D-045 sets six worlds; the hobby count may differ.
+- **Failed flee (proposal, not in the template):** because fleeing succeeds by chance, a failed attempt needs something to show. Options: reuse `advance` reversed then `ready` (no new art), or add a 3-frame `flee_fail` row. Owner to choose.
+- Per-weapon variants.
 - Enemy sprites (separate list; enemy art is not in this pass).
 
 ## Cost
-58 frames per outfit. With the two outfits known today (street, school) that is 116 frames per protagonist (232 in all). Any further outfit the player can wear adds 58 frames per protagonist, and each further party member multiplies it. No time estimate.
+58 frames per outfit. Outfits follow the story's settings and seasons (D-066), so the count is open. With the two stand-in outfits (street, school) it is 116 frames per protagonist (232 in all); every further outfit adds 58 per protagonist. Hobby ability sheets multiply as hobbies x abilities x frames x outfits. No time estimate.
 
 ## Questions for the owner
-Which outfits can the player actually wear, and when does the game switch them? Which hobby abilities need their own skill poses? How does fleeing work?
+What are the outfits and which settings or seasons select them? Which hobbies exist and how many abilities does each need? What are the flee chances, and does a failed flee need its own pose?

@@ -93,7 +93,7 @@
    "notes": "Pixel art, nearest-neighbour, one light from the upper left, 1px warm rim light, no pure black (D-054, D-056). Exported as PNG plus a JSON frame list."
   },
   "battleFlat2d": {
-   "status": "Pose list PROPOSED (D-064); flee and entrance poses, side-view camera and outfit rule APPROVED by owner (D-065). Frame size and facing are proposals.",
+   "status": "Pose list PROPOSED (D-064); flee and entrance poses, side-view camera, outfit rule APPROVED (D-065); hobby skill poses and story-driven outfits APPROVED in principle (D-066), details UNCONFIRMED.",
    "frame": [
     128,
     128
@@ -190,7 +190,23 @@
    "sheetLayout": "one row per pose in the order above, up to 8 columns; 13 rows x 128 px = 1024 x 1664 sheet, 58 frames",
    "notes": "Flat 2D pixel art, tier 1 (D-055), same shading rules as D-054. Non-combat boss route poses (D-046) are NOT listed: how that route is shown is UNCONFIRMED.",
    "camera": "side view (D-065)",
-   "outfitRule": "A battle uses the sheet for the outfit the character is wearing when the battle starts (D-065), so every outfit the character can wear needs a battle sheet. Which outfits exist is UNCONFIRMED."
+   "outfitRule": "A battle uses the sheet for the outfit the character is wearing when the battle starts (D-065). Outfits change with the story's settings and seasons (D-066), so every outfit needs a battle sheet. The outfit list is UNCONFIRMED; street and school are stand-in ids.",
+   "fleeMechanic": "Fleeing succeeds by a percentage chance per attempt (owner, D-066). Percentages and modifiers UNCONFIRMED. A visible 'flee failed' reaction pose is proposed but not in this template until the owner confirms."
+  },
+  "battleSkills": {
+   "status": "IN SCOPE (owner, D-066); hobbies are not all decided, so no slots are generated yet",
+   "plan": "Hobby-specific ability poses go on their own sheets, one per hobby and outfit: battle/<outfit>/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED.",
+   "costNote": "Cost multiplies as hobbies x abilities x frames x outfits."
+  },
+  "outfits": {
+   "status": "story-driven (D-066)",
+   "perOutfitArt": {
+    "dialogueImages": 7,
+    "detail": "body_base, body_pose_b, body_pose_c, hairfront x3, body_base_side",
+    "fieldFrames": 60,
+    "battleFrames": 58
+   },
+   "shared": "Expression overlays are shared by all outfits because the head is locked, so they do not multiply by outfit."
   },
   "cg": {
    "canvas": [
@@ -1324,6 +1340,11 @@
    ],
    "reserved": [
     {
+     "group": "battleSkills",
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby and outfit: battle/<outfit>/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066); hobbies are not all decided, so no slots are generated yet"
+    },
+    {
      "group": "cg",
      "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",
      "canvas": [
@@ -2456,6 +2477,11 @@
    ],
    "reserved": [
     {
+     "group": "battleSkills",
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby and outfit: battle/<outfit>/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066); hobbies are not all decided, so no slots are generated yet"
+    },
+    {
      "group": "cg",
      "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",
      "canvas": [
@@ -2786,6 +2812,11 @@
     }
    ],
    "reserved": [
+    {
+     "group": "battleSkills",
+     "note": "Hobby-specific ability poses go on their own sheets, one per hobby and outfit: battle/<outfit>/skill_<hobby>.png, so the main battle sheet never changes. Frame size 128x128. Abilities per hobby and frames per ability UNCONFIRMED. Cost multiplies as hobbies x abilities x frames x outfits.",
+     "status": "IN SCOPE (owner, D-066); hobbies are not all decided, so no slots are generated yet"
+    },
     {
      "group": "cg",
      "note": "Full-screen key-moment illustrations. IN SCOPE (owner, D-062); count UNCONFIRMED (depends on story). Slot group reserved only.",

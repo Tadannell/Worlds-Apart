@@ -1,6 +1,6 @@
 # Hand-drawn character assets (D-060, D-061)
 
-Status: D-060 (key characters use hand-drawn art) and D-062 (first-pass scope) D-063 (side views, no back views) and D-065 (side view used in scenes when needed; battle rules) are the owner's decisions. D-061 (the slot layout, sizes and pipeline below) is **Recommended by Claude, not approved**. Sizes and counts are proposals.
+Status: D-060 (key characters use hand-drawn art) and D-062 (first-pass scope) D-063 (side views, no back views) D-065 (side view used in scenes when needed; battle rules) and D-066 (story-driven outfits, hobby ability poses, percent-based fleeing) are the owner's decisions. D-061 (the slot layout, sizes and pipeline below) is **Recommended by Claude, not approved**. Sizes and counts are proposals.
 
 ## Principle
 Key story characters get hand-drawn art. The code-drawn rig (`src/portrait/rig.js`, D-057) is kept only for placeholders, the generic mannequin, tooling and as a stand-in until drawn art arrives. The emotion table and language gating (D-057, D-058) and the dialogue staging (D-059) still apply: drawn art is selected by the same emotion ids.
@@ -32,6 +32,10 @@ Tiers
 
 ## Field sprite sheets
 78x112 frames, directions down, up and side (left is the side view flipped by the engine), animations idle 4, walk 8, run 8 frames. That is 60 frames per outfit, laid out one row per direction and animation, 8 columns. Pixel art rules follow D-054 and D-056: nearest-neighbour, one light from the upper left, 1 px warm rim light, no pure black. Delivered as PNG plus a JSON frame list (Aseprite export works). The prototype already loads sheets of this shape through `window.__EW_SPRITES`.
+
+## Outfits (D-066)
+The game switches a character's outfit as the story moves through settings, seasons and so on. `street` and `school` are only stand-in ids; the real list is UNCONFIRMED and will grow. `src/portrait/outfit.js` picks the outfit from story state using rules in data (`data/characters/PLACEHOLDER-outfit-schedule.json`, rules empty until you decide them). The chosen id selects the dialogue body layers, the field sheet and the battle sheet.
+Cost per outfit, per protagonist: 7 dialogue images (3 bodies, 3 front-hair layers, 1 side view), 60 field frames, 58 battle frames. Expression overlays are shared by every outfit because the head is locked, so they do not multiply. Hobby ability battle sheets multiply further (see `battle-sprite-poses.md`).
 
 ## Stand-ins (D-062)
 Until real art arrives, code-drawn **PLACEHOLDER** layers fill the same slots so layout, staging and the panel can be tested. The rig exports them in the art format (`EWPortrait.render(..., {layer: 'body'|'expr'|'hairfront'})`, head locked, 1024x1536) and the sprite engine supplies field sheets. They exist for both protagonists, both outfits, three poses and all expression variants. Not covered: side views and battle sheets (the rig is front only and has no battle poses). Idle rows repeat one static frame because the sprite engine has no idle cycle. Stand-ins are likeness-derived, so they stay private (D-053). They are never marked approved, and real art replaces them slot by slot.

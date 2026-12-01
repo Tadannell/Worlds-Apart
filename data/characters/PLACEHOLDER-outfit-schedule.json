@@ -1,0 +1,8 @@
+{
+  "_header": "PLACEHOLDER (D-066). The game switches outfits as the story moves through settings, seasons and so on (owner, D-066). WHICH settings or seasons select WHICH outfits is UNCONFIRMED, so `rules` is intentionally empty. 'street' and 'school' are only the two art-stand-in outfit ids that exist today. Format: see src/portrait/outfit.js.",
+  "version": 1,
+  "characters": {
+    "protagonist-m": { "default": "street", "rules": [] },
+    "protagonist-w": { "default": "street", "rules": [] }
+  }
+}
