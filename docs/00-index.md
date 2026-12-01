@@ -26,5 +26,5 @@ Each domain folder holds its `starter-prompt.md` (verbatim from the export) so t
 | World Bible | Not started |
 | Character Bible | Not started |
 | Dialogue & Language Bible | Not started |
-| Technical Architecture | DRAFT proposed (D-070), not approved; local build handoff added (D-067) |
+| Technical Architecture | Approved (D-070, D-071); local build handoff added (D-067) |
 | Playtest Plan | Not started |

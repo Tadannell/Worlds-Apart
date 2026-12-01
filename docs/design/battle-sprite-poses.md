@@ -1,6 +1,6 @@
 # Battle sprite pose list (D-064)
 
-Status: the pose list is **Proposed by Claude, not approved** (D-064). The owner has since approved points in D-065 and D-066. D-065: flee and entrance poses are wanted, battles use a side-view camera, and a battle uses the outfit worn when it starts. D-066: outfits change with the story, hobby abilities get their own poses, and fleeing is a percentage chance per attempt. Frame size, facing and frame counts are still proposals. Nothing here is canon.
+Status: the pose list is **Approved by the owner** (D-064, 2026-12-01). The owner has since approved points in D-065 and D-066. D-065: flee and entrance poses are wanted, battles use a side-view camera, and a battle uses the outfit worn when it starts. D-066: outfits change with the story, hobby abilities get their own poses, and fleeing is a percentage chance per attempt. Frame size, facing and frame counts are still proposals. Nothing here is canon.
 
 ## What is decided and what is not
 Decided (Bible §7 and D-011, D-012, D-027, D-046): classic-to-moderate JRPG combat; encounters are avoidable; party members grow through combat; enemies can be creatures, hobby complications or symbolic fears; each world's culminating event has a combat route and a non-combat route; the finale is never combat.

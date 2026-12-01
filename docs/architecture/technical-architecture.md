@@ -1,7 +1,7 @@
 # Technical Architecture
 
 **Workstream:** 06
-**Status:** **DRAFT PROPOSED by Claude (D-070), not approved.** Every structural choice below is a recommendation until the owner approves it. Content (story, characters, worlds) is not decided here and is never invented here.
+**Status:** **APPROVED by the owner (D-070, 2026-12-01).** Tooling is D-071. Content (story, characters, worlds) is not decided here and is never invented here.
 **Authority:** Elaborates `../design/game-design-bible.md`; must not contradict it.
 **Note:** `starter-prompt.md` names Lovable. That is superseded by P-006 (build in Claude Code).
 

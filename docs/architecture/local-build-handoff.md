@@ -6,7 +6,7 @@ The cloud workspace cannot install packages or load CDNs, so the Babylon.js engi
 `CLAUDE.md`, `docs/00-index.md`, `docs/design/game-design-bible.md`, `docs/decisions/decision-log.md` (check what is Approved vs Recommended), `docs/decisions/open-questions.md`, then `technical-architecture.md` (a DRAFT, D-070).
 
 ## First session checklist
-1. Tooling is approved (D-071): TypeScript for core and systems, plain Node tests, Vite as the local dev server and bundler. The folder layout and the rest of the architecture draft (D-070) are still Recommended; confirm them with the owner and log the outcome before building on them. Do not mark anything approved yourself.
+1. Tooling is approved (D-071): TypeScript for core and systems, plain Node tests, Vite as the local dev server and bundler. The architecture and folder layout are approved (D-070). Do not mark anything approved yourself.
 2. `npm init`; install Vite, TypeScript and Babylon.js (`@babylonjs/core`) (P-010, D-071). Do not add other frameworks without owner approval. Plain Node tests do not run TypeScript directly: choose the simplest route (test the built output, or a small compile step), and log it.
 3. Run the existing checks: `node tests/emotion-construct.test.js`, `node tests/hand-drawn-art.test.js`. Both must pass.
 4. Port the interim prototype `src/poc3d/` (Three.js, P-011) to Babylon.js: tilted camera, lit sprites, bloom, tilt-shift, parallax (D-047, D-048). Keep `window.__EW_SPRITES` style hooks so private likeness art can be injected without entering the repo (D-053).
