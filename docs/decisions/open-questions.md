@@ -24,9 +24,9 @@ When answered: record in `decision-log.md`, amend the relevant document, then mo
 
 - **⚠ Emotion construct and portraits (D-057..D-059, Approved 2026-12-01):** Emotion list, language levels and staging are approved. Still open: how many speaking NPCs are planned (each needs a face, hair and outfit definition); whether side and back views are wanted (first version is front view only); whether hand-painted portraits should replace the rig for key story characters; protagonist names, ages and outfits (still UNCONFIRMED).
 
-- **⚠ Hand-drawn art (D-060..D-062):** Open: who produces the real art (an artist, or an outside image tool; this session cannot generate raster art) and how a consistent layered, head-locked set is guaranteed; the combat design the approved pose list (D-064) depends on (turn system, party size, weapons,  non-combat boss route); the actual outfit list and which settings or seasons select each (the mechanism exists, D-066; each outfit adds 7 dialogue images, 60 field frames and 58 battle frames per protagonist); the hobby list and the abilities each needs, since each hobby ability needs its own battle poses (D-066); flee chance percentages and modifiers, and whether a failed flee needs its own pose (proposed, not in the template); the number and subjects of key-moment illustrations; when dialogue should switch to the side view (the stage supports it per line, but no scene uses it); which characters beyond the protagonists are key and how many outfits each; where the owner keeps the private art folder (D-053).
+- **⚠ Hand-drawn art (D-060..D-062):** Open: how a consistent layered, head-locked set is guaranteed from an outside image tool (D-074 chose that route); the combat design the approved pose list (D-064) depends on (turn system, party size, weapons,  non-combat boss route); the actual outfit list and which settings or seasons select each (the mechanism exists, D-066; each outfit adds 7 dialogue images, 60 field frames and 58 battle frames per protagonist); the hobby list and the abilities each needs, since each hobby ability needs its own battle poses (D-066); the subjects of key-moment illustrations (none budgeted, D-074); when dialogue should switch to the side view (the stage supports it per line, but no scene uses it); which characters beyond the protagonists are key and how many outfits each.
 
-- **Engine build (D-067..D-070):** The architecture (D-070) and tooling (D-071) are approved. Still to decide: how the finished game is shared (public Pages with placeholder art only, private file build, or other). Still open: party size, combat turn order rule, stat formulas and damage, save slot count and when saving is blocked, the dialogue authoring format, puzzle types, month map, UI frame/font/palette, audio. The World, Character, Dialogue & Language, Visual and Playtest bibles are empty or nearly empty.
+- **Engine build (D-067..D-070):** The architecture (D-070) and tooling (D-071) are approved. Still to decide: how the finished game is shared (public Pages with placeholder art only, private file build, or other). Resolved 2026-12-01 (D-072..D-075): party size, turn order, flee chances, failed flee, stats, save slots, dialogue format, audio, UI. Still open: puzzle types, month map, companions, outfits, hobbies and their abilities. The World, Character, Dialogue & Language, Visual and Playtest bibles are empty or nearly empty.
 
 ## Resolved
 - **Number of hobby worlds** → D-045 (6)
@@ -41,6 +41,10 @@ When answered: record in `decision-log.md`, amend the relevant document, then mo
 - **Q38** Display changes with proficiency → D-035
 - **Q39** Language progress permanent → D-036
 - **Q40** All sources, different benefits → D-037
+- **Party size, turn order, flee, stats** → D-072
+- **Save slots, dialogue format** → D-073
+- **Art maker, art folder, CG count** → D-074
+- **Audio, UI style** → D-075
 - **Where the engine is built** → D-067 (owner's computer)
 - **Combat turn system** → D-068 (classic turn-based)
 - **Save model** → D-069 (save anywhere plus weekly autosave)

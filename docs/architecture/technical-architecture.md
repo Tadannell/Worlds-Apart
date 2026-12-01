@@ -48,7 +48,7 @@ Dialogue lines carry `speaker`, `emo` (felt emotion id), optional `view` (`side`
 Tile movement with walk and run (D-056), distance-driven animation, a tilted camera with parallax layers, lit sprites, bloom and tilt-shift (D-047, D-048). Sprites come from sheets named in the asset manifest; likeness art is loaded from a private art root and missing art falls back to placeholders (D-053, D-060).
 
 ## Combat (D-068 and related)
-Classic turn-based: each round every combatant chooses an action from a menu (attack, skill, item, defend, flee). Encounters are avoidable and optional (D-011). Fleeing succeeds by a percentage chance per attempt (D-066); percentages are UNCONFIRMED. Side-view camera (D-065); battle sprite sheet follows the outfit worn when the battle starts. Turn order rule, party size, stats, damage and abilities are UNCONFIRMED and stay stubs behind a `Battle` interface. Boss events resolve through a generic resolution interface with two routes, combat or non-combat (D-046); the finale never uses combat. How non-combat routes play is UNCONFIRMED.
+Classic turn-based: each round every combatant chooses an action from a menu (attack, skill, item, defend, flee). Encounters are avoidable and optional (D-011). Fleeing succeeds by a percentage chance per attempt (D-066): 50% base, +10% per failed attempt, as data (D-072); a failed flee reuses existing poses. Side-view camera (D-065); battle sprite sheet follows the outfit worn when the battle starts. Party is variable up to 3, turn order is by speed each round, and stats are the simple core (HP, MP, Attack, Defense, Speed; damage = attack minus half defense, small random spread) (D-072). Abilities and who joins the party are UNCONFIRMED and stay stubs behind a `Battle` interface. Boss events resolve through a generic resolution interface with two routes, combat or non-combat (D-046); the finale never uses combat. How non-combat routes play is UNCONFIRMED.
 
 ## Puzzles
 Language and culture are part of puzzles alongside hobby knowledge (D-014); a stretch of puzzle types is undecided, so the engine offers a puzzle interface and one placeholder type.
@@ -63,16 +63,16 @@ Language and culture are part of puzzles alongside hobby knowledge (D-014); a st
 | Milestone | Delivers | Needs from owner |
 |---|---|---|
 | M0 Scaffold | npm project, Vite, TypeScript, Babylon installed, dev server at localhost, existing tests green | none (tooling approved, D-071) |
-| M1 Core | state, events, calendar, save/load with autosave, tests | save slots rule |
+| M1 Core | state, events, calendar, 10 slots plus autosave, tests (D-073) | none |
 | M2 Walk | Babylon 2.5D scene, tile movement, walk/run, camera, one placeholder area | none |
 | M3 Dialogue | line format, language display, portrait stage, felt vs shown | dialogue authoring format |
 | M4 Hub and portal | school-like area, club door, transition to a placeholder hobby space | none (placeholders) |
 | M5 Puzzle | one placeholder puzzle using language | puzzle types |
-| M6 Combat | turn-based battle with placeholder enemy, flee chance, side view | turn order, party size |
+| M6 Combat | turn-based battle with placeholder enemy, flee chance, side view (D-072) | abilities, companions |
 | M7 Growth and return | attribute growth, return to hub, week advance and autosave | stat formulas (can be placeholder) |
 
 ## Not decided here
-Story, characters, worlds, month map, non-combat boss routes, hobbies, party members, UI frame, pixel font, palette, audio, accessibility options, localization.
+Story, characters, worlds, month map, non-combat boss routes, hobbies, which companions join, UI style (placeholder UI until then, D-075), audio content (silent first, D-075), accessibility options, localization.
 
 ## Open questions
 See `../decisions/open-questions.md`. Tooling is approved (D-071). Still open: how the finished game is shared. Note that GitHub Pages publishes publicly and private-repo Pages needs a paid plan, and likeness art must never be in the public repo (D-053), so a public build would use placeholder art only.

@@ -34,7 +34,7 @@ Decided (Bible §7 and D-011, D-012, D-027, D-046): classic-to-moderate JRPG com
 ## Not covered yet
 - Non-combat boss route poses (D-046): how that route is presented is UNCONFIRMED. Candidates would be listening, offering or gesturing poses, but nothing is proposed until the route design exists.
 - **Hobby ability poses (D-066):** every hobby ability needs its own poses. Hobbies are not all decided, so nothing is specified. Plan: one extra sheet per hobby and outfit (`skill_<hobby>.png`, 128x128 frames) so the main sheet never changes. Abilities per hobby and frames per ability are UNCONFIRMED. D-045 sets six worlds; the hobby count may differ.
-- **Failed flee (proposal, not in the template):** because fleeing succeeds by chance, a failed attempt needs something to show. Options: reuse `advance` reversed then `ready` (no new art), or add a 3-frame `flee_fail` row. Owner to choose.
+- **Failed flee (D-072, approved):** a failed attempt reuses `advance` reversed, then `ready`. No `flee_fail` row.
 - Per-weapon variants.
 - Enemy sprites (separate list; enemy art is not in this pass).
 
