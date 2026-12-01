@@ -1,6 +1,6 @@
 # Proof of Concept (PLACEHOLDER)
 
-Dependency-free HTML5 Canvas + vanilla JS (P-008). Scope per P-009: language-limited dialogue, one school area, one portal to a placeholder hobby space. **All art, text and characters are PLACEHOLDER — nothing here is canon.**
+Dependency-free HTML5 Canvas + vanilla JS (P-008). Scope per P-009: language-limited dialogue, one school area, one portal to a placeholder hobby space. **All art, text and characters are PLACEHOLDER — nothing here is canon.** Note: the visual style is superseded by D-047 (2.5D); only the dialogue/language logic remains representative.
 
 ## Run
 From the repo root: `python3 -m http.server 8000`, then open `http://localhost:8000/src/poc/index.html`. (Opening `src/poc/index.html` directly in a browser also works.)

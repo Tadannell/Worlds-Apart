@@ -13,11 +13,11 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 3. Fill *Affects* (which docs, data folders or code need to change).
 4. If it changes an earlier decision, mark the old one `Superseded by D-###` — never delete it.
 
-## Decisions (D-001–033 recovered from Rounds 1–6; D-034–041 decided in Round 7; D-042–046; all Approved by owner unless marked)
+## Decisions (D-001–033 recovered from Rounds 1–6; D-034–041 decided in Round 7; D-042–047; all Approved by owner unless marked)
 
 | ID | Area | Decision | Bible ref | Status | Affects |
 |---|---|---|---|---|---|
-| D-001 | Scope | Compact browser-based RPG inspired by classic 16-bit Japanese RPGs; pixel art; 10–15 hours maximum | 0 | Approved | all |
+| D-001 | Scope | Compact browser-based RPG; pixel art; ~~inspired by classic 16-bit Japanese RPGs~~ (visual style superseded by D-047); 10–15 hours maximum | 0 | Approved (visual style amended by D-047) | all |
 | D-002 | Premise | Protagonist is a high-school exchange student who *voluntarily* leaves home | 0, 3 | Approved | story, characters |
 | D-003 | Setting | Home country, destination country and local language are never identified; language not tied to a real-world language | 2 | Approved | world, language, visual |
 | D-004 | Setting | Subtle indications the setting differs from the protagonist's home; avoid explicit cultural markers; no stereotypes; no culture declared morally superior | 2, 10 | Approved | world, language, visual, dialogue |
@@ -63,6 +63,7 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | D-044 | Calendar | The protagonist **arrives in April** (start of first term); the finale falls in **January–February** (1–2 months before the exchange ends, D-030). About 10 playable months including summer and winter breaks | 19 | Approved (owner, 2026-12-01) | calendar, world, architecture |
 | D-045 | Worlds | The game has **6 major hobby worlds** (one month each, D-020), leaving ~4 of the ~10 playable months for festivals, breaks, relationships and consequences | 20 | Approved (owner, 2026-12-01) | world, calendar |
 | D-046 | Combat | Each world's culminating event ("boss") has **two routes**: combat or a non-combat route. The **finale is never combat** | 20 | Approved (owner, 2026-12-01) | world, architecture, enemies |
+| D-047 | Art | Visual design follows **2.5D pixel art**, straying from the earlier 16-bit idea. Target: the visual mechanics of 2.5D in the Final Fantasy resonance and the Octopath Traveler series (owner's wording: "same visual mechanics of 2.5D in final fantasy resonance and the octopath traveler series"). Which specific mechanics: not yet defined | 21 | **Approved** (owner, 2026-12-01) — details open | visual, architecture, world, assets, PoC |
 
 ## Process decisions (recovered from export §2, §5, §8 — *recommended*, owner to confirm)
 
@@ -99,3 +100,4 @@ Every choice on story, gameplay, visual design, language, architecture and proce
 | 2026-12-01 | Owner decided 6 worlds (D-045, supersedes D-022) and two-route bosses / non-combat finale (D-046). PoC approach and scope approved (P-008, P-009). |
 | 2026-12-01 | PoC built and verified in headless browser (`src/poc/`). Implements D-006, D-007, D-009, D-035, D-036, D-038 at placeholder level. |
 | 2026-12-01 | Owner flagged that the PoC art does not match their vision. Confirmed no art style is decided; PoC visuals are placeholders. Visual direction awaiting owner references. |
+| 2026-12-01 | Owner set visual direction: 2.5D pixel art, not 16-bit (D-047); amends D-001. Consequences (WebGL/3D rendering, engine decision, PoC visuals superseded, production cost) logged as open questions. |

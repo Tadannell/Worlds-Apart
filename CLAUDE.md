@@ -1,6 +1,6 @@
 # Exchange Worlds — Instructions for Claude / Claude Code
 
-A compact (10–15 hour) browser-based pixel-art RPG in the style of 16-bit JRPGs, about a voluntary high-school exchange student. Made by the owner as a gift for his wife.
+A compact (10–15 hour) browser-based 2.5D pixel-art RPG (D-047; not 16-bit), about a voluntary high-school exchange student. Made by the owner as a gift for his wife.
 
 ## Read first, in this order
 1. `docs/00-index.md` — document map and authority order

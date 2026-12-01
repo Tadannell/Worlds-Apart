@@ -9,7 +9,7 @@
 ## 0. Project Overview (from export §1)
 
 **Working title:** Exchange Worlds
-**Format:** Compact browser-based RPG inspired by classic 16-bit Japanese role-playing games (pixel art).
+**Format:** Compact browser-based RPG inspired by classic 16-bit Japanese role-playing games (pixel art). *(Visual style amended by owner 2026-12-01: see §21.)*
 **Target playtime:** 10–15 hours maximum.
 
 **Core premise:** The protagonist is a high-school exchange student who voluntarily leaves their home country and enters a new, intentionally ambiguous country and culture. Neither the home country nor destination country is identified. The language is also initially unfamiliar and should not be explicitly tied to a real-world language.
@@ -450,3 +450,12 @@ The school calendar is modeled after the Japan school calendar. For elementary, 
 - **World count (D-045):** 6 major hobby worlds, one month each (§11), leaving roughly four of the ~10 playable months for festivals, breaks, relationships and consequences.
 - **Culminating events (D-046):** Each world's culminating event ("boss") can be resolved by combat or by a non-combat route. The finale is never combat.
 
+---
+
+## 21. Visual Direction (owner, 2026-12-01)
+
+*D-047. Amends the 16-bit reference in §0 and D-001.*
+
+Visual design follows 2.5D pixel art. It strays from the earlier 16-bit idea. The intent is the same visual mechanics of 2.5D as in the Final Fantasy resonance and the Octopath Traveler series.
+
+Which specific mechanics that covers is not yet defined (see open questions).

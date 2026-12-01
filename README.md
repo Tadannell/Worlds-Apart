@@ -1,6 +1,6 @@
 # Exchange Worlds
 
-A compact (10–15 hour) browser-based pixel-art RPG inspired by classic 16-bit Japanese RPGs. You are a high-school exchange student who chose to leave home for an unnamed place. School clubs become magical worlds that slowly become ordinary — and the game ends before the exchange does.
+A compact (10–15 hour) browser-based 2.5D pixel-art RPG. You are a high-school exchange student who chose to leave home for an unnamed place. School clubs become magical worlds that slowly become ordinary — and the game ends before the exchange does.
 
 *GitHub repo name: Worlds-Apart. Game working title: Exchange Worlds.*
 
