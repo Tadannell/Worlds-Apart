@@ -24,7 +24,7 @@ The prototype is static files, so it runs without Vite: in the repo folder run a
 Never invent canon. Never name a real country or tie the language to a real one (D-003). Likeness art, palettes and photos never enter the repo (D-053). The Game Design Bible outranks everything else. Flag scope growth before adding anything.
 
 ## Sharing the game
-How the finished game is shared is undecided (D-071). GitHub Pages is public by default and private-repo Pages needs a paid plan; likeness art must stay out of the public repo (D-053), so any public build uses placeholder art. Do not set up deployment until the owner decides.
+Play-testing is decided (D-085): locally, and through public GitHub Pages with the placeholder-only site from `tools/build-public-site.py` (workflow `.github/workflows/pages.yml`, manual start). Do not enable Pages or change the repo's visibility; the owner does that. How the finished game is shared is still undecided (D-071). GitHub Pages is public by default and private-repo Pages needs a paid plan; likeness art must stay out of the public repo (D-053), so any public build uses placeholder art. Do not set up deployment until the owner decides.
 
 ## Known unverified things
 Babylon.js has never been run in this project. The Three.js prototype and the portrait stage have been checked only in headless Chromium, not on real devices.
