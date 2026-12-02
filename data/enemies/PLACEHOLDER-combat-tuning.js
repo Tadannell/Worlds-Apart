@@ -1,7 +1,7 @@
 // PLACEHOLDER combat tuning. Owner-approved rules (D-072): party up to 3, speed order each round, flee 50% base +10% per failed attempt in the same battle,
 // simple stats (HP, MP, Attack, Defense, Speed), damage = attack minus half defense with a small random spread. All numbers below are data and tunable.
 // Defeat rules are owner-approved (D-084): a regular defeat costs 1 week and returns to a safe spot; a boss defeat allows a free retry or a reload.
-// PLACEHOLDER (D-083, Recommended, not approved): every stat value, the 10% spread, the defend rule (damage x0.5 until that unit's next turn), the encounter, and
+// PLACEHOLDER (D-083, approved by the owner as placeholders): every stat value, the 10% spread, the defend rule (damage x0.5 until that unit's next turn), the encounter, and
 // the identical companion stats (so no host is implied to be stronger). Skills and items are UNCONFIRMED. Nothing here is canon.
 window.EW_DATA = window.EW_DATA || {};
 window.EW_DATA.combat = {
