@@ -73,4 +73,9 @@ b = Battle.create({ party: [Object.assign(P('protagonist'), { hp: 1, spd: 1, def
 // dead units are skipped and a new round re-sorts
 b = Battle.create({ party: [P('protagonist'), P('companion-art')], enemies: [E('placeholder-a'), E('placeholder-b')], tuning: T, rng: () => 0.5 }); const r0 = b.round; g = 40;
 while (!b.over && g-- && b.round === r0) { Battle.auto(b); if (b.over || b.round !== r0) break; Battle.act(b, { type: 'defend' }); } assert.strictEqual(b.round, r0 + 1, 'a new round starts after everyone acted');
+// defeat (D-084): regular costs a week, boss allows a free retry or a reload
+{ const mkLose = (boss) => { const x = Battle.create({ party: [Object.assign(P('protagonist'), { hp: 1, spd: 1, def: 0 })], enemies: [Object.assign(E('placeholder-b'), { hp: 999 })], tuning: T, rng: () => 0.5, boss }); Battle.auto(x); return x; };
+  assert.deepStrictEqual(Battle.defeat(mkLose(false)), { kind: 'regular', weeksLost: 1, retry: false, reload: false });
+  assert.deepStrictEqual(Battle.defeat(mkLose(true)), { kind: 'boss', weeksLost: 0, retry: true, reload: true });
+  assert.strictEqual(Battle.defeat(Battle.create({ party: [P('protagonist')], enemies: [E('placeholder-a')], tuning: T, rng: () => 0.5 })), null, 'no defeat while the fight is on'); }
 console.log('systems checks passed');

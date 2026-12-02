@@ -75,13 +75,17 @@
   }
   function tabBattle() {
     const b = G.battle;
-    if (!b) return `<div class="dim">Test battle: classic turn-based, speed order each round, side view (D-065, D-068, D-072). Party: ${G.party.map((id) => T.party[id].name).join(', ')}. Placeholder enemies; skills and items are UNCONFIRMED.</div><div class="row"><button id="bstart">Start test battle</button></div>`;
+    if (!b) return `<div class="dim">Test battle: classic turn-based, speed order each round, side view (D-065, D-068, D-072). Party: ${G.party.map((id) => T.party[id].name).join(', ')}. Placeholder enemies; skills and items are UNCONFIRMED. Defeat depends on the battle (D-084): a regular loss costs a week; a boss loss allows a free retry or a reload.</div><div class="row"><button id="bstart">Start regular battle</button><button id="bstartboss">Start boss battle</button></div>`;
     const cur = Battle.current(b), pt = b.units.filter((u) => u.side === 'party'), en = b.units.filter((u) => u.side === 'enemy');
     const targeting = G.targeting && cur && cur.side === 'party';
     const card = (u) => `<div class="unit ${cur && cur.idx === u.idx ? 'act' : ''} ${u.alive ? '' : 'dead'} ${targeting && u.side === 'enemy' && u.alive ? 'tgt' : ''}" data-unit="${u.idx}"><b>${u.name}</b> <span class="dim">${u.hp}/${u.hpMax}${u.defending ? ' · defending' : ''}</span><div class="hp"><i style="width:${u.hp / u.hpMax * 100}%"></i></div></div>`;
     let h = `<div class="order"><span class="dim">Turn order:</span>` + b.queue.slice(b.at).filter((u) => u.alive).map((u, i) => `<span class="chip ${i === 0 ? 'cur' : ''} ${u.side === 'enemy' ? 'e' : ''}">${u.name}</span>`).join('') + `</div>`;
     h += `<div class="arena"><div>${en.map(card).join('')}</div><div>${pt.map(card).join('')}</div></div>`;
-    if (b.over) h += `<h4>${{ win: 'Victory', fled: 'Got away', lose: 'Defeat' }[b.over]}</h4>${b.over === 'lose' ? '<div class="dim">What defeat costs is UNCONFIRMED (Bible section 10 is not designed).</div>' : ''}<div class="row"><button id="bend">Back</button></div>`;
+    if (b.over) { const df = Battle.defeat(b);
+      h += `<h4>${{ win: 'Victory', fled: 'Got away', lose: 'Defeat' }[b.over]}${b.boss ? ' (boss battle)' : ''}</h4>`;
+      if (df && df.kind === 'regular') h += `<div>You return to a safe spot. A week passes (D-084).</div><div class="dim">${b.defeatNote || ''} The safe spot and any story text are UNCONFIRMED.</div><div class="row"><button id="bend">Continue</button></div>`;
+      else if (df) h += `<div>Boss defeat: retry the fight from the start (free) or reload a save (D-084).</div><div class="row"><button id="bretry">Retry the fight</button><button id="breload">Reload a save</button></div>`;
+      else h += `<div class="row"><button id="bend">Back</button></div>`; }
     else if (cur && cur.side === 'party') h += `<div class="row"><b class="acc">${cur.name}</b><button id="batk" class="${targeting ? 'on' : ''}">Attack</button><button disabled title="UNCONFIRMED">Skill</button><button disabled title="UNCONFIRMED">Item</button><button id="bdef">Defend</button><button id="bflee">Flee</button><span class="dim">flee chance ${Math.round(Battle.fleeChance(b) * 100)}%${targeting ? ' · choose a target' : ''}</span></div>`;
     h += `<div class="log">` + b.log.slice(-6).map((e) => `<div>${fmt(b, e)}</div>`).join('') + `</div>`;
     return h;
@@ -93,11 +97,15 @@
   }
   function open() { if (G.open) return; const m = window.__EW3 && window.__EW3.state.mode; if (m && m !== 'explore') return; G.open = true; root.hidden = false; if (window.__EW3) window.__EW3.setMode('menu'); Worlds.ensure(L, G.cal, G.worlds); G.msg = ''; render(); }
   function close() { if (!G.open) return; G.open = false; root.hidden = true; if (window.__EW3) window.__EW3.setMode('explore'); }
-  function startBattle() {
-    const mk = (id, src) => Object.assign({ id }, src[id]);
-    G.battle = Battle.create({ party: G.party.map((id) => mk(id, T.party)), enemies: T.encounter.map((id) => mk(id, T.enemies)), tuning: T }); G.targeting = false; Battle.auto(G.battle); render();
+  function startBattle(boss) {
+    const mk = (id, src) => Object.assign({ id }, src[id]); G.lastBoss = !!boss;
+    G.battle = Battle.create({ party: G.party.map((id) => mk(id, T.party)), enemies: T.encounter.map((id) => mk(id, T.enemies)), tuning: T, boss: !!boss }); G.targeting = false; Battle.auto(G.battle); settle(); render();
   }
-  function pact(a) { Battle.act(G.battle, a); G.targeting = false; Battle.auto(G.battle); render(); }
+  function settle() { // D-084: a regular defeat costs a week (once); a boss defeat costs nothing
+    const b = G.battle, df = b && Battle.defeat(b); if (!df || b.settled) return; b.settled = true;
+    if (df.weeksLost && !Calendar.isOver(L, G.cal)) { for (let i = 0; i < df.weeksLost; i++) { if (Worlds.needsChoice(L, G.cal, G.worlds)) break; const r = Calendar.advance(L, G.cal); if (r.weekChanged) autosave(); Worlds.ensure(L, G.cal, G.worlds); } b.defeatNote = 'Now ' + label(G.cal) + '.'; }
+  }
+  function pact(a) { Battle.act(G.battle, a); G.targeting = false; Battle.auto(G.battle); settle(); render(); }
 
   root.addEventListener('click', (ev) => {
     const t = ev.target.closest('button,[data-unit]'); if (!t || t.disabled) return; const d = t.dataset;
@@ -109,7 +117,10 @@
     else if (d.load) { const rec = d.load === 'auto' ? sv.readAuto() : sv.read(+d.load); if (rec) { G.cal = rec.state.cal; G.worlds = rec.state.worlds; G.party = rec.state.party; G.battle = null; if (window.__EW3) window.__EW3.loadSnapshot(rec.state.game); if (window.__EW3) window.__EW3.setMode('menu'); G.msg = 'Loaded ' + (d.load === 'auto' ? 'the autosave' : 'slot ' + d.load) + '.'; } }
     else if (d.clear) { sv.clear(+d.clear); G.msg = 'Cleared slot ' + d.clear + '.'; }
     else if (d.comp) { const i = G.party.indexOf(d.comp); if (i >= 0) G.party.splice(i, 1); else if (G.party.length < T.maxParty) G.party.push(d.comp); }
-    else if (t.id === 'bstart') return startBattle();
+    else if (t.id === 'bstart') return startBattle(false);
+    else if (t.id === 'bstartboss') return startBattle(true);
+    else if (t.id === 'bretry') return startBattle(true);
+    else if (t.id === 'breload') { G.battle = null; G.tab = 'saves'; G.msg = 'Choose a save to reload (the autosave is the last weekly one).'; }
     else if (t.id === 'bend') { G.battle = null; }
     else if (t.id === 'batk') { G.targeting = !G.targeting; }
     else if (t.id === 'bdef') return pact({ type: 'defend' });

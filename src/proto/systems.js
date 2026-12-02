@@ -1,5 +1,5 @@
 // INTERIM prototype systems (D-083). Pure logic, no DOM, so Node can test it. The production versions are TypeScript ports in the Babylon.js build (D-070, D-071).
-// Calendar and worlds: D-044, D-076, D-080 (+ Bible section 11). Saves: D-069, D-073. Battle: D-068, D-072, D-066. Boss/finale rules are not here (UNCONFIRMED).
+// Calendar and worlds: D-044, D-076, D-080 (+ Bible section 11). Saves: D-069, D-073. Battle: D-068, D-072, D-066. Defeat: D-084. Boss/finale rules are not here (UNCONFIRMED).
 (function (root) {
   'use strict';
   const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -64,7 +64,7 @@
       const T = o.tuning; if (o.party.length < 1 || o.party.length > T.maxParty) throw new Error('party must be 1..' + T.maxParty);
       const mk = (u, side, i) => Object.assign({ mp: 0 }, u, { side, idx: i, hpMax: u.hp, alive: true, defending: false });
       const units = o.party.map((u, i) => mk(u, 'party', i)).concat(o.enemies.map((u, i) => mk(u, 'enemy', o.party.length + i)));
-      const b = { units, T, rng: o.rng || Math.random, round: 0, queue: [], at: 0, fleeFails: 0, over: null, log: [] };
+      const b = { units, T, boss: !!o.boss, rng: o.rng || Math.random, round: 0, queue: [], at: 0, fleeFails: 0, over: null, log: [] };
       Battle._round(b); return b;
     },
     order(units) { return units.filter((u) => u.alive).sort((a, c) => (c.spd - a.spd) || (a.side === c.side ? 0 : a.side === 'party' ? -1 : 1) || (a.idx - c.idx)); },
@@ -94,6 +94,10 @@
       do { b.at++; } while (b.at < b.queue.length && !b.queue[b.at].alive);
       if (b.at >= b.queue.length) Battle._round(b); else Battle._arm(b);
       return b;
+    },
+    defeat(b) { // D-084: what a lost battle means depends on whether it was a boss fight
+      if (b.over !== 'lose') return null;
+      return b.boss ? { kind: 'boss', weeksLost: 0, retry: !!b.T.defeat.boss.retryFree, reload: !!b.T.defeat.boss.reload } : { kind: 'regular', weeksLost: b.T.defeat.regular.weeksLost, retry: false, reload: false };
     },
     auto(b) { // let enemies act until it is a party member's turn
       let guard = 50; while (!b.over && guard-- > 0) { const a = Battle.current(b); if (!a || a.side === 'party') break; const ts = Battle.targets(b, a); Battle.act(b, { type: 'attack', target: ts[Math.floor(b.rng() * ts.length)].idx }); }

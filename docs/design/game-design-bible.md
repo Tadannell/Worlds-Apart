@@ -228,6 +228,8 @@ Examples:
 - A poor attempt at communication could require repairing a relationship.
 - A failed activity could create a new story situation.
 
+**Defeat in battle (owner, D-084).** It depends on where and when. A regular (non-boss) defeat returns the player to a safe spot and a week passes. A boss defeat lets the player retry the fight for free from its start, or reload a save.
+
 The player should be allowed to have a genuinely poor exchange year, but the odds of this should be slim. The game should permit failure without eagerly punishing the player.
 
 There is no morality system and no judgment of the player's choices.
