@@ -10,6 +10,7 @@ import { Language } from '../systems/language.ts';
 import * as Dlg from '../systems/dialogue.ts';
 import * as Pzl from '../systems/puzzle.ts';
 import * as Btl from '../systems/battle.ts';
+import * as Prg from '../systems/progression.ts';
 import { createRng } from './rng.ts';
 
 export interface GameEvents extends Record<string, unknown> {
@@ -20,7 +21,9 @@ export interface GameEvents extends Record<string, unknown> {
   /** The language stage rose to `level` (D-007). */
   languageUp: { level: number };
   dialogue: { open: boolean };
-  puzzle: { open: boolean; solved?: boolean };
+  /** first: this was the first time the puzzle was solved, so it counts as a completed major opportunity (D-096 placeholder). */
+  puzzle: { open: boolean; solved?: boolean; first?: boolean };
+  returned: { week: number; month: number };
   battle: { open: boolean; outcome?: Btl.Outcome; weeksLost?: number };
   /** The player went through a door into another area (M4). */
   area: { from: string; to: string };
@@ -35,6 +38,7 @@ export class Game {
   puzzle: Pzl.PuzzleState | null = null;
   /** The open battle, if any (runtime only; saving is blocked during battle). */
   battle: Btl.Battle | null = null;
+  private firstSolve = false;
   readonly events = new EventBus<GameEvents>();
   readonly saves;
   private readonly content: Content;
@@ -149,20 +153,31 @@ export class Game {
   /** Confirms the highlighted entry. Returns the result so the UI can say something. */
   puzzleConfirm(): Pzl.PickResult {
     if (!this.puzzle) return 'none';
+    const fx = this.puzzle.puzzle.effects, had = !!(fx && this.state.world.flags[fx.setFlag]);
     const r = Pzl.confirm(this.puzzle, this.host());
+    if (r === 'correct' && !had) { Prg.gain(this.content.progression, this.state.attributes, 'puzzleSolved'); this.firstSolve = true; }
     if (r === 'leave') {
-      const solved = this.puzzle.solved;
-      this.puzzle = null; this.mode = 'explore';
-      this.events.emit('puzzle', { open: false, solved });
+      const solved = this.puzzle.solved, first = solved && this.firstSolve;
+      this.puzzle = null; this.mode = 'explore'; this.firstSolve = false;
+      this.events.emit('puzzle', { open: false, solved, first });
     }
     return r;
+  }
+
+  /** Completing a major opportunity (placeholder: the first solve of the sample puzzle): back to the hub, the week advances, the game autosaves (D-069, D-096). */
+  returnToHub(): void {
+    const h = this.content.progression.hub;
+    this.arrive(h.area, h);
+    this.advanceWeek();
+    const c = this.state.calendar;
+    this.events.emit('returned', { week: c.week, month: c.month });
   }
 
   /** Starts the named encounter (M6). Encounters are optional: only a marker the player chooses to use starts one (D-011). */
   beginBattle(encounterId: string): boolean {
     const C = this.content.combat, group = C.encounters[encounterId];
     if (!group || this.mode !== 'explore') return false;
-    const party = ['protagonist', ...this.state.party].slice(0, C.maxParty).map((id) => ({ id, ...C.party[id] }));
+    const party = ['protagonist', ...this.state.party].slice(0, C.maxParty).map((id) => ({ id, ...Prg.withBonuses(this.content.progression, this.state.attributes, C.party[id]) }));
     const enemies = group.map((id) => ({ id, ...C.enemies[id] }));
     this.state.rngSeed = (this.state.rngSeed + 1) >>> 0;
     const rng = createRng(this.state.rngSeed);
@@ -182,6 +197,7 @@ export class Game {
     if (!b || !b.over) return;
     const d = Btl.defeat(b), outcome = b.over;
     this.battle = null; this.mode = 'explore';
+    if (outcome === 'win') Prg.gain(this.content.progression, this.state.attributes, 'battleWon');
     if (d && d.kind === 'regular') {
       for (let i = 0; i < d.weeksLost; i++) this.advanceWeek();
       const s = this.content.combat.safeSpot;

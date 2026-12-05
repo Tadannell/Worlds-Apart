@@ -93,6 +93,15 @@ export interface CombatData {
   safeSpot: { area: string; x: number; y: number; dir?: Dir };
 }
 
+/** PLACEHOLDER growth data (D-025 hypothesis, D-027, D-096). Attributes are hidden from the player (D-024). */
+export interface ProgressionData {
+  attributes: Record<string, { kind: 'thematic' | 'combat' }>;
+  /** A thematic attribute raises a combat stat: stat += floor(points * perPoint). */
+  mirror: Record<string, { stat: 'hp' | 'atk' | 'def' | 'spd'; perPoint: number }>;
+  gains: Record<string, Record<string, number>>;
+  hub: { area: string; x: number; y: number; dir?: Dir };
+}
+
 /** Everything the engine reads from data/, after validation. */
 /** One emotion in the shared table (D-057). minShown is the language stage at which the protagonist's face can show it (D-006, D-058). */
 export interface EmotionDef { label: string; family: string; minShown: number; fallback: string; gesture: string; p: Record<string, number> }
@@ -108,4 +117,5 @@ export interface Content {
   emotions: EmotionTable;
   puzzles: Record<string, Puzzle>;
   combat: CombatData;
+  progression: ProgressionData;
 }

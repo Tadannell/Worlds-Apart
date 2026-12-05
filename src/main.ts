@@ -140,7 +140,7 @@ function boot(): void {
       bscene?.dispose(); bscene = null; bbox.hide();
       player.root.setEnabled(true);
       const p = game.state.world.pos; enterArea(p.area, p.x, p.y, p.dir);
-      if (e.weeksLost && note) { note.textContent = '(A week passes.)'; note.hidden = false; noteLeft = 3; }
+      if (e.weeksLost) say('(A week passes.)');
     }
   });
 
@@ -158,6 +158,7 @@ function boot(): void {
   input.onMenu = (d) => { if (game.mode === 'dialog') { game.dialogueMove(d); redraw(); } else if (game.mode === 'puzzle') { game.puzzleMove(d); predraw(); } else if (game.mode === 'battle') bmove(d); };
   const note = $('note');
   let noteLeft = 0;
+  function say(text: string): void { if (note) { note.textContent = text; note.hidden = false; noteLeft = 3; } }
   game.events.on('languageUp', () => {
     if (!note || !content.language.levelUpNote) return;
     note.textContent = content.language.levelUpNote; note.hidden = false; noteLeft = 3;
@@ -177,6 +178,22 @@ function boot(): void {
       fade?.classList.remove('on');
     }, 320);
   }
+  // Completing a major opportunity (placeholder: the first solve of the sample puzzle): fade, back to the hub, the week advances and autosaves
+  game.events.on('puzzle', (e) => {
+    if (e.open || !e.first || !game.beginTravel()) return;
+    fade?.classList.add('on');
+    window.setTimeout(() => {
+      game.returnToHub();
+      const p = game.state.world.pos; enterArea(p.area, p.x, p.y, p.dir);
+      speed = 0; fade?.classList.remove('on');
+      say('(A week passes. Progress is saved.)');
+    }, 320);
+  });
+  // Placeholder quick save and load (D-069, D-073)
+  input.onQuick = (kind) => {
+    if (kind === 'save') say(game.save(1, 'Quick save').ok ? '(Saved to slot 1.)' : '(Cannot save right now.)');
+    else if (game.mode === 'explore' || game.mode === 'dialog') say(game.load(kind === 'auto' ? 'auto' : 1) ? '(Loaded.)' : '(Nothing to load.)');
+  };
   game.events.on('loaded', () => { const p = game.state.world.pos; enterArea(p.area, p.x, p.y, p.dir); });
 
   let time = 0, speed = 0;
@@ -211,13 +228,13 @@ function boot(): void {
     else stage.follow(px, py, dt);
     stage.render();
     hud(walker.x, walker.y, walker.run && walker.moving);
-    if (debug) debug.textContent = `DEBUG · language ${game.languageLevel()} ${content.language.levels[game.languageLevel()]} (${game.state.language.progress.toFixed(2)}) · L cycles`;
+    if (debug) debug.textContent = `DEBUG · language ${game.languageLevel()} ${content.language.levels[game.languageLevel()]} (${game.state.language.progress.toFixed(2)}) · L cycles · ${Object.entries(game.state.attributes).map(([k, v]) => `${k} ${v}`).join(', ') || 'no attribute points'}`;
   });
   window.addEventListener('resize', () => stage.engine.resize());
 
   let lastHud = '';
   function hud(x: number, y: number, running: boolean): void {
-    const s = `${grid.id.toUpperCase()} · ${x},${y}${running ? ' · running' : ''}`;
+    const c = game.state.calendar, s = `${grid.id.toUpperCase()} · month ${c.month}, week ${c.week} · ${x},${y}${running ? ' · running' : ''}`;
     if (s !== lastHud) { lastHud = s; const el = $('where'); if (el) el.textContent = s; }
   }
 

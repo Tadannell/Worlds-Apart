@@ -84,6 +84,7 @@ Testing note: Node 22.18+ strips TypeScript types itself, so tests run TypeScrip
 - **M1 Core:** built (D-088): `src/core/` (state, events, rng, calendar, saves, game facade), `src/systems/world-order.ts`, `src/content/`.
 - **M2 Walk:** built with PLACEHOLDER art (D-088): `src/systems/exploration.ts`, `src/render/`, `src/ui/input.ts`, `src/main.ts`.
 - **M3 Dialogue, first slice:** built (D-089): JSON scene, `src/systems/dialogue.ts`, `src/systems/language.ts`, `src/ui/dialogue-box.ts`. **M3 portrait panel** built (D-092): `src/systems/emotion.ts`, `src/ui/portrait/portrait-panel.ts`. The drawing rig is now TypeScript (`src/ui/portrait/rig.ts`, D-093). Still to do: NPC-specific portrait definitions.
+- **M7 Growth and return:** built (D-096): `src/systems/progression.ts`, `data/progression/PLACEHOLDER-growth.js`, `Game.returnToHub`, quick save keys. Placeholder formulas.
 - **M6 Combat, first version:** built (D-095): `src/systems/battle.ts`, `src/render/battle-scene.ts`, `src/ui/battle-box.ts`, an optional encounter marker in the hobby space. One placeholder encounter; no skills or items (UNCONFIRMED).
 - **M5 Puzzle:** built (D-094): `src/systems/puzzle.ts`, `src/ui/puzzle-box.ts`, `data/puzzles/PLACEHOLDER-puzzle-sample.json`, reached from marker tiles in the hobby space. One placeholder type only.
 - **M4 Hub and portal:** built (D-093): doors with a fade, `Game.beginTravel`/`arrive`, `portalExit`; the school club door opens after the invitation and leads to the placeholder hobby space and back.

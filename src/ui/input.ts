@@ -16,6 +16,8 @@ export class Input {
   onMenu: (d: Dir) => void = () => {};
   /** Debug key L. */
   onDebug: () => void = () => {};
+  /** Placeholder quick save and load until a menu exists (D-069, D-073): F5 saves slot 1, F9 loads slot 1, F8 loads the autosave. */
+  onQuick: (kind: 'save' | 'load' | 'auto') => void = () => {};
 
   constructor(target: Window, pad?: HTMLElement | null) {
     target.addEventListener('keydown', (e) => {
@@ -23,6 +25,9 @@ export class Input {
       if (d) { if (!e.repeat) this.onMenu(d); this.press(d); e.preventDefault(); }
       else if (ACT.has(e.code)) { if (!e.repeat) this.onAct(); e.preventDefault(); }
       else if (e.code === 'KeyL' && !e.repeat) this.onDebug();
+      else if (e.code === 'F5' && !e.repeat) { this.onQuick('save'); e.preventDefault(); }
+      else if (e.code === 'F9' && !e.repeat) { this.onQuick('load'); e.preventDefault(); }
+      else if (e.code === 'F8' && !e.repeat) { this.onQuick('auto'); e.preventDefault(); }
       if (RUN.has(e.code)) this.runKeys.add(e.code);
       if (d || RUN.has(e.code) || ACT.has(e.code)) this.onAnyInput();
     });

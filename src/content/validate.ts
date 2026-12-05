@@ -89,6 +89,14 @@ function checkCombat(c: Content['combat'], maps: Record<string, AreaDef>): void 
   need(t && !'#wbxoP'.includes(t), 'combat safeSpot is not open floor in a known area');
 }
 
+function checkProgression(p: Content['progression'], maps: Record<string, AreaDef>): void {
+  need(p && p.attributes && p.mirror && p.gains && p.hub, 'progression data missing (data/progression/PLACEHOLDER-growth.js)');
+  for (const [id, m] of Object.entries(p.mirror)) need(p.attributes[id] && ['hp', 'atk', 'def', 'spd'].includes(m.stat) && m.perPoint >= 0, `progression mirror "${id}" is malformed`);
+  for (const [src, g] of Object.entries(p.gains)) for (const [attr, n] of Object.entries(g)) need(p.attributes[attr] && n > 0, `progression gain "${src}" names unknown attribute "${attr}" or a non-positive amount`);
+  const t = maps[p.hub.area]?.rows[p.hub.y]?.[p.hub.x];
+  need(t && !'#wbxoP'.includes(t), 'progression hub is not open floor in a known area');
+}
+
 export function validateContent(raw: unknown): Content {
   need(raw && typeof raw === 'object', 'window.EW_DATA is missing (are the data/ scripts loaded?)');
   const d = raw as Partial<Content>;
@@ -101,6 +109,7 @@ export function validateContent(raw: unknown): Content {
   need(d.puzzles && typeof d.puzzles === 'object', 'puzzles missing (data/puzzles/*.json)');
   checkEmotions(d.emotions as EmotionTable);
   checkCombat(d.combat as Content['combat'], d.maps);
+  checkProgression(d.progression as Content['progression'], d.maps);
   for (const [id, a] of Object.entries(d.maps)) checkArea(id, a, d.maps!);
   for (const [file, pz] of Object.entries(d.puzzles)) checkPuzzle(file, pz, d as Pick<Content, 'language'>);
   for (const [id, a] of Object.entries(d.maps)) for (const [key, m] of Object.entries(a.markers ?? {})) { need(!!m.puzzle !== !!m.encounter, `map "${id}" marker ${key} must name exactly one of puzzle or encounter`); if (m.puzzle) need(Object.values(d.puzzles).some((pz) => pz.id === m.puzzle), `map "${id}" marker ${key} names unknown puzzle "${m.puzzle}"`); if (m.encounter) need(m.encounter in d.combat!.encounters, `map "${id}" marker ${key} names unknown encounter "${m.encounter}"`); }

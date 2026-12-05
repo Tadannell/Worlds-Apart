@@ -15,6 +15,7 @@ export const DATA_FILES = [
   'data/language/PLACEHOLDER-poc-language.js',
   'data/characters/PLACEHOLDER-emotions.js',
   'data/enemies/PLACEHOLDER-combat-tuning.js',
+  'data/progression/PLACEHOLDER-growth.js',
 ];
 
 /** JSON scene files (D-073), keyed by file name without .json. Must match the imports in src/content/browser-data.ts. */
