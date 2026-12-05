@@ -1,0 +1,22 @@
+{
+  // D-071 / D-087: TypeScript is type-checked by `tsc --noEmit`; Vite (browser) and Node's built-in type stripping (tests) run it.
+  // Only erasable syntax (no enums, namespaces or parameter properties), so Node can strip types without a compile step.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "types": ["node", "vite/client"]
+  },
+  "include": ["src/main.ts", "src/core", "src/systems", "src/content", "src/render", "src/ui", "tests/**/*.ts", "vite.config.ts"]
+}

@@ -1,6 +1,10 @@
 # Handoff for building on the owner's computer (D-067)
 
-The cloud workspace cannot install packages or load CDNs, so the Babylon.js engine is built by Claude Code running on the owner's computer, in this repo. This file is the starting brief for that session. It adds no design.
+**Historical (2026-12-05):** the Three.js and Canvas prototypes this file mentions were removed in D-090; references to `src/poc/` and `src/poc3d/` below are to git history, and the "Playing the prototype now" section no longer applies (run `npm run dev` instead).
+
+**Update 2026-12-05 (D-086):** npm now works in the cloud session, and M0 (scaffold), M1 (core) and M2 (walk) were built there. A session on the owner's computer continues from M3 with the same commands (`npm install`, `npm run dev`, `npm run check`); skip steps 1, 2 and the M2 part of step 4 below.
+
+Originally the cloud workspace could not install packages or load CDNs, so the Babylon.js engine was to be built by Claude Code running on the owner's computer, in this repo. This file is the starting brief for that session. It adds no design.
 
 ## Read first, in order
 `CLAUDE.md`, `docs/00-index.md`, `docs/design/game-design-bible.md`, `docs/decisions/decision-log.md` (check what is Approved vs Recommended), `docs/decisions/open-questions.md`, then `technical-architecture.md` (a DRAFT, D-070).

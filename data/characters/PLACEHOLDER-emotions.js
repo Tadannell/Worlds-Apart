@@ -1,7 +1,7 @@
 // PLACEHOLDER — emotion construct vocabulary (D-057 emotions, D-058 language gating, D-059 staging). Recommended by Claude, NOT approved. No canon: these are art-side parameter poses
 // and a proposed gating table, not story. Shared by EVERY character (protagonists and NPCs); a character only supplies its own face, hair and body.
 //
-// p       parameter pose for src/portrait/rig.js (see EWPortrait.DEFAULTS); omitted keys stay neutral.
+// p       parameter pose for src/ui/portrait/rig.ts (see EWPortrait.DEFAULTS); omitted keys stay neutral.
 // gesture arm pose key (EWPortrait.GESTURES).
 // minShown  proposed language level (D-007 stages 0-4) at which the PROTAGONIST can SHOW this emotion. Below it, the shown face falls back to `fallback`
 //           while the felt emotion is revealed only in the inner-voice frame (D-006: expression depends on development). NPCs ignore minShown.

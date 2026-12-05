@@ -1,0 +1,82 @@
+{
+  "_header": "PLACEHOLDER dialogue scene (D-073 JSON scene format, D-089). Not canon: no real characters or story. Converted from PLACEHOLDER-poc-dialogue.js. Token display rule (D-035), given the protagonist's language level L: L >= token.lv shows text; L == token.lv - 1 shows '...' (only when token.lv >= 2); otherwise glyphs. Choices needing more language than L show '...' and cannot be picked (D-006); minLang 0 choices are always available, so staying limited is a legitimate route (D-038). node.emo is the NPC's emotion, choice.emo is what the protagonist FEELS (D-057, D-058). effects: setFlag sets a flag once; growth names a key in data/language (D-037).",
+  "id": "invite",
+  "npc": "student",
+  "speaker": "PLACEHOLDER STUDENT",
+  "start": [
+    { "ifFlag": "inviteAccepted", "node": "after_accept" },
+    { "node": "invite" }
+  ],
+  "nodes": {
+    "invite": {
+      "emo": "excited",
+      "cue": "(They smile, wave you over, and point down the hall.)",
+      "tokens": [
+        { "g": "△□", "t": "Hello!", "lv": 1 },
+        { "g": "○△□", "t": "Do you want", "lv": 3 },
+        { "g": "◇○", "t": "to come to the", "lv": 3 },
+        { "g": "□□△", "t": "club", "lv": 2 },
+        { "g": "△◇", "t": "after class?", "lv": 3 }
+      ],
+      "choices": ["nod", "yes", "full", "ask", "shake"]
+    },
+    "ask_reply": {
+      "emo": "content",
+      "cue": "(They laugh and make a small circle with their hands.)",
+      "tokens": [
+        { "g": "◇△", "t": "It's hard", "lv": 2 },
+        { "g": "□○△", "t": "to explain.", "lv": 3 },
+        { "g": "△△□", "t": "Come and see!", "lv": 2 }
+      ],
+      "choices": ["nod", "yes", "full", "shake"]
+    },
+    "accept_gesture": {
+      "emo": "joy",
+      "cue": "(They beam and gesture toward the door on the far wall.)",
+      "tokens": [
+        { "g": "□△○", "t": "Great!", "lv": 1 },
+        { "g": "◇◇△", "t": "This way", "lv": 2 },
+        { "g": "○□", "t": "- the club room is down there.", "lv": 3 }
+      ],
+      "effects": [{ "setFlag": "inviteAccepted", "growth": "acceptedInvitation" }],
+      "end": true
+    },
+    "accept_verbal": {
+      "emo": "joy",
+      "cue": "(They beam and gesture toward the door on the far wall.)",
+      "tokens": [
+        { "g": "□△○", "t": "Great!", "lv": 1 },
+        { "g": "◇◇△", "t": "I'm glad you understood.", "lv": 3 },
+        { "g": "○□", "t": "The club room is down there.", "lv": 3 }
+      ],
+      "effects": [{ "setFlag": "inviteAccepted", "growth": "acceptedInvitation" }],
+      "end": true
+    },
+    "shake_reply": {
+      "emo": "content",
+      "cue": "(They shrug kindly and wave.)",
+      "tokens": [
+        { "g": "△□", "t": "OK!", "lv": 1 },
+        { "g": "○◇△", "t": "Come find me", "lv": 3 },
+        { "g": "□△△", "t": "if you change your mind.", "lv": 3 }
+      ],
+      "end": true
+    },
+    "after_accept": {
+      "emo": "content",
+      "cue": "(They point at the door and give a thumbs-up.)",
+      "tokens": [
+        { "g": "◇□△", "t": "The door is open now.", "lv": 3 },
+        { "g": "△○", "t": "Go on!", "lv": 1 }
+      ],
+      "end": true
+    }
+  },
+  "choices": {
+    "nod": { "minLang": 0, "emo": "content", "label": "(Nod and smile.)", "next": "accept_gesture" },
+    "yes": { "minLang": 2, "emo": "excited", "label": "Yes. Club. Yes!", "next": "accept_verbal" },
+    "full": { "minLang": 3, "emo": "moved", "label": "Yes, I'd like to see the club!", "next": "accept_verbal" },
+    "ask": { "minLang": 3, "emo": "curious", "label": "What do you do in the club?", "next": "ask_reply" },
+    "shake": { "minLang": 0, "emo": "worried", "label": "(Shake your head, unsure.)", "next": "shake_reply" }
+  }
+}

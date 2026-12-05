@@ -65,7 +65,7 @@ Language and culture are part of puzzles alongside hobby knowledge (D-014); a st
 | M0 Scaffold | npm project, Vite, TypeScript, Babylon installed, dev server at localhost, existing tests green | none (tooling approved, D-071) |
 | M1 Core | state, events, calendar, 10 slots plus autosave, tests (D-073) | none |
 | M2 Walk | Babylon 2.5D scene, tile movement, walk/run, camera, one placeholder area | none |
-| M3 Dialogue | line format, language display, portrait stage, felt vs shown | dialogue authoring format |
+| M3 Dialogue | line format, language display, portrait stage, felt vs shown | none now: authoring format is JSON scenes (D-073) |
 | M4 Hub and portal | school-like area, club door, transition to a placeholder hobby space | none (placeholders) |
 | M5 Puzzle | one placeholder puzzle using language | puzzle types |
 | M6 Combat | turn-based battle with placeholder enemy, flee chance, side view (D-072) | abilities, companions |
@@ -77,4 +77,15 @@ Story, characters, worlds, month map, non-combat boss routes, hobbies, which com
 ## Open questions
 See `../decisions/open-questions.md`. Tooling is approved (D-071). Still open: how the finished game is shared. Note that GitHub Pages publishes publicly and private-repo Pages needs a paid plan, and likeness art must never be in the public repo (D-053), so a public build would use placeholder art only.
 
-Testing note: plain Node tests do not run TypeScript directly. The proposal is to compile with Vite/esbuild or run tests against the built output; the first local session should pick the simplest route and log it.
+Testing note: Node 22.18+ strips TypeScript types itself, so tests run TypeScript sources directly with `node`; `tsconfig.json` allows only erasable syntax to keep that working (D-087).
+
+## Progress
+- **M0 Scaffold:** built (D-087). `npm run dev`, `build`, `typecheck`, `test`.
+- **M1 Core:** built (D-088): `src/core/` (state, events, rng, calendar, saves, game facade), `src/systems/world-order.ts`, `src/content/`.
+- **M2 Walk:** built with PLACEHOLDER art (D-088): `src/systems/exploration.ts`, `src/render/`, `src/ui/input.ts`, `src/main.ts`.
+- **M3 Dialogue, first slice:** built (D-089): JSON scene, `src/systems/dialogue.ts`, `src/systems/language.ts`, `src/ui/dialogue-box.ts`. **M3 portrait panel** built (D-092): `src/systems/emotion.ts`, `src/ui/portrait/portrait-panel.ts`. The drawing rig is now TypeScript (`src/ui/portrait/rig.ts`, D-093). Still to do: NPC-specific portrait definitions.
+- **M7 Growth and return:** built (D-096): `src/systems/progression.ts`, `data/progression/PLACEHOLDER-growth.js`, `Game.returnToHub`, quick save keys. Placeholder formulas.
+- **M6 Combat, first version:** built (D-095): `src/systems/battle.ts`, `src/render/battle-scene.ts`, `src/ui/battle-box.ts`, an optional encounter marker in the hobby space. One placeholder encounter; no skills or items (UNCONFIRMED).
+- **M5 Puzzle:** built (D-094): `src/systems/puzzle.ts`, `src/ui/puzzle-box.ts`, `data/puzzles/PLACEHOLDER-puzzle-sample.json`, reached from marker tiles in the hobby space. One placeholder type only.
+- **M4 Hub and portal:** built (D-093): doors with a fade, `Game.beginTravel`/`arrive`, `portalExit`; the school club door opens after the invitation and leads to the placeholder hobby space and back.
+- Verified in headless Chromium with software WebGL only.

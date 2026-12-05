@@ -26,7 +26,7 @@ def status_key(raw):
     if r.startswith("superseded"): return "superseded"
     if r.startswith("approved"): return "approved"
     if r.startswith("hypothesis"): return "hypothesis"
-    if r.startswith("recommended"): return "proposed"
+    if r.startswith("recommended") or r.startswith("proposed"): return "proposed"
     return "other"
 
 def cells(line):

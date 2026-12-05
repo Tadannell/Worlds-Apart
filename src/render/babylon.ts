@@ -1,0 +1,24 @@
+// The one place the build imports Babylon.js (P-010). Per-module paths keep the bundle to what is used;
+// the side-effect imports register scene components that the classes below need at runtime.
+export { Engine } from '@babylonjs/core/Engines/engine.js';
+export { Scene } from '@babylonjs/core/scene.js';
+export { Color3 } from '@babylonjs/core/Maths/math.color.js';
+export { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
+export { FreeCamera } from '@babylonjs/core/Cameras/freeCamera.js';
+export { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight.js';
+export { DirectionalLight } from '@babylonjs/core/Lights/directionalLight.js';
+export { PointLight } from '@babylonjs/core/Lights/pointLight.js';
+export { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator.js';
+export { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
+export { Texture } from '@babylonjs/core/Materials/Textures/texture.js';
+export { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture.js';
+export { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder.js';
+export { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
+export type { Mesh } from '@babylonjs/core/Meshes/mesh.js';
+export { DefaultRenderingPipeline } from '@babylonjs/core/PostProcesses/RenderPipeline/Pipelines/defaultRenderingPipeline.js';
+export { DepthOfFieldEffectBlurLevel } from '@babylonjs/core/PostProcesses/depthOfFieldEffect.js';
+export { MotionBlurPostProcess } from '@babylonjs/core/PostProcesses/motionBlurPostProcess.js';
+import '@babylonjs/core/Rendering/geometryBufferRendererSceneComponent.js';
+import '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent.js';
+import '@babylonjs/core/Rendering/depthRendererSceneComponent.js';
+import '@babylonjs/core/PostProcesses/RenderPipeline/postProcessRenderPipelineManagerSceneComponent.js';
