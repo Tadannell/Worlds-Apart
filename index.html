@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Exchange Worlds (prototype)</title>
+  <title>Exchange Worlds</title>
   <style>
     :root { color-scheme: dark; --ink: #f4f1ff; --dim: #8e86c9; --panel: rgba(10, 8, 28, .78); }
     * { box-sizing: border-box; }
@@ -14,22 +14,44 @@
     #where { top: 10px; left: 10px; }
     #hint { bottom: 12px; left: 50%; transform: translateX(-50%); color: var(--dim); text-align: center; }
     #fail { top: 40%; left: 50%; transform: translateX(-50%); max-width: 32rem; color: #ffb4a8; pointer-events: auto; }
+    #dialog { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(44rem, calc(100vw - 24px)); padding: 12px 16px; background: var(--panel); border: 1px solid #3a6; border-color: #5a52a8; border-radius: 6px; }
+    #dialog[hidden], #note[hidden], #debug[hidden] { display: none; }
+    #dspeaker { color: #ffd98c; margin-bottom: 4px; }
+    #dtext { font-size: 18px; min-height: 1.5em; }
+    .tok.glyph { color: #b9b2ff; letter-spacing: .08em; } .tok.almost { color: var(--dim); }
+    #dcue { color: var(--dim); font-style: italic; margin-top: 4px; min-height: 1.4em; }
+    #dchoices { list-style: none; margin: 8px 0 0; padding: 0; } #dchoices:empty { display: none; }
+    #dchoices li { padding: 8px 10px; min-height: 44px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; }
+    #dchoices li.sel { background: #3a3470; outline: 1px solid #8fa6ff; } #dchoices li.locked { color: var(--dim); cursor: default; }
+    #dchoices li:focus-visible { outline: 2px solid #ffd98c; }
+    @media (pointer: fine) { #dchoices li { min-height: 30px; padding: 4px 10px; } #dialog { bottom: 8px; } }
+    #dnext { color: var(--dim); text-align: right; font-size: 12px; }
+    #note { top: 56px; left: 10px; max-width: 24rem; }
+    #debug { top: 10px; right: 10px; color: var(--dim); }
     #pad { position: fixed; bottom: 16px; left: 16px; display: none; grid-template: repeat(3, 52px) / repeat(3, 52px); gap: 4px; user-select: none; }
     #pad button, #run { background: var(--panel); color: var(--ink); border: 1px solid #3a3470; border-radius: 8px; font: inherit; touch-action: none; }
+    #act { position: fixed; bottom: 120px; right: 24px; width: 72px; height: 72px; border-radius: 50%; display: none; background: var(--panel); color: var(--ink); border: 1px solid #3a3470; font: inherit; touch-action: none; }
     #run { position: fixed; bottom: 32px; right: 24px; width: 72px; height: 72px; border-radius: 50%; display: none; }
-    @media (pointer: coarse) { #pad { display: grid; } #run { display: block; } #hint { display: none; } }
+    @media (pointer: coarse) { #pad { display: grid; } #run, #act { display: block; } #dialog { bottom: 220px; } #hint { display: none; } }
   </style>
 </head>
 <body>
   <canvas id="game" tabindex="0"></canvas>
   <div id="where" class="hud">…</div>
-  <div id="hint" class="hud">Arrows / WASD to walk · hold Shift to run</div>
+  <div id="hint" class="hud">Arrows / WASD to walk · hold Shift to run · Space to talk</div>
+  <div id="note" class="hud" hidden></div>
+  <div id="debug" class="hud" hidden></div>
+  <div id="dialog" hidden>
+    <div id="dspeaker"></div><div id="dtext"></div><div id="dcue"></div>
+    <ul id="dchoices"></ul><div id="dnext">Space / Enter to continue</div>
+  </div>
   <div id="fail" class="hud" hidden></div>
   <div id="pad">
     <span></span><button data-dir="up" aria-label="up">▲</button><span></span>
     <button data-dir="left" aria-label="left">◀</button><span></span><button data-dir="right" aria-label="right">▶</button>
     <span></span><button data-dir="down" aria-label="down">▼</button><span></span>
     <button id="run" data-run aria-label="run">RUN</button>
+    <button id="act" data-act aria-label="talk">A</button>
   </div>
   <script type="module" src="/src/main.ts"></script>
 </body>

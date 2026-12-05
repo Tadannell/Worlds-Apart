@@ -15,6 +15,13 @@ export const DATA_FILES = [
   'data/language/PLACEHOLDER-poc-language.js',
 ];
 
+/** JSON scene files (D-073), keyed by file name without .json. Must match the imports in src/content/browser-data.ts. */
+export const SCENE_FILES = ['data/dialogue/PLACEHOLDER-scene-invite.json'];
+
+export function loadScenes(): Record<string, unknown> {
+  return Object.fromEntries(SCENE_FILES.map((f) => [path.basename(f, '.json'), JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'))]));
+}
+
 export function loadRaw(files = DATA_FILES): Record<string, unknown> {
   const ctx: { window: Record<string, unknown> } = { window: {} };
   ctx.window.window = ctx.window;
@@ -24,5 +31,5 @@ export function loadRaw(files = DATA_FILES): Record<string, unknown> {
 }
 
 export function loadContent(): Content {
-  return validateContent(loadRaw());
+  return validateContent({ ...loadRaw(), scenes: loadScenes() });
 }

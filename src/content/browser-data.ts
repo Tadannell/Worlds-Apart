@@ -5,6 +5,7 @@ import '../../data/worlds/world-roster.js';
 import '../../data/worlds/PLACEHOLDER-poc-maps.js';
 import '../../data/worlds/PLACEHOLDER-explore-tuning.js';
 import '../../data/language/PLACEHOLDER-poc-language.js';
+import invite from '../../data/dialogue/PLACEHOLDER-scene-invite.json';
 import { validateContent } from './validate.ts';
 import type { Content } from './types.ts';
 
@@ -13,5 +14,6 @@ declare global {
 }
 
 export function loadBrowserContent(): Content {
-  return validateContent(window.EW_DATA);
+  // JSON scenes (D-073) are imported above and keyed by file name, the same key tests/helpers/load-data.ts uses
+  return validateContent({ ...(window.EW_DATA as object), scenes: { 'PLACEHOLDER-scene-invite': invite } });
 }

@@ -6,17 +6,24 @@ import { EventBus } from './events.ts';
 import { createSaveStore, type KeyValueStorage, type Mode, type WriteResult } from './save.ts';
 import { createState, type GameState } from './state.ts';
 import { WorldOrder } from '../systems/world-order.ts';
+import { Language } from '../systems/language.ts';
+import * as Dlg from '../systems/dialogue.ts';
 
 export interface GameEvents extends Record<string, unknown> {
   week: { month: number; week: number; monthChanged: boolean; over: boolean };
   moved: { area: string; x: number; y: number; dir: Dir };
   loaded: { slot: number | 'auto' };
   saved: { slot: number | 'auto' };
+  /** The language stage rose to `level` (D-007). */
+  languageUp: { level: number };
+  dialogue: { open: boolean };
 }
 
 export class Game {
   state: GameState;
   mode: Mode = 'explore';
+  /** The open conversation, if any (runtime only, not saved). */
+  dialogue: Dlg.DialogueState | null = null;
   readonly events = new EventBus<GameEvents>();
   readonly saves;
   private readonly content: Content;
@@ -54,11 +61,55 @@ export class Game {
     return r;
   }
 
+  languageLevel(): number { return Language.level(this.state.language.progress, this.content.language.maxLevel); }
+
+  /** Adds language progress (D-036: never negative). Emits languageUp when the stage rises. Returns true if it did. */
+  addLanguage(amount: number): boolean {
+    const before = this.languageLevel(), max = this.content.language.maxLevel;
+    this.state.language.progress = Language.add(this.state.language.progress, amount, max);
+    const after = this.languageLevel();
+    if (after > before) this.events.emit('languageUp', { level: after });
+    return after > before;
+  }
+
+  /** Debug only (D-024: hidden in the real game): sets the stage directly, which can lower it. */
+  debugSetLanguageLevel(level: number): void {
+    this.state.language.progress = Math.max(0, Math.min(this.content.language.maxLevel, level));
+    if (this.dialogue) Dlg.refresh(this.dialogue, this.languageLevel());
+  }
+
+  sceneForNpc(npcId: string) { return Object.values(this.content.scenes).find((s) => s.npc === npcId); }
+
+  private host(): Dlg.DialogueHost {
+    return { level: () => this.languageLevel(), flags: this.state.world.flags, grow: (k) => void this.addLanguage(this.content.language.growth[k] ?? 0) };
+  }
+
+  /** Starts a conversation. Saving stays allowed in dialogue (D-073). */
+  talk(npcId: string): boolean {
+    const scene = this.sceneForNpc(npcId);
+    if (!scene || this.mode !== 'explore') return false;
+    this.mode = 'dialog';
+    this.dialogue = Dlg.begin(scene, this.host());
+    this.events.emit('dialogue', { open: true });
+    return true;
+  }
+
+  dialogueConfirm(): void {
+    if (!this.dialogue) return;
+    if (Dlg.confirm(this.dialogue, this.host())) {
+      this.dialogue = null; this.mode = 'explore';
+      this.events.emit('dialogue', { open: false });
+    }
+  }
+
+  dialogueMove(dir: Dir): void { if (this.dialogue) Dlg.moveSelection(this.dialogue, dir); }
+
   load(slot: number | 'auto'): boolean {
     const rec = slot === 'auto' ? this.saves.readAuto() : this.saves.read(slot);
     if (!rec || !this.content.maps[rec.state.world.pos.area]) return false;
     this.state = rec.state;
     this.mode = 'explore';
+    if (this.dialogue) { this.dialogue = null; this.events.emit('dialogue', { open: false }); }
     this.events.emit('loaded', { slot });
     return true;
   }

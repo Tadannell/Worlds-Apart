@@ -7,5 +7,7 @@ window.EW_DATA.language = {
   levels: ["Foreign", "Words", "Phrases", "Conversational", "Advanced"],
   maxLevel: 4,
   // PLACEHOLDER growth tuning (D-037). Hidden from the player in the real game (D-024).
-  growth: { conversation: 0.4, acceptedInvitation: 0.3, firstWorldEntry: 0.3 }
+  growth: { conversation: 0.4, acceptedInvitation: 0.3, firstWorldEntry: 0.3 },
+  // PLACEHOLDER note shown once when the stage rises (D-089)
+  levelUpNote: '(Some of it is starting to make sense.)'
 };

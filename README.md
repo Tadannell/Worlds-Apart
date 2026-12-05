@@ -32,7 +32,7 @@ exchange-worlds/
 Needs Node 22.18 or newer.
 ```bash
 npm install
-npm run dev        # open the printed localhost address; arrows/WASD walk, Shift runs
+npm run dev        # open the printed localhost address; arrows/WASD walk, Shift runs, Space talks
 npm run check      # typecheck, all tests, production build
 ```
-`npm run build` writes a static site to `dist/`. The current build is milestone M2: walking around one PLACEHOLDER school area in 2.5D (D-088).
+`npm run build` writes a static site to `dist/`. The current build walks one PLACEHOLDER school area in 2.5D and talks to its student (D-088, D-089). Add `#debug` to the address to see and change the hidden language stage.

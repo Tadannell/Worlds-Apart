@@ -3,7 +3,8 @@
 import { loadBrowserContent } from './content/browser-data.ts';
 import { Game } from './core/game.ts';
 import { memoryStorage, type KeyValueStorage } from './core/save.ts';
-import { makeGrid, makeWalker, portalOpen, stepWalker, walkerPos, walkFrame } from './systems/exploration.ts';
+import { DIRS, makeGrid, makeWalker, npcAt, portalOpen, stepWalker, walkerPos, walkFrame } from './systems/exploration.ts';
+import { DialogueBox } from './ui/dialogue-box.ts';
 import { Stage } from './render/stage.ts';
 import { PAL_NPC, PAL_PLAYER, FRAMES } from './render/placeholder-art.ts';
 import { Input } from './ui/input.ts';
@@ -48,11 +49,32 @@ function boot(): void {
   const input = new Input(window, $('pad'));
   input.onAnyInput = () => { const h = $('hint'); if (h) h.hidden = true; };
 
+  // ---- talking (M3) ----
+  const dbox = new DialogueBox((i) => { if (game.dialogue) { game.dialogue.sel = i; game.dialogueConfirm(); redraw(); } });
+  function redraw(): void { if (game.dialogue) dbox.render(game.dialogue, game.languageLevel()); else dbox.hide(); }
+  input.onAct = () => {
+    if (game.mode === 'dialog') { game.dialogueConfirm(); redraw(); return; }
+    if (game.mode !== 'explore' || walker.moving) return;
+    const [dx, dy] = DIRS[walker.dir], npc = npcAt(grid, walker.x + dx, walker.y + dy);
+    if (npc && game.talk(npc.id)) redraw();
+  };
+  input.onMenu = (d) => { if (game.mode === 'dialog') { game.dialogueMove(d); redraw(); } };
+  const note = $('note');
+  let noteLeft = 0;
+  game.events.on('languageUp', () => {
+    if (!note || !content.language.levelUpNote) return;
+    note.textContent = content.language.levelUpNote; note.hidden = false; noteLeft = 3;
+  });
+  // Debug (D-024: the language stage is hidden in the real game): add #debug to the address to see it and cycle it with L.
+  const debug = location.hash === '#debug' ? $('debug') : null;
+  if (debug) { debug.hidden = false; input.onDebug = () => { game.debugSetLanguageLevel((game.languageLevel() + 1) % (content.language.maxLevel + 1)); redraw(); }; }
+
   let time = 0, speed = 0;
   stage.engine.runRenderLoop(() => {
     const dt = Math.min(0.05, stage.engine.getDeltaTime() / 1000);
     time += dt;
-    const r = stepWalker(grid, walker, dt, { dir: input.dir, run: input.run }, game.state.world.flags, content.explore.movement);
+    if (noteLeft > 0 && (noteLeft -= dt) <= 0 && note) note.hidden = true;
+    const r = stepWalker(grid, walker, dt, { dir: game.mode === 'explore' ? input.dir : null, run: input.run }, game.state.world.flags, content.explore.movement);
     if (r.arrived || r.turned) game.setPosition(walker.x, walker.y, walker.dir);
 
     const { px, py } = walkerPos(walker);
@@ -74,6 +96,7 @@ function boot(): void {
     stage.follow(px, py, dt);
     stage.render();
     hud(walker.x, walker.y, walker.run && walker.moving);
+    if (debug) debug.textContent = `DEBUG · language ${game.languageLevel()} ${content.language.levels[game.languageLevel()]} (${game.state.language.progress.toFixed(2)}) · L cycles`;
   });
   window.addEventListener('resize', () => stage.engine.resize());
 

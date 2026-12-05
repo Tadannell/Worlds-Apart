@@ -29,6 +29,31 @@ export interface LanguageData {
   levels: string[];
   maxLevel: number;
   growth: Record<string, number>;
+  levelUpNote?: string;
+}
+
+/** One unit of speech: readable text, its glyph form, and the language stage that unlocks it (D-035). */
+export interface DialogueToken { g: string; t: string; lv: number }
+/** setFlag sets a flag once; growth (a key in LanguageData.growth) is added the first time only. */
+export interface DialogueEffect { setFlag: string; growth?: string }
+export interface DialogueNode {
+  emo: string;            // the NPC's emotion on this line (D-057)
+  cue?: string;           // what is seen when the words are not understood
+  tokens: DialogueToken[];
+  choices?: string[];
+  effects?: DialogueEffect[];
+  end?: boolean;
+}
+/** What the protagonist can say or do; minLang gates expression (D-006); emo is what they FEEL (D-058). */
+export interface DialogueChoice { minLang: number; emo: string; label: string; next: string }
+/** A JSON scene file under data/dialogue/ (D-073). */
+export interface Scene {
+  id: string;
+  npc: string;
+  speaker: string;
+  start: { ifFlag?: string; node: string }[];
+  nodes: Record<string, DialogueNode>;
+  choices: Record<string, DialogueChoice>;
 }
 
 export interface RosterEntry { label: string; block: string; host: { role: string; want: string } }
@@ -49,4 +74,5 @@ export interface Content {
   maps: Record<string, AreaDef>;
   language: LanguageData;
   explore: ExploreTuning;
+  scenes: Record<string, Scene>;
 }

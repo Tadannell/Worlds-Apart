@@ -65,7 +65,7 @@ Language and culture are part of puzzles alongside hobby knowledge (D-014); a st
 | M0 Scaffold | npm project, Vite, TypeScript, Babylon installed, dev server at localhost, existing tests green | none (tooling approved, D-071) |
 | M1 Core | state, events, calendar, 10 slots plus autosave, tests (D-073) | none |
 | M2 Walk | Babylon 2.5D scene, tile movement, walk/run, camera, one placeholder area | none |
-| M3 Dialogue | line format, language display, portrait stage, felt vs shown | dialogue authoring format |
+| M3 Dialogue | line format, language display, portrait stage, felt vs shown | none now: authoring format is JSON scenes (D-073) |
 | M4 Hub and portal | school-like area, club door, transition to a placeholder hobby space | none (placeholders) |
 | M5 Puzzle | one placeholder puzzle using language | puzzle types |
 | M6 Combat | turn-based battle with placeholder enemy, flee chance, side view (D-072) | abilities, companions |
@@ -83,4 +83,5 @@ Testing note: Node 22.18+ strips TypeScript types itself, so tests run TypeScrip
 - **M0 Scaffold:** built (D-087). `npm run dev`, `build`, `typecheck`, `test`.
 - **M1 Core:** built (D-088): `src/core/` (state, events, rng, calendar, saves, game facade), `src/systems/world-order.ts`, `src/content/`.
 - **M2 Walk:** built with PLACEHOLDER art (D-088): `src/systems/exploration.ts`, `src/render/`, `src/ui/input.ts`, `src/main.ts`.
-- Verified in headless Chromium with software WebGL only. Next: M3 Dialogue (needs the JSON scene format of D-073 written down).
+- **M3 Dialogue, first slice:** built (D-089): JSON scene, `src/systems/dialogue.ts`, `src/systems/language.ts`, `src/ui/dialogue-box.ts`. Still to do for M3: the portrait stage with felt-versus-shown emotion (port `src/portrait/` to `src/ui/portrait/`).
+- Verified in headless Chromium with software WebGL only.
