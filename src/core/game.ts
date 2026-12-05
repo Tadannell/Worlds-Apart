@@ -39,6 +39,7 @@ export class Game {
   /** The open battle, if any (runtime only; saving is blocked during battle). */
   battle: Btl.Battle | null = null;
   private firstSolve = false;
+  private battleEncounter = '';
   readonly events = new EventBus<GameEvents>();
   readonly saves;
   private readonly content: Content;
@@ -181,6 +182,7 @@ export class Game {
     const enemies = group.map((id) => ({ id, ...C.enemies[id] }));
     this.state.rngSeed = (this.state.rngSeed + 1) >>> 0;
     const rng = createRng(this.state.rngSeed);
+    this.battleEncounter = encounterId;
     this.battle = Btl.create({ party, enemies, tuning: C, rng: () => rng.next() });
     this.mode = 'battle';
     this.events.emit('battle', { open: true });
@@ -197,7 +199,9 @@ export class Game {
     if (!b || !b.over) return;
     const d = Btl.defeat(b), outcome = b.over;
     this.battle = null; this.mode = 'explore';
-    if (outcome === 'win') Prg.gain(this.content.progression, this.state.attributes, 'battleWon');
+    // D-096: an encounter's first win grows the protagonist once; repeating it gains nothing
+    const wonKey = `won:${this.battleEncounter}`;
+    if (outcome === 'win' && !this.state.world.flags[wonKey]) { this.state.world.flags[wonKey] = true; Prg.gain(this.content.progression, this.state.attributes, 'battleWon'); }
     if (d && d.kind === 'regular') {
       for (let i = 0; i < d.weeksLost; i++) this.advanceWeek();
       const s = this.content.combat.safeSpot;

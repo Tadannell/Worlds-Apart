@@ -39,12 +39,14 @@ g.puzzleConfirm(); assert.equal(g.state.attributes.curiosity, 1, 'no second gain
 
 // a battle win gives confidence, and the next battle starts with the mirrored attack bonus
 const h = new Game(C, memoryStorage(), { area: 'school' });
-for (let i = 0; i < 2; i++) {
-  h.beginBattle('sample'); if (i === 1) assert.equal(h.battle!.units[0].atk, base.atk, 'one point gives no bonus yet');
+const winSample = (): void => {
+  h.beginBattle('sample');
   for (let n = 80; n-- && !h.battle!.over;) { h.battleEnemyStep(); if (h.battle!.over) break; h.battleAct({ type: 'attack', target: B.targets(h.battle!, B.current(h.battle!)!)[0].idx }); }
   h.endBattle();
-}
-assert.equal(h.state.attributes.confidence, 2); h.beginBattle('sample'); assert.equal(h.battle!.units[0].atk, base.atk + 1);
+};
+winSample(); assert.equal(h.state.attributes.confidence, 1);
+winSample(); assert.equal(h.state.attributes.confidence, 1, 'a repeat win of the same encounter gains nothing (owner choice, D-096)');
+h.state.attributes.confidence = 2; h.beginBattle('sample'); assert.equal(h.battle!.units[0].atk, base.atk + 1, 'mirrored attack bonus');
 
 // validation
 const raw = () => ({ ...loadRaw(), scenes: loadScenes(), puzzles: loadPuzzles() }) as any;
