@@ -77,4 +77,10 @@ Story, characters, worlds, month map, non-combat boss routes, hobbies, which com
 ## Open questions
 See `../decisions/open-questions.md`. Tooling is approved (D-071). Still open: how the finished game is shared. Note that GitHub Pages publishes publicly and private-repo Pages needs a paid plan, and likeness art must never be in the public repo (D-053), so a public build would use placeholder art only.
 
-Testing note: plain Node tests do not run TypeScript directly. The proposal is to compile with Vite/esbuild or run tests against the built output; the first local session should pick the simplest route and log it.
+Testing note: Node 22.18+ strips TypeScript types itself, so tests run TypeScript sources directly with `node`; `tsconfig.json` allows only erasable syntax to keep that working (D-087).
+
+## Progress
+- **M0 Scaffold:** built (D-087). `npm run dev`, `build`, `typecheck`, `test`.
+- **M1 Core:** built (D-088): `src/core/` (state, events, rng, calendar, saves, game facade), `src/systems/world-order.ts`, `src/content/`.
+- **M2 Walk:** built with PLACEHOLDER art (D-088): `src/systems/exploration.ts`, `src/render/`, `src/ui/input.ts`, `src/main.ts`.
+- Verified in headless Chromium with software WebGL only. Next: M3 Dialogue (needs the JSON scene format of D-073 written down).

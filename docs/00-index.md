@@ -26,5 +26,5 @@ Each domain folder holds its `starter-prompt.md` (verbatim from the export) so t
 | World Bible | Started — only the six world names and layout are recorded (D-076); everything else UNCONFIRMED |
 | Character Bible | Started — only the six host roles (D-081) and all six as companions (D-082) are recorded; everything else UNCONFIRMED |
 | Dialogue & Language Bible | Not started |
-| Technical Architecture | Approved (D-070, D-071); local build handoff added (D-067) |
+| Technical Architecture | Approved (D-070, D-071); M0 scaffold, M1 core and M2 walk built in the cloud session (D-086..D-088, Proposed); local build handoff kept (D-067) |
 | Playtest Plan | Not started |

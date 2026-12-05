@@ -1,0 +1,25 @@
+{
+  "name": "exchange-worlds",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Exchange Worlds: a compact browser-based 2.5D pixel-art RPG. Babylon.js (P-010), TypeScript + Vite + plain Node tests (D-071). Scaffold: D-087.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/*.test.*\"",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.38.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

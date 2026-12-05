@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Exchange Worlds, Babylon.js build (P-010, D-070, D-071). Neutral PLACEHOLDER UI (D-075). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Exchange Worlds (prototype)</title>
+  <style>
+    :root { color-scheme: dark; --ink: #f4f1ff; --dim: #8e86c9; --panel: rgba(10, 8, 28, .78); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0a081c; color: var(--ink); font: 14px/1.4 "Courier New", monospace; overflow: hidden; }
+    #game { width: 100vw; height: 100vh; height: 100dvh; display: block; touch-action: none; outline: none; }
+    .hud { position: fixed; padding: 6px 10px; background: var(--panel); border: 1px solid #3a3470; border-radius: 4px; pointer-events: none; }
+    #where { top: 10px; left: 10px; }
+    #hint { bottom: 12px; left: 50%; transform: translateX(-50%); color: var(--dim); text-align: center; }
+    #fail { top: 40%; left: 50%; transform: translateX(-50%); max-width: 32rem; color: #ffb4a8; pointer-events: auto; }
+    #pad { position: fixed; bottom: 16px; left: 16px; display: none; grid-template: repeat(3, 52px) / repeat(3, 52px); gap: 4px; user-select: none; }
+    #pad button, #run { background: var(--panel); color: var(--ink); border: 1px solid #3a3470; border-radius: 8px; font: inherit; touch-action: none; }
+    #run { position: fixed; bottom: 32px; right: 24px; width: 72px; height: 72px; border-radius: 50%; display: none; }
+    @media (pointer: coarse) { #pad { display: grid; } #run { display: block; } #hint { display: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="game" tabindex="0"></canvas>
+  <div id="where" class="hud">…</div>
+  <div id="hint" class="hud">Arrows / WASD to walk · hold Shift to run</div>
+  <div id="fail" class="hud" hidden></div>
+  <div id="pad">
+    <span></span><button data-dir="up" aria-label="up">▲</button><span></span>
+    <button data-dir="left" aria-label="left">◀</button><span></span><button data-dir="right" aria-label="right">▶</button>
+    <span></span><button data-dir="down" aria-label="down">▼</button><span></span>
+    <button id="run" data-run aria-label="run">RUN</button>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

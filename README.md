@@ -24,6 +24,15 @@ exchange-worlds/
 ├── data/                     authored content as data (calendar, worlds, characters,
 │                             dialogue, language, items, enemies, puzzles)
 ├── assets/                   art, audio, ui
-├── src/                      game code (engine TBD)
+├── src/                      game code (Babylon.js, P-010; TypeScript + Vite, D-071)
 └── tests/
 ```
+
+## Run it
+Needs Node 22.18 or newer.
+```bash
+npm install
+npm run dev        # open the printed localhost address; arrows/WASD walk, Shift runs
+npm run check      # typecheck, all tests, production build
+```
+`npm run build` writes a static site to `dist/`. The current build is milestone M2: walking around one PLACEHOLDER school area in 2.5D (D-088).
