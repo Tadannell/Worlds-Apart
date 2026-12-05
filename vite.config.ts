@@ -1,5 +1,5 @@
 // Vite: local dev server, bundler and builder (D-071). Settings: D-087.
-// The game page is the root index.html. Legacy prototypes (src/poc, src/poc3d) are still served by `npm run dev` but are not bundled.
+// The game page is the root index.html.
 import { defineConfig } from 'vite';
 
 export default defineConfig({

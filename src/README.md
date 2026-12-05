@@ -13,8 +13,8 @@ Game code, built in Claude Code (P-006). **Engine: Babylon.js (WebGL), P-010**, 
 
 Rules: `core/`, `systems/` and `content/` never import Babylon or touch the DOM (except `content/browser-data.ts`), so Node tests can run them. Rendering reads `game.state` and never changes it.
 
-Older code, kept until the Babylon build replaces it:
-- `poc/`: dependency-free Canvas proof of concept (P-008, P-009). See `poc/README.md`.
-- `poc3d/`: interim Three.js 2.5D prototype (P-011) with the planner and dialogue stage. Remove once M3 to M7 are ported.
-- `portrait/`: dialogue portrait rig, art layers, stage and outfit resolver (D-057 to D-066). Moves to `ui/portrait/` at M3.
-- `proto/`: interim JavaScript systems (D-083). Calendar, world order and saves are ported to `core/`; battle is ported at M6.
+Older code kept for now:
+- `portrait/`: dialogue portrait rig, art layers, stage and outfit resolver (D-057 to D-066). Plain JavaScript; it moves to `ui/portrait/` as TypeScript with the rest of M3. The old Three.js code that wired it to a conversation is in git history: `git show d8fd813:src/poc3d/stage-bridge.js`.
+- `proto/`: interim JavaScript systems (D-083). Calendar, world order and saves are ported to `core/`; battle is ported at M6. Tests still use it, including a parity check against `core/`.
+
+The Three.js (`poc3d/`) and Canvas (`poc/`) prototypes were removed in D-090; they remain in git history.

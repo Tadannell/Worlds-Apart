@@ -1,4 +1,4 @@
-# Publishes the placeholder-only play-test site to GitHub Pages (D-085).
+# Publishes the placeholder-only play-test site (the Vite build of the game) to GitHub Pages (D-085, D-090).
 # It runs ONLY when you start it by hand (Actions tab, "Run workflow"); nothing is published automatically.
 # Before the first run: Settings > Pages > Source = "GitHub Actions". Pages sites are public (see D-071, D-085).
 name: Publish play-test site
@@ -19,7 +19,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Stage the public site (refuses likeness or private files, D-053)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Stage the built game (refuses likeness or private files, D-053)
         run: python3 tools/build-public-site.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

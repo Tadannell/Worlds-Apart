@@ -1,5 +1,5 @@
 // PLACEHOLDER art drawn in code (D-088). Generic pixel figures and textures, no likeness (D-053), no canon.
-// Ported from the Three.js prototype (src/poc3d/game3d.js). Replaced by real sheets from the asset manifest later (D-060, D-074).
+// Ported from the retired Three.js prototype (D-090). Replaced by real sheets from the asset manifest later (D-060, D-074).
 import type { Dir } from '../content/types.ts';
 
 export interface Palette { skin: string; hair: string; outfit: string; outfitDark: string; accent: string; pants: string; shoes: string }

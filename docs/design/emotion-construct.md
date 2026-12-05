@@ -12,7 +12,7 @@ Status: **Recommended by Claude, not approved.** Nothing here is canon. It is an
 | Tier | Where | Source |
 |---|---|---|
 | Flat 2D pixel sprite | field, battle | sprite engine (private for likeness) |
-| Lit 2.5D sprite | world exploration | `src/poc3d/` |
+| Lit 2.5D sprite | world exploration | `src/render/` |
 | Full anime illustration | dialogue, key moments | this rig |
 
 ## Felt versus shown (D-058)
