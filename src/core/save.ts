@@ -10,7 +10,7 @@ export interface KeyValueStorage {
 }
 
 /** Runtime mode of the session. Not saved. */
-export type Mode = 'explore' | 'dialog' | 'menu' | 'battle' | 'cutscene' | 'transition';
+export type Mode = 'explore' | 'dialog' | 'menu' | 'battle' | 'cutscene' | 'transition' | 'puzzle';
 
 export interface SaveRecord { format: number; savedAt: number; label: string; state: GameState }
 export type WriteResult = { ok: true } | { ok: false; reason: string };

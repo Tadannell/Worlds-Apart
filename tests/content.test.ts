@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { DATA_FILES, loadContent, loadRaw, loadScenes, ROOT, SCENE_FILES } from './helpers/load-data.ts';
+import { DATA_FILES, loadContent, loadPuzzles, loadRaw, loadScenes, PUZZLE_FILES, ROOT, SCENE_FILES } from './helpers/load-data.ts';
 import { validateContent } from '../src/content/validate.ts';
 
 const C = loadContent();
@@ -13,10 +13,10 @@ const browser = fs.readFileSync(path.join(ROOT, 'src/content/browser-data.ts'), 
 const imported = [...browser.matchAll(/import '\.\.\/\.\.\/(data\/[^']+)'/g)].map((m) => m[1]);
 assert.deepEqual(imported, DATA_FILES, 'src/content/browser-data.ts and tests/helpers/load-data.ts must list the same data files in the same order');
 const json = [...browser.matchAll(/import \w+ from '\.\.\/\.\.\/(data\/[^']+\.json)'/g)].map((m) => m[1]);
-assert.deepEqual(json, SCENE_FILES, 'JSON scene imports in browser-data.ts must match SCENE_FILES');
+assert.deepEqual(json, [...SCENE_FILES, ...PUZZLE_FILES], 'JSON imports in browser-data.ts must match SCENE_FILES then PUZZLE_FILES');
 
 // validation catches broken data with a pointer to the file
-const withScenes = () => ({ ...loadRaw(), scenes: loadScenes() }) as any;
+const withScenes = () => ({ ...loadRaw(), scenes: loadScenes(), puzzles: loadPuzzles() }) as any;
 const bad = withScenes(); bad.maps.school.rows[1] += '.';
 assert.throws(() => validateContent(bad), /rows are not all/);
 const noTune = withScenes(); delete noTune.explore;

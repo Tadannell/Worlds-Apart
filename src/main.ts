@@ -6,6 +6,7 @@ import { memoryStorage, type KeyValueStorage } from './core/save.ts';
 import { DIRS, makeGrid, makeWalker, npcAt, portalExit, portalOpen, stepWalker, walkerPos, walkFrame, type Grid, type Walker } from './systems/exploration.ts';
 import type { Actor } from './render/stage.ts';
 import { DialogueBox } from './ui/dialogue-box.ts';
+import { PuzzleBox } from './ui/puzzle-box.ts';
 import { PortraitPanel } from './ui/portrait/portrait-panel.ts';
 import { Stage } from './render/stage.ts';
 import { PAL_NPC, PAL_PLAYER, FRAMES } from './render/placeholder-art.ts';
@@ -62,13 +63,25 @@ function boot(): void {
     if (game.dialogue) { dbox.render(game.dialogue, game.languageLevel()); portraits.render(game.dialogue, game.languageLevel()); }
     else { dbox.hide(); portraits.hide(); }
   }
+  // Puzzles (M5): facing a marker tile and pressing act opens one; right and wrong picks say a short line
+  let pmsg = '';
+  const pbox = new PuzzleBox((i) => { if (game.puzzle) { game.puzzle.sel = i; pconfirm(); } });
+  function predraw(): void { if (game.puzzle) pbox.render(game.puzzle, game.languageLevel(), pmsg); else pbox.hide(); }
+  function pconfirm(): void {
+    const r = game.puzzleConfirm();
+    pmsg = r === 'correct' ? content.language.puzzleSolvedNote ?? '(That is it.)' : r === 'wrong' ? '(Not that one. Try again.)' : '';
+    predraw();
+  }
   input.onAct = () => {
+    if (game.mode === 'puzzle') { pconfirm(); return; }
     if (game.mode === 'dialog') { game.dialogueConfirm(); redraw(); return; }
     if (game.mode !== 'explore' || walker.moving) return;
     const [dx, dy] = DIRS[walker.dir], npc = npcAt(grid, walker.x + dx, walker.y + dy);
-    if (npc && game.talk(npc.id)) redraw();
+    if (npc && game.talk(npc.id)) { redraw(); return; }
+    const marker = grid.def.markers?.[`${walker.x + dx},${walker.y + dy}`];
+    if (marker && game.beginPuzzle(marker.puzzle)) { pmsg = ''; predraw(); }
   };
-  input.onMenu = (d) => { if (game.mode === 'dialog') { game.dialogueMove(d); redraw(); } };
+  input.onMenu = (d) => { if (game.mode === 'dialog') { game.dialogueMove(d); redraw(); } else if (game.mode === 'puzzle') { game.puzzleMove(d); predraw(); } };
   const note = $('note');
   let noteLeft = 0;
   game.events.on('languageUp', () => {

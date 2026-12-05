@@ -40,6 +40,7 @@ window.EW_DATA.maps = {
       "xxxxxxxxxxxxxxxxxxxx"
     ],
     npcs: [],
+    markers: { "9,6": { puzzle: "sample" }, "10,6": { puzzle: "sample" } },
     portals: {
       "9,10":  { to: "school", spawn: { x: 15, y: 1, dir: "down" } },
       "10,10": { to: "school", spawn: { x: 15, y: 1, dir: "down" } }

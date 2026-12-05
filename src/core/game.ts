@@ -8,6 +8,7 @@ import { createState, type GameState } from './state.ts';
 import { WorldOrder } from '../systems/world-order.ts';
 import { Language } from '../systems/language.ts';
 import * as Dlg from '../systems/dialogue.ts';
+import * as Pzl from '../systems/puzzle.ts';
 
 export interface GameEvents extends Record<string, unknown> {
   week: { month: number; week: number; monthChanged: boolean; over: boolean };
@@ -17,6 +18,7 @@ export interface GameEvents extends Record<string, unknown> {
   /** The language stage rose to `level` (D-007). */
   languageUp: { level: number };
   dialogue: { open: boolean };
+  puzzle: { open: boolean; solved?: boolean };
   /** The player went through a door into another area (M4). */
   area: { from: string; to: string };
 }
@@ -26,6 +28,8 @@ export class Game {
   mode: Mode = 'explore';
   /** The open conversation, if any (runtime only, not saved). */
   dialogue: Dlg.DialogueState | null = null;
+  /** The open puzzle, if any (runtime only, not saved). */
+  puzzle: Pzl.PuzzleState | null = null;
   readonly events = new EventBus<GameEvents>();
   readonly saves;
   private readonly content: Content;
@@ -123,6 +127,32 @@ export class Game {
     }
   }
 
+  /** Opens the puzzle a marker tile points at (M5). Saving stays allowed, like dialogue. */
+  beginPuzzle(id: string): boolean {
+    const def = Object.values(this.content.puzzles).find((p) => p.id === id);
+    if (!def || this.mode !== 'explore') return false;
+    this.mode = 'puzzle';
+    this.puzzle = Pzl.begin(def);
+    this.events.emit('puzzle', { open: true });
+    return true;
+  }
+
+  puzzleMove(dir: Dir): void {
+    if (this.puzzle && (dir === 'up' || dir === 'down' || dir === 'left' || dir === 'right')) Pzl.move(this.puzzle, dir === 'up' || dir === 'left' ? -1 : 1);
+  }
+
+  /** Confirms the highlighted entry. Returns the result so the UI can say something. */
+  puzzleConfirm(): Pzl.PickResult {
+    if (!this.puzzle) return 'none';
+    const r = Pzl.confirm(this.puzzle, this.host());
+    if (r === 'leave') {
+      const solved = this.puzzle.solved;
+      this.puzzle = null; this.mode = 'explore';
+      this.events.emit('puzzle', { open: false, solved });
+    }
+    return r;
+  }
+
   dialogueMove(dir: Dir): void { if (this.dialogue) Dlg.moveSelection(this.dialogue, dir); }
 
   load(slot: number | 'auto'): boolean {
@@ -131,6 +161,7 @@ export class Game {
     this.state = rec.state;
     this.mode = 'explore';
     if (this.dialogue) { this.dialogue = null; this.events.emit('dialogue', { open: false }); }
+    if (this.puzzle) { this.puzzle = null; this.events.emit('puzzle', { open: false }); }
     this.events.emit('loaded', { slot });
     return true;
   }

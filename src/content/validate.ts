@@ -1,6 +1,6 @@
 // Validates the raw window.EW_DATA object and returns typed Content (D-070: content loading layer).
 // Fails loudly with the file to look at, rather than letting a typo surface later as a rendering glitch.
-import type { AreaDef, Content, EmotionTable, Scene } from './types.ts';
+import type { AreaDef, Content, EmotionTable, Puzzle, Scene } from './types.ts';
 
 function need(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error('Content error: ' + msg);
@@ -58,6 +58,25 @@ function checkScene(file: string, s: Scene, c: SceneCtx): void {
   }
 }
 
+function checkPuzzle(file: string, p: Puzzle, c: Pick<Content, 'language'>): void {
+  const where = `puzzle "${file}" (data/puzzles/)`;
+  need(p.id && p.type === 'clue-pick' && Array.isArray(p.order) && p.order.length >= 2 && p.options && p.answer && Array.isArray(p.clues) && p.clues.length > 0, `${where} is missing id, type 'clue-pick', order, options, answer or clues`);
+  for (const id of p.order) need(p.options[id], `${where} order names unknown option "${id}"`);
+  need(p.order.includes(p.answer), `${where} answer "${p.answer}" is not among the options`);
+  const out = new Set<string>(), hobbyOut = new Set<string>();
+  for (const cl of p.clues) {
+    need(cl.kind === 'hobby' || cl.kind === 'language', `${where} has a clue of unknown kind "${cl.kind}"`);
+    need(Array.isArray(cl.tokens) && cl.tokens.length > 0 && cl.tokens.every((t) => t.t && t.g && Number.isInteger(t.lv) && t.lv >= 0 && t.lv <= c.language.maxLevel), `${where} has a malformed clue token`);
+    // hobby clues are player knowledge and always readable; language clues need language (D-014)
+    if (cl.kind === 'hobby') need(cl.tokens.every((t) => t.lv === 0), `${where}: hobby clue tokens must be level 0`);
+    else need(cl.tokens.some((t) => t.lv > 0), `${where}: a language clue needs at least one token above level 0`);
+    for (const id of cl.rulesOut) { need(p.options[id], `${where} a clue rules out unknown option "${id}"`); need(id !== p.answer, `${where} a clue rules out the answer`); out.add(id); if (cl.kind === 'hobby') hobbyOut.add(id); }
+  }
+  need(p.order.every((id) => id === p.answer || out.has(id)), `${where}: the clues together must leave exactly the answer`);
+  need(p.order.filter((id) => !hobbyOut.has(id)).length >= 2, `${where}: hobby clues alone must not solve it, or language plays no part (D-014)`);
+  if (p.effects?.growth) need(p.effects.growth in c.language.growth, `${where} uses unknown growth "${p.effects.growth}"`);
+}
+
 export function validateContent(raw: unknown): Content {
   need(raw && typeof raw === 'object', 'window.EW_DATA is missing (are the data/ scripts loaded?)');
   const d = raw as Partial<Content>;
@@ -67,8 +86,11 @@ export function validateContent(raw: unknown): Content {
   need(d.language && Array.isArray(d.language.levels), 'language data missing (data/language/)');
   need(d.explore && d.explore.movement && d.explore.camera && d.explore.post && d.explore.sprite, 'explore tuning missing (data/worlds/PLACEHOLDER-explore-tuning.js)');
   need(d.scenes && typeof d.scenes === 'object', 'scenes missing (data/dialogue/*.json)');
+  need(d.puzzles && typeof d.puzzles === 'object', 'puzzles missing (data/puzzles/*.json)');
   checkEmotions(d.emotions as EmotionTable);
   for (const [id, a] of Object.entries(d.maps)) checkArea(id, a, d.maps!);
+  for (const [file, pz] of Object.entries(d.puzzles)) checkPuzzle(file, pz, d as Pick<Content, 'language'>);
+  for (const [id, a] of Object.entries(d.maps)) for (const [key, m] of Object.entries(a.markers ?? {})) need(Object.values(d.puzzles).some((pz) => pz.id === m.puzzle), `map "${id}" marker ${key} names unknown puzzle "${m.puzzle}"`);
   for (const [file, s] of Object.entries(d.scenes)) checkScene(file, s, d as SceneCtx);
   for (const m of d.calendar.months) if (m.block) need(d.calendar.blocks[m.block], `calendar month ${m.n} names unknown block ${m.block}`);
   return d as Content;

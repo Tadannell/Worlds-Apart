@@ -84,5 +84,6 @@ Testing note: Node 22.18+ strips TypeScript types itself, so tests run TypeScrip
 - **M1 Core:** built (D-088): `src/core/` (state, events, rng, calendar, saves, game facade), `src/systems/world-order.ts`, `src/content/`.
 - **M2 Walk:** built with PLACEHOLDER art (D-088): `src/systems/exploration.ts`, `src/render/`, `src/ui/input.ts`, `src/main.ts`.
 - **M3 Dialogue, first slice:** built (D-089): JSON scene, `src/systems/dialogue.ts`, `src/systems/language.ts`, `src/ui/dialogue-box.ts`. **M3 portrait panel** built (D-092): `src/systems/emotion.ts`, `src/ui/portrait/portrait-panel.ts`. The drawing rig is now TypeScript (`src/ui/portrait/rig.ts`, D-093). Still to do: NPC-specific portrait definitions.
+- **M5 Puzzle:** built (D-094): `src/systems/puzzle.ts`, `src/ui/puzzle-box.ts`, `data/puzzles/PLACEHOLDER-puzzle-sample.json`, reached from marker tiles in the hobby space. One placeholder type only.
 - **M4 Hub and portal:** built (D-093): doors with a fade, `Game.beginTravel`/`arrive`, `portalExit`; the school club door opens after the invitation and leads to the placeholder hobby space and back.
 - Verified in headless Chromium with software WebGL only.

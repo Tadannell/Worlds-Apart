@@ -7,6 +7,7 @@ import '../../data/worlds/PLACEHOLDER-explore-tuning.js';
 import '../../data/language/PLACEHOLDER-poc-language.js';
 import '../../data/characters/PLACEHOLDER-emotions.js';
 import invite from '../../data/dialogue/PLACEHOLDER-scene-invite.json';
+import puzzleSample from '../../data/puzzles/PLACEHOLDER-puzzle-sample.json';
 import { validateContent } from './validate.ts';
 import type { Content } from './types.ts';
 
@@ -16,5 +17,5 @@ declare global {
 
 export function loadBrowserContent(): Content {
   // JSON scenes (D-073) are imported above and keyed by file name, the same key tests/helpers/load-data.ts uses
-  return validateContent({ ...(window.EW_DATA as object), scenes: { 'PLACEHOLDER-scene-invite': invite } });
+  return validateContent({ ...(window.EW_DATA as object), scenes: { 'PLACEHOLDER-scene-invite': invite }, puzzles: { 'PLACEHOLDER-puzzle-sample': puzzleSample } });
 }

@@ -23,6 +23,8 @@ export interface AreaDef {
   start?: Spawn;
   npcs?: { id: string; x: number; y: number }[];
   portals?: Record<string, { to: string; spawn: Spawn; needsFlag?: string }>;
+  /** Interactable marker tiles ('o'), keyed "x,y": facing one and pressing act starts the puzzle (M5). */
+  markers?: Record<string, { puzzle: string }>;
 }
 
 export interface LanguageData {
@@ -30,6 +32,7 @@ export interface LanguageData {
   maxLevel: number;
   growth: Record<string, number>;
   levelUpNote?: string;
+  puzzleSolvedNote?: string;
 }
 
 /** One unit of speech: readable text, its glyph form, and the language stage that unlocks it (D-035). */
@@ -67,6 +70,14 @@ export interface ExploreTuning {
   sprite: { heightTiles: number; tiltFactor: number };
 }
 
+/** PLACEHOLDER puzzle type 'clue-pick' (D-079, D-094). Hobby clues use tokens at lv 0; language clues are gated by token lv (D-035). */
+export interface PuzzleClue { kind: 'hobby' | 'language'; tokens: DialogueToken[]; rulesOut: string[] }
+export interface Puzzle {
+  id: string; type: 'clue-pick'; title: string; prompt: string;
+  order: string[]; options: Record<string, string>; answer: string; clues: PuzzleClue[];
+  effects?: { setFlag: string; growth?: string };
+}
+
 /** Everything the engine reads from data/, after validation. */
 /** One emotion in the shared table (D-057). minShown is the language stage at which the protagonist's face can show it (D-006, D-058). */
 export interface EmotionDef { label: string; family: string; minShown: number; fallback: string; gesture: string; p: Record<string, number> }
@@ -80,4 +91,5 @@ export interface Content {
   explore: ExploreTuning;
   scenes: Record<string, Scene>;
   emotions: EmotionTable;
+  puzzles: Record<string, Puzzle>;
 }

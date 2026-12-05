@@ -1,0 +1,15 @@
+{
+  "_header": "PLACEHOLDER puzzle (D-079 non-combat route = language + hobby clues; D-014; D-094 proposes this test type). Not canon: no real world, host, hobby or story. Type 'clue-pick': the player reads clues and picks one option. Hobby clues are always readable (tokens at lv 0, player knowledge); language clues are readable only at their token level, otherwise glyphs (D-035). Each clue rules out options; all clues together leave exactly the answer. A wrong pick costs nothing (Bible: failure without eager punishment). effects follow the dialogue rules: setFlag once, growth names a key in data/language (D-037).",
+  "id": "sample",
+  "type": "clue-pick",
+  "title": "PLACEHOLDER PUZZLE",
+  "prompt": "Which one fits?",
+  "order": ["ring", "plate", "rod", "block"],
+  "options": { "ring": "The ring", "plate": "The plate", "rod": "The rod", "block": "The block" },
+  "answer": "rod",
+  "clues": [
+    { "kind": "hobby", "tokens": [{ "g": "-", "t": "Hobby clue: it is not round.", "lv": 0 }], "rulesOut": ["ring", "plate"] },
+    { "kind": "language", "tokens": [{ "g": "△□○", "t": "Language clue:", "lv": 1 }, { "g": "◇△", "t": "it is the", "lv": 2 }, { "g": "□○△", "t": "long one.", "lv": 2 }], "rulesOut": ["block"] }
+  ],
+  "effects": { "setFlag": "puzzleSampleSolved", "growth": "puzzleSolved" }
+}

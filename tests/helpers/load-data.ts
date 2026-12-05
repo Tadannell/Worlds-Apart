@@ -19,6 +19,13 @@ export const DATA_FILES = [
 /** JSON scene files (D-073), keyed by file name without .json. Must match the imports in src/content/browser-data.ts. */
 export const SCENE_FILES = ['data/dialogue/PLACEHOLDER-scene-invite.json'];
 
+/** JSON puzzle files, keyed by file name without .json. Must match the imports in src/content/browser-data.ts. */
+export const PUZZLE_FILES = ['data/puzzles/PLACEHOLDER-puzzle-sample.json'];
+
+export function loadPuzzles(): Record<string, unknown> {
+  return Object.fromEntries(PUZZLE_FILES.map((f) => [path.basename(f, '.json'), JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'))]));
+}
+
 export function loadScenes(): Record<string, unknown> {
   return Object.fromEntries(SCENE_FILES.map((f) => [path.basename(f, '.json'), JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'))]));
 }
@@ -32,5 +39,5 @@ export function loadRaw(files = DATA_FILES): Record<string, unknown> {
 }
 
 export function loadContent(): Content {
-  return validateContent({ ...loadRaw(), scenes: loadScenes() });
+  return validateContent({ ...loadRaw(), scenes: loadScenes(), puzzles: loadPuzzles() });
 }
