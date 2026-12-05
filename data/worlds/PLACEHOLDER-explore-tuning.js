@@ -7,8 +7,9 @@ window.EW_DATA.explore = {
   // tilted perspective camera (D-047): vertical field of view (horizontal on portrait screens), offset above and behind the target,
   // follow speed, edge clamp in tiles
   camera: { fovDeg: 32, fovPortraitDeg: 44, height: 9, back: 8, follow: 6, clampMargin: { x: 6.8, zNear: 3.4, zFar: 3.6 } },
-  // post-processing (D-048): bloom, depth of field for the tilt-shift miniature look, vignette
-  post: { bloomThreshold: 0.72, bloomWeight: 0.45, bloomKernel: 48, dofFStop: 1.0, dofFocalLength: 300, vignette: 1.6 },
+  // post-processing (D-048): motion blur on the background while moving (strength when walking / running; 0 = off), bloom,
+  // depth of field for the tilt-shift miniature look (higher f-stop = less blur), vignette
+  post: { motionBlurWalk: 0.5, motionBlurRun: 1.6, motionBlurSamples: 12, bloomThreshold: 0.72, bloomWeight: 0.45, bloomKernel: 48, dofFStop: 2.4, dofFocalLength: 300, vignette: 1.6 },
   // character billboards: on-screen height in tiles; lean as a fraction of the camera pitch (the sprite is stretched to keep its
   // on-screen size). More lean = less perspective shear at the screen edges, but above ~0.35 the head pokes into the wall when
   // standing next to it (the Three.js prototype used 0.8 and clipped). 0 = upright.

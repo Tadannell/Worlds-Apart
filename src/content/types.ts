@@ -37,7 +37,7 @@ export interface RosterEntry { label: string; block: string; host: { role: strin
 export interface ExploreTuning {
   movement: { walkSecsPerTile: number; runSecsPerTile: number; stepsPerTileWalk: number; stepsPerTileRun: number };
   camera: { fovDeg: number; fovPortraitDeg: number; height: number; back: number; follow: number; clampMargin: { x: number; zNear: number; zFar: number } };
-  post: { bloomThreshold: number; bloomWeight: number; bloomKernel: number; dofFStop: number; dofFocalLength: number; vignette: number };
+  post: { motionBlurWalk: number; motionBlurRun: number; motionBlurSamples: number; bloomThreshold: number; bloomWeight: number; bloomKernel: number; dofFStop: number; dofFocalLength: number; vignette: number };
   /** heightTiles: on-screen size in tiles; tiltFactor: lean as a fraction of the camera pitch (0 = upright). */
   sprite: { heightTiles: number; tiltFactor: number };
 }

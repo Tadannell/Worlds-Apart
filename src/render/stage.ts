@@ -3,7 +3,7 @@
 // Reads game state each frame; never changes it (D-070: logic is separate from rendering).
 import {
   Color3, DefaultRenderingPipeline, DepthOfFieldEffectBlurLevel, DirectionalLight, DynamicTexture, Engine, FreeCamera, HemisphericLight,
-  MeshBuilder, Scene, ShadowGenerator, StandardMaterial, Texture, TransformNode, Vector3, type Mesh,
+  MeshBuilder, MotionBlurPostProcess, Scene, ShadowGenerator, StandardMaterial, Texture, TransformNode, Vector3, type Mesh,
 } from './babylon.ts';
 import type { Dir, ExploreTuning } from '../content/types.ts';
 import type { Grid } from '../systems/exploration.ts';
@@ -23,6 +23,7 @@ export class Stage {
   private readonly sun: DirectionalLight;
   private readonly shadows: ShadowGenerator;
   private readonly pipeline: DefaultRenderingPipeline;
+  private readonly motion: MotionBlurPostProcess;
   private readonly tune: ExploreTuning;
   private area: Diorama | null = null;
   private target = new Vector3(10, 0, -6);
@@ -58,6 +59,9 @@ export class Stage {
     pp.depthOfField.fStop = p.dofFStop; pp.depthOfField.focalLength = p.dofFocalLength; pp.depthOfField.lensSize = 50;
     pp.imageProcessingEnabled = true; pp.imageProcessing.vignetteEnabled = true; pp.imageProcessing.vignetteWeight = p.vignette;
     pp.imageProcessing.vignetteColor.set(0.05, 0.03, 0.12, 0); pp.imageProcessing.toneMappingEnabled = false;
+    // Object-based motion blur: the camera follows the player, so the background streaks while the player stays sharp.
+    const mb = (this.motion = new MotionBlurPostProcess('motion', scene, 1.0, camera));
+    mb.isObjectBased = true; mb.motionBlurSamples = p.motionBlurSamples; mb.motionStrength = 0;
   }
 
   /** Landscape keeps the vertical field of view; portrait (phones) keeps a horizontal one so the room is not cropped to a sliver. */
@@ -136,6 +140,12 @@ export class Stage {
     this.pipeline.depthOfField.focusDistance = Vector3.Distance(cam.position, player) * 1000;
     // keep the shadow map centred on the view
     this.sun.position = this.target.subtract(this.sun.direction.scale(20));
+  }
+
+  /** 0 = standing, 1 = walking, 2 = running. Eased by the caller; scales the blur strengths from data. */
+  setMotion(speed: number): void {
+    const p = this.tune.post;
+    this.motion.motionStrength = speed <= 1 ? speed * p.motionBlurWalk : p.motionBlurWalk + (speed - 1) * (p.motionBlurRun - p.motionBlurWalk);
   }
 
   render(): void { this.scene.render(); }

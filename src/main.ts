@@ -48,7 +48,7 @@ function boot(): void {
   const input = new Input(window, $('pad'));
   input.onAnyInput = () => { const h = $('hint'); if (h) h.hidden = true; };
 
-  let time = 0;
+  let time = 0, speed = 0;
   stage.engine.runRenderLoop(() => {
     const dt = Math.min(0.05, stage.engine.getDeltaTime() / 1000);
     time += dt;
@@ -68,6 +68,9 @@ function boot(): void {
       const [x, y] = key.split(',').map(Number);
       stage.setPortalOpen(x, y, portalOpen(grid, x, y, game.state.world.flags), time);
     }
+    // eased 0 standing / 1 walking / 2 running, so the blur fades in and out instead of snapping
+    speed += ((walker.moving ? (walker.run ? 2 : 1) : 0) - speed) * (1 - Math.exp(-10 * dt));
+    stage.setMotion(speed);
     stage.follow(px, py, dt);
     stage.render();
     hud(walker.x, walker.y, walker.run && walker.moving);
