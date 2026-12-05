@@ -73,7 +73,8 @@ function checkPuzzle(file: string, p: Puzzle, c: Pick<Content, 'language'>): voi
     for (const id of cl.rulesOut) { need(p.options[id], `${where} a clue rules out unknown option "${id}"`); need(id !== p.answer, `${where} a clue rules out the answer`); out.add(id); if (cl.kind === 'hobby') hobbyOut.add(id); }
   }
   need(p.order.every((id) => id === p.answer || out.has(id)), `${where}: the clues together must leave exactly the answer`);
-  need(p.order.filter((id) => !hobbyOut.has(id)).length >= 2, `${where}: hobby clues alone must not solve it, or language plays no part (D-014)`);
+  // D-097 (owner): a player who stays at language stage 0 must be able to solve every puzzle from the hobby clues alone
+  need(p.order.filter((id) => !hobbyOut.has(id)).length === 1 && !hobbyOut.has(p.answer), `${where}: the hobby clues alone must leave exactly the answer (non-verbal route, D-097)`);
   if (p.effects?.growth) need(p.effects.growth in c.language.growth, `${where} uses unknown growth "${p.effects.growth}"`);
 }
 

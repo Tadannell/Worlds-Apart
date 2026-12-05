@@ -11,7 +11,7 @@ When answered: record in `decision-log.md`, amend the relevant document, then mo
 - **Q31–33 fragments:** recorded answers "C", "D", "Never" exist but the question text and choices are lost. Possible link: Q32 ("odds slim") ↔ Bible §10 poor exchange year. *Inference only — owner to confirm.* See D-FRAG-31..33.
 - **Month map (D-045, D-076):** layout chosen. First block chosen (Language and Culture Exchange, Cooking, D-080); Music, Athletics, Art and Drama fill months 5–8. Still open: what fills the festival and relationship months, and how weeks/opportunities are counted across breaks. The block reading and D-077 are confirmed.
 - **Non-combat boss routes (D-046, D-079):** form chosen (a puzzle combining language and hobby clues). Still open: the puzzle for each world and the puzzle types.
-- **Protagonist:** name and exact appearance not set. Player chooses between a young man and a young woman (D-051); whether story or dialogue differs is open.
+- **Protagonist:** name and exact appearance not set. Player chooses between a young man and a young woman (D-051); they differ only in looks (D-097).
 - **Stat pairings (§12):** illustrative only; exact mappings/formulas undesigned.
 - **Gift context:** the game is being made for the owner's wife; this is not yet in either source doc. Owner to say whether it should shape tone/content and be recorded as canon.
 - **⚠ Sprites from the wedding photos (D-049..D-053):** Decided: player chooses a young man or young woman (D-051); D-003/D-004 kept, so sprites are stylised with no national cues (D-052); likeness art stays out of the public repo (D-053). Still open: (1) **reference photos shared in chat** (2-3 clear full-length or three-quarter shots of each person; large Drive files are not readable by me); (2) whether the two protagonists differ only visually or also in story, dialogue and portraits (scope cost); (3) names, ages and outfit (school uniform?) for each; (4) ~~sprite resolution and proportions~~ now proposed in D-056; (5) **dialogue portraits (D-055):** which expressions, how many per character, final resolution, and whether the cost is accepted.
@@ -30,7 +30,14 @@ When answered: record in `decision-log.md`, amend the relevant document, then mo
 
 - **Engine build (D-067..D-070):** The architecture (D-070) and tooling (D-071) are approved. Still to decide: how the finished game is shared (play-testing is decided, D-085; whether to make the repo public, buy private Pages, or use a separate public repo for the built site is the owner's call). Resolved 2026-12-01 (D-072..D-075): party size, turn order, flee chances, failed flee, stats, save slots, dialogue format, audio, UI. Still open: puzzle types, names, looks and history for the hosts, when each companion joins, how the party swap works, the week the season turns, and the abilities for each hobby. The World, Character, Dialogue & Language, Visual and Playtest bibles are empty or nearly empty.
 
+- **Battle rewards (D-097):** owner wants items, HP refills, money and XP. Open: the item list and what items do; what money buys and where; the XP and level formula and any cap; how companions share XP (D-027); whether HP refills fully or only at safe spots. **Scope cost flagged** against the 10 to 15 hour plan.
+- **Major opportunities (D-097):** a completed hobby-world activity advances the week. Open: what the activity is in each world, and what fills the festival and relationship months.
+- **Non-verbal route (D-097):** every puzzle and scene must work at language stage 0. Open: how this applies to the combat route and to the winter finale.
+
 ## Resolved
+- **Protagonist story difference** → D-097 (looks only)
+- **What counts as a major opportunity** → D-097 (a completed hobby-world activity; activities themselves open)
+- **Stage 0 solvability of puzzles** → D-097 (always)
 - **Number of hobby worlds** → D-045 (6)
 - **Bosses / finale and combat** → D-046 (two routes; finale never combat)
 - **Calendar vs unidentified setting** → D-043 (structure only, nothing named)

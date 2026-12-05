@@ -10,10 +10,10 @@ const C = loadContent(), P = Object.values(C.puzzles)[0];
 
 // clues: hobby always readable; the language clue is glyphs at stage 0, partly read at 1 and 2, full at 2+
 assert.equal(clueViews(P, 0)[0].views[0].kind, 'text', 'hobby clue readable at stage 0');
-assert(clueViews(P, 0)[1].views.every((v) => v.kind !== 'text'), 'language clue unreadable at stage 0');
-assert(clueViews(P, 2)[1].views.every((v) => v.kind === 'text'), 'language clue readable at stage 2');
-// at stage 0 the hobby clue leaves two options; at stage 2 only the answer
-assert.deepEqual(remaining(P, 0), ['rod', 'block']);
+assert(clueViews(P, 0)[2].views.every((v) => v.kind !== 'text'), 'language clue unreadable at stage 0');
+assert(clueViews(P, 2)[2].views.every((v) => v.kind === 'text'), 'language clue readable at stage 2');
+// D-097: hobby clues alone already leave only the answer, so stage 0 can solve it
+assert.deepEqual(remaining(P, 0), ['rod']);
 assert.deepEqual(remaining(P, 2), ['rod']);
 
 // picking: wrong costs nothing and is remembered; right sets the flag and grows language once; leaving is always possible
@@ -42,10 +42,10 @@ assert.equal(g.puzzleConfirm(), 'leave'); assert.equal(g.mode, 'explore'); asser
 // validation catches unsolvable or language-free puzzles
 const raw = () => ({ ...loadRaw(), scenes: loadScenes(), puzzles: JSON.parse(JSON.stringify(loadPuzzles())) }) as any;
 const key = Object.keys(loadPuzzles())[0];
-const open = raw(); open.puzzles[key].clues[1].rulesOut = [];
+const open = raw(); for (const c of open.puzzles[key].clues) c.rulesOut = [];
 assert.throws(() => validateContent(open), /leave exactly the answer/);
-const noLang = raw(); noLang.puzzles[key].clues[0].rulesOut = ['ring', 'plate', 'block'];
-assert.throws(() => validateContent(noLang), /language plays no part/);
+const needsLang = raw(); needsLang.puzzles[key].clues[1].rulesOut = [];
+assert.throws(() => validateContent(needsLang), /hobby clues alone must leave exactly the answer/);
 const killsAnswer = raw(); killsAnswer.puzzles[key].clues[0].rulesOut = ['rod'];
 assert.throws(() => validateContent(killsAnswer), /rules out the answer/);
 const badMarker = raw(); badMarker.maps.hobby.markers['9,6'].puzzle = 'ghost';
