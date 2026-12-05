@@ -3,7 +3,8 @@
 import { loadBrowserContent } from './content/browser-data.ts';
 import { Game } from './core/game.ts';
 import { memoryStorage, type KeyValueStorage } from './core/save.ts';
-import { DIRS, makeGrid, makeWalker, npcAt, portalOpen, stepWalker, walkerPos, walkFrame } from './systems/exploration.ts';
+import { DIRS, makeGrid, makeWalker, npcAt, portalExit, portalOpen, stepWalker, walkerPos, walkFrame, type Grid, type Walker } from './systems/exploration.ts';
+import type { Actor } from './render/stage.ts';
 import { DialogueBox } from './ui/dialogue-box.ts';
 import { PortraitPanel } from './ui/portrait/portrait-panel.ts';
 import { Stage } from './render/stage.ts';
@@ -33,19 +34,23 @@ function pickStorage(): KeyValueStorage {
 
 function boot(): void {
   const content = loadBrowserContent();
-  const AREA = 'school';
-  const game = new Game(content, pickStorage(), { area: AREA });
-  const grid = makeGrid(AREA, content.maps[AREA]);
+  const game = new Game(content, pickStorage(), { area: 'school' });
   const canvas = $('game') as HTMLCanvasElement;
   const stage = new Stage(canvas, content.explore);
-  stage.loadArea(grid);
-
-  const pos = game.state.world.pos;
-  const walker = makeWalker(pos.x, pos.y, pos.dir);
   const sprites = window.__EW_SPRITES;
   const player = stage.makeActor('player', PAL_PLAYER, sprites?.player);
-  const npcs = (grid.def.npcs ?? []).map((n) => ({ n, actor: stage.makeActor('npc-' + n.id, PAL_NPC, sprites?.npc) }));
-  stage.follow(walker.x, walker.y, 0, true);
+
+  // The current area. Doors (M4) swap these; everything else reads them through the render loop.
+  let grid!: Grid, walker!: Walker, npcs: { n: { id: string; x: number; y: number }; actor: Actor }[] = [];
+  function enterArea(id: string, x: number, y: number, dir: Dir): void {
+    grid = makeGrid(id, content.maps[id]);
+    stage.loadArea(grid);
+    for (const { actor } of npcs) actor.dispose();
+    npcs = (grid.def.npcs ?? []).map((n) => ({ n, actor: stage.makeActor('npc-' + n.id, PAL_NPC, sprites?.npc) }));
+    walker = makeWalker(x, y, dir);
+    stage.follow(x, y, 0, true);
+  }
+  { const p = game.state.world.pos; enterArea(p.area, p.x, p.y, p.dir); }
 
   const input = new Input(window, $('pad'));
   input.onAnyInput = () => { const h = $('hint'); if (h) h.hidden = true; };
@@ -74,6 +79,19 @@ function boot(): void {
   const debug = location.hash === '#debug' ? $('debug') : null;
   if (debug) { debug.hidden = false; input.onDebug = () => { game.debugSetLanguageLevel((game.languageLevel() + 1) % (content.language.maxLevel + 1)); redraw(); }; }
 
+  // Doors (M4): fade out, swap the area, fade in. Input and saving pause meanwhile (game.mode 'transition').
+  const fade = $('fade');
+  function goThrough(to: string, spawn: { x: number; y: number; dir?: Dir }): void {
+    fade?.classList.add('on');
+    window.setTimeout(() => {
+      game.arrive(to, spawn);
+      enterArea(to, spawn.x, spawn.y, spawn.dir ?? 'down');
+      speed = 0;
+      fade?.classList.remove('on');
+    }, 320);
+  }
+  game.events.on('loaded', () => { const p = game.state.world.pos; enterArea(p.area, p.x, p.y, p.dir); });
+
   let time = 0, speed = 0;
   stage.engine.runRenderLoop(() => {
     const dt = Math.min(0.05, stage.engine.getDeltaTime() / 1000);
@@ -81,6 +99,10 @@ function boot(): void {
     if (noteLeft > 0 && (noteLeft -= dt) <= 0 && note) note.hidden = true;
     const r = stepWalker(grid, walker, dt, { dir: game.mode === 'explore' ? input.dir : null, run: input.run }, game.state.world.flags, content.explore.movement);
     if (r.arrived || r.turned) game.setPosition(walker.x, walker.y, walker.dir);
+    if (r.arrived && game.mode === 'explore') {
+      const exit = portalExit(grid, walker.x, walker.y, game.state.world.flags);
+      if (exit && game.beginTravel()) goThrough(exit.to, exit.spawn);
+    }
 
     const { px, py } = walkerPos(walker);
     player.setTile(px, py);
@@ -107,7 +129,7 @@ function boot(): void {
 
   let lastHud = '';
   function hud(x: number, y: number, running: boolean): void {
-    const s = `${AREA.toUpperCase()} · ${x},${y}${running ? ' · running' : ''}`;
+    const s = `${grid.id.toUpperCase()} · ${x},${y}${running ? ' · running' : ''}`;
     if (s !== lastHud) { lastHud = s; const el = $('where'); if (el) el.textContent = s; }
   }
 

@@ -103,4 +103,16 @@ function play(pick: (c: string[]) => string): string[] {
   assert.deepEqual(xs, Array.from({ length: 5 }, () => r2.next()), 'same seed, same sequence');
   assert(xs.every((x) => x >= 0 && x < 1)); assert.notDeepEqual(xs, Array.from({ length: 5 }, () => createRng(43).next()));
 }
+// travel through a door (M4): input and saves pause during the transition, then the player is in the new area
+{
+  const g = new Game(C, memoryStorage(), { area: 'school' }), seen: string[] = [];
+  g.events.on('area', (e) => seen.push(`${e.from}>${e.to}`));
+  assert.equal(g.beginTravel(), true); assert.equal(g.mode, 'transition');
+  assert.equal(canSave(g.mode), false, 'no saving mid-transition');
+  assert.equal(g.beginTravel(), false, 'cannot start a second transition');
+  assert.equal(g.arrive('nowhere', { x: 1, y: 1 }), false, 'unknown area refused');
+  assert.equal(g.arrive('hobby', { x: 10, y: 9, dir: 'up' }), true);
+  assert.deepEqual(g.state.world.pos, { area: 'hobby', x: 10, y: 9, dir: 'up' });
+  assert.equal(g.mode, 'explore'); assert.equal(g.state.world.entered.hobby, true); assert.deepEqual(seen, ['school>hobby']);
+}
 console.log('core: ok');

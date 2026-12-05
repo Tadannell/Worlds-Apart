@@ -1,20 +1,16 @@
 // Portrait panel (D-057, D-058, D-059; M3). Two bust portraits above the dialogue box: the NPC shows what they feel; the protagonist
 // shows what their face CAN show at the current language stage, and an inner-voice caption names the felt emotion when it differs (D-006).
 // Reads dialogue state and changes nothing. Both figures are the grey mannequin (D-053); private builds may inject real definitions
-// through window.EW_PORTRAIT_CHARS before boot. Drawing still uses the interim canvas rig in src/portrait/rig.js.
-import '../../portrait/rig.js';
+// through window.EW_PORTRAIT_CHARS before boot. Drawing is done by ./rig.ts.
+import { EWPortrait as rig } from './rig.ts';
 import '../../../data/characters/PLACEHOLDER-npc-mannequin.js';
 import { currentNode, type DialogueState } from '../../systems/dialogue.ts';
 import { hasInnerVoice, shownEmotion } from '../../systems/emotion.ts';
 import type { EmotionTable } from '../../content/types.ts';
 
 type Pose = Record<string, number | string>;
-interface Rig {
-  render(canvas: HTMLCanvasElement, cd: unknown, params: Pose, opts: { mode: string; scale: number; outfit?: string; blink?: number; talk?: number; breath?: number }): void;
-  mixParams(a: Pose, b: Pose, t: number): Pose;
-}
 declare global {
-  interface Window { EWPortrait?: Rig; EW_PORTRAIT_CHARS?: Record<string, { outfit?: string } & Record<string, unknown>> }
+  interface Window { EW_PORTRAIT_CHARS?: Record<string, { outfit?: string } & Record<string, unknown>> }
 }
 
 const TWEEN = 0.25, SCALE = 0.36;
@@ -35,10 +31,9 @@ class Figure {
   }
   /** Advances the tween and redraws; returns true while still moving. */
   step(dt: number): boolean {
-    const rig = window.EWPortrait!;
     this.t = Math.min(1, this.t + dt / TWEEN);
     const a = this.table.defs[this.from], b = this.table.defs[this.to];
-    const pose = rig.mixParams(a.p, b.p, ease(this.t));
+    const pose = rig.mixParams(a.p, b.p, ease(this.t)) as Pose;
     pose.gesture = (this.t < 0.5 ? a : b).gesture;
     rig.render(this.canvas, this.def, pose, { mode: 'bust', scale: SCALE, outfit: this.def.outfit });
     return this.t < 1;

@@ -36,4 +36,8 @@ assert.throws(() => validateContent(trapped), /level 0 \(D-038\)/);
 const badGrowth = withScenes(); badGrowth.scenes['PLACEHOLDER-scene-invite'].nodes.accept_gesture.effects[0].growth = 'bogus';
 assert.throws(() => validateContent(badGrowth), /unknown growth/);
 assert.throws(() => validateContent({ ...loadRaw() }), /scenes missing/);
+const badDoor = withScenes(); badDoor.maps.school.portals['15,0'].to = 'nowhere';
+assert.throws(() => validateContent(badDoor), /unknown area "nowhere"/);
+const wallSpawn = withScenes(); wallSpawn.maps.school.portals['15,0'].spawn = { x: 0, y: 0 };
+assert.throws(() => validateContent(wallSpawn), /spawns inside a solid tile/);
 console.log('content: ok');

@@ -1,7 +1,7 @@
 // node tests/exploration.test.ts — M2 exploration (D-056, D-088): collision, tile movement, walk/run timing, animation by distance.
 import assert from 'node:assert/strict';
 import { loadContent } from './helpers/load-data.ts';
-import { blocked, makeGrid, makeWalker, portalOpen, stepWalker, walkerPos, walkFrame } from '../src/systems/exploration.ts';
+import { blocked, makeGrid, makeWalker, portalExit, portalOpen, stepWalker, walkerPos, walkFrame } from '../src/systems/exploration.ts';
 
 const C = loadContent(), T = C.explore.movement, g = makeGrid('school', C.maps.school), noFlags = {};
 
@@ -42,4 +42,13 @@ stepWalker(g, b, T.runSecsPerTile * 0.999, { dir: 'up', run: true }, noFlags, T)
 assert(Math.abs(a.anim - T.stepsPerTileWalk * 0.999) < 1e-6 && Math.abs(b.anim - T.stepsPerTileRun * 0.999) < 1e-6);
 assert.equal(walkFrame(makeWalker(0, 0, 'up'), 3), 0, 'standing frame');
 assert([1, 2].includes(walkFrame(a, 3)));
+// doors (M4): shut until the invitation is accepted, then they name the destination; the way back always opens
+assert.equal(portalExit(g, 15, 0, {}), null, 'club door shut before the invitation');
+assert.deepEqual(portalExit(g, 15, 0, { inviteAccepted: true })?.to, 'hobby');
+const hobby = makeGrid('hobby', C.maps.hobby);
+assert.equal(portalExit(hobby, 9, 10, {})?.to, 'school', 'return door');
+assert.equal(portalExit(g, 3, 3, {}), null, 'a plain tile is no door');
+// every door lands on open floor
+for (const [id, a] of Object.entries(C.maps)) for (const p of Object.values(a.portals ?? {})) assert.equal(blocked(makeGrid(p.to, C.maps[p.to]), p.spawn.x, p.spawn.y, {}), false, `${id} door spawn`);
+
 console.log('exploration: ok');

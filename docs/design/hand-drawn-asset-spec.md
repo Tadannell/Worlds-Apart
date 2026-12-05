@@ -3,7 +3,7 @@
 Status: D-060 (key characters use hand-drawn art) and D-062 (first-pass scope) D-063 (side views, no back views) D-065 (side view used in scenes when needed; battle rules) and D-066 (story-driven outfits, hobby ability poses, percent-based fleeing) are the owner's decisions. D-061 (the slot layout, sizes and pipeline below) is **Recommended by Claude, not approved**. Sizes and counts are proposals.
 
 ## Principle
-Key story characters get hand-drawn art. The code-drawn rig (`src/portrait/rig.js`, D-057) is kept only for placeholders, the generic mannequin, tooling and as a stand-in until drawn art arrives. The emotion table and language gating (D-057, D-058) and the dialogue staging (D-059) still apply: drawn art is selected by the same emotion ids.
+Key story characters get hand-drawn art. The code-drawn rig (`src/ui/portrait/rig.ts`, D-057) is kept only for placeholders, the generic mannequin, tooling and as a stand-in until drawn art arrives. The emotion table and language gating (D-057, D-058) and the dialogue staging (D-059) still apply: drawn art is selected by the same emotion ids.
 
 First pass (D-062): the two protagonists only, Extended tier, four outfits each (D-078: street, school_summer, school_winter, hobby_world). Other key characters are **UNCONFIRMED** (see `open-questions.md`); `data/assets/PLACEHOLDER-key-characters.json` keeps a template row so the pipeline can be tested.
 

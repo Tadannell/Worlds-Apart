@@ -19,6 +19,8 @@
     #portraits[hidden], #pinner[hidden] { display: none; }
     #portraits canvas { height: min(24vh, 190px); width: auto; filter: drop-shadow(0 2px 6px #000a); }
     #pyouwrap { text-align: right; } #pinner { color: #d8ccff; font-style: italic; font-size: 12px; background: var(--panel); border: 1px dashed #b59cff; border-radius: 6px; padding: 2px 8px; display: inline-block; }
+    #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 5; }
+    #fade.on { opacity: 1; }
     #dialog[hidden], #note[hidden], #debug[hidden] { display: none; }
     #dspeaker { color: #ffd98c; margin-bottom: 4px; }
     #dtext { font-size: 18px; min-height: 1.5em; }
@@ -50,6 +52,7 @@
     <div id="dspeaker"></div><div id="dtext"></div><div id="dcue"></div>
     <ul id="dchoices"></ul><div id="dnext">Space / Enter to continue</div>
   </div>
+  <div id="fade"></div>
   <div id="fail" class="hud" hidden></div>
   <div id="pad">
     <span></span><button data-dir="up" aria-label="up">▲</button><span></span>

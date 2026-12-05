@@ -5,7 +5,7 @@ Status: **Recommended by Claude, not approved.** Nothing here is canon. It is an
 ## What it is
 - One shared table of **18 emotions** (`data/characters/PLACEHOLDER-emotions.js`). Each is a numeric pose for the portrait rig (brows, lids, eye direction, mouth, blush, tears, sweat, head tilt), plus an arm gesture and an emote-balloon id for the 2.5D world.
 - A **character definition** supplies only its own face shape, eyes, hair layers, body build and outfits. It never redraws expressions, so a new character gets all 18 for free.
-- A **renderer** (`src/portrait/rig.js`) draws a cel-shaded anime figure from those two inputs, full body or bust.
+- A **renderer** (`src/ui/portrait/rig.ts`) draws a cel-shaded anime figure from those two inputs, full body or bust.
 - A **stage** (`src/portrait/stage.js`) shows conversations with alternating full-body art.
 
 ## The three art tiers (D-055) and where this fits

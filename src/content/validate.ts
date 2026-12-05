@@ -6,7 +6,7 @@ function need(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error('Content error: ' + msg);
 }
 
-function checkArea(id: string, a: AreaDef): void {
+function checkArea(id: string, a: AreaDef, maps: Record<string, AreaDef>): void {
   need(Array.isArray(a.rows) && a.rows.length > 0, `map "${id}" has no rows (data/worlds/)`);
   const w = a.rows[0].length;
   need(a.rows.every((r) => r.length === w), `map "${id}" rows are not all ${w} wide`);
@@ -16,6 +16,9 @@ function checkArea(id: string, a: AreaDef): void {
   for (const key of Object.keys(a.portals ?? {})) {
     const [x, y] = key.split(',').map(Number);
     need(inside(x, y), `map "${id}" portal ${key} is outside the map`);
+    const p = a.portals![key], dest = maps[p.to];
+    need(dest, `map "${id}" portal ${key} leads to unknown area "${p.to}"`);
+    need(dest.rows[p.spawn.y]?.[p.spawn.x] && !'#wbxoP'.includes(dest.rows[p.spawn.y][p.spawn.x]), `map "${id}" portal ${key} spawns inside a solid tile of "${p.to}"`);
   }
 }
 
@@ -65,7 +68,7 @@ export function validateContent(raw: unknown): Content {
   need(d.explore && d.explore.movement && d.explore.camera && d.explore.post && d.explore.sprite, 'explore tuning missing (data/worlds/PLACEHOLDER-explore-tuning.js)');
   need(d.scenes && typeof d.scenes === 'object', 'scenes missing (data/dialogue/*.json)');
   checkEmotions(d.emotions as EmotionTable);
-  for (const [id, a] of Object.entries(d.maps)) checkArea(id, a);
+  for (const [id, a] of Object.entries(d.maps)) checkArea(id, a, d.maps!);
   for (const [file, s] of Object.entries(d.scenes)) checkScene(file, s, d as SceneCtx);
   for (const m of d.calendar.months) if (m.block) need(d.calendar.blocks[m.block], `calendar month ${m.n} names unknown block ${m.block}`);
   return d as Content;

@@ -1,6 +1,6 @@
 // Exploration (D-056, D-070): tile movement with walk and run, collision, and distance-driven animation phase.
 // Pure logic, no DOM or Babylon, so it runs in Node tests. Timings come from data (PLACEHOLDER, D-088).
-import type { AreaDef, Dir, ExploreTuning } from '../content/types.ts';
+import type { AreaDef, Dir, ExploreTuning, Spawn } from '../content/types.ts';
 
 export const DIRS: Record<Dir, readonly [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const SOLID = '#wbxo';
@@ -14,6 +14,12 @@ export function makeGrid(id: string, def: AreaDef): Grid {
 export const tileAt = (g: Grid, x: number, y: number): string => (x < 0 || y < 0 || x >= g.cols || y >= g.rows ? '#' : g.tiles[y][x]);
 export const npcAt = (g: Grid, x: number, y: number) => (g.def.npcs ?? []).find((n) => n.x === x && n.y === y);
 export const portalAt = (g: Grid, x: number, y: number) => g.def.portals?.[`${x},${y}`];
+
+/** The way through a door the walker is standing on, or null when there is none or it is still shut (needsFlag). */
+export function portalExit(g: Grid, x: number, y: number, flags: Record<string, boolean>): { to: string; spawn: Spawn } | null {
+  const p = portalAt(g, x, y);
+  return p && portalOpen(g, x, y, flags) ? { to: p.to, spawn: p.spawn } : null;
+}
 
 export function portalOpen(g: Grid, x: number, y: number, flags: Record<string, boolean>): boolean {
   const p = portalAt(g, x, y);

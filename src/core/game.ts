@@ -17,6 +17,8 @@ export interface GameEvents extends Record<string, unknown> {
   /** The language stage rose to `level` (D-007). */
   languageUp: { level: number };
   dialogue: { open: boolean };
+  /** The player went through a door into another area (M4). */
+  area: { from: string; to: string };
 }
 
 export class Game {
@@ -82,6 +84,25 @@ export class Game {
 
   private host(): Dlg.DialogueHost {
     return { level: () => this.languageLevel(), flags: this.state.world.flags, grow: (k) => void this.addLanguage(this.content.language.growth[k] ?? 0) };
+  }
+
+  /** Starts a door transition: input and saving pause until arrive() runs (save.ts blocks saving in 'transition'). */
+  beginTravel(): boolean {
+    if (this.mode !== 'explore') return false;
+    this.mode = 'transition';
+    return true;
+  }
+
+  /** Finishes a transition (or a load): the player is in `area` at `spawn`. Unknown areas are refused. */
+  arrive(area: string, spawn: { x: number; y: number; dir?: Dir }): boolean {
+    if (!this.content.maps[area]) return false;
+    const from = this.state.world.pos.area, p = this.state.world.pos;
+    p.area = area; p.x = spawn.x; p.y = spawn.y; p.dir = spawn.dir ?? 'down';
+    this.state.world.entered[area] = true;
+    this.mode = 'explore';
+    this.events.emit('area', { from, to: area });
+    this.events.emit('moved', { ...p });
+    return true;
   }
 
   /** Starts a conversation. Saving stays allowed in dialogue (D-073). */

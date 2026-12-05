@@ -14,7 +14,7 @@ import { buildDiorama, tileToWorld, type Diorama } from './diorama.ts';
 export type SpriteSet = Record<Dir, CanvasImageSource[]>;
 declare global { interface Window { __EW_SPRITES?: { player?: SpriteSet; npc?: SpriteSet; aspect?: number } } }
 
-export interface Actor { root: TransformNode; setFrame(dir: Dir, frame: number): void; setTile(px: number, py: number): void }
+export interface Actor { root: TransformNode; setFrame(dir: Dir, frame: number): void; setTile(px: number, py: number): void; dispose(): void }
 
 export class Stage {
   readonly engine: Engine;
@@ -123,6 +123,7 @@ export class Stage {
         tex.vOffset = 1 - (ATLAS_ROWS.indexOf(dir) + 1) / ATLAS_ROWS.length;
       },
       setTile(px, py) { root.position.copyFrom(tileToWorld(px, py)); },
+      dispose() { root.dispose(false, true); m.dispose(false, true); bm.dispose(false, true); },
     };
   }
 
