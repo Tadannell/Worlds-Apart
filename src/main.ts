@@ -2,6 +2,7 @@
 // Wires content -> core Game -> exploration system -> Babylon stage. No story lives here (D-070).
 import { loadBrowserContent } from './content/browser-data.ts';
 import { Game } from './core/game.ts';
+import { memoryStorage, type KeyValueStorage } from './core/save.ts';
 import { makeGrid, makeWalker, portalOpen, stepWalker, walkerPos, walkFrame } from './systems/exploration.ts';
 import { Stage } from './render/stage.ts';
 import { PAL_NPC, PAL_PLAYER, FRAMES } from './render/placeholder-art.ts';
@@ -16,10 +17,22 @@ function fail(msg: string): void {
   console.error(msg);
 }
 
+/** Browser storage when allowed; in sandboxed frames it may be missing or throw, so saves then last only until the page closes. */
+function pickStorage(): KeyValueStorage {
+  try {
+    const ls = window.localStorage, k = 'ew-probe';
+    ls.setItem(k, '1'); ls.removeItem(k);
+    return ls;
+  } catch {
+    console.warn('Browser storage is unavailable here; saves last only until the page is closed.');
+    return memoryStorage();
+  }
+}
+
 function boot(): void {
   const content = loadBrowserContent();
   const AREA = 'school';
-  const game = new Game(content, window.localStorage, { area: AREA });
+  const game = new Game(content, pickStorage(), { area: AREA });
   const grid = makeGrid(AREA, content.maps[AREA]);
   const canvas = $('game') as HTMLCanvasElement;
   const stage = new Stage(canvas, content.explore);
