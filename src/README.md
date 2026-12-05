@@ -15,6 +15,6 @@ Rules: `core/`, `systems/` and `content/` never import Babylon or touch the DOM 
 
 Older code kept for now:
 - `portrait/`: hand-drawn art layers, old stage and outfit resolver (D-060 to D-066), plain JavaScript. The code-drawn portrait rig and panel are TypeScript in `ui/portrait/`.
-- `proto/`: interim JavaScript systems (D-083). Calendar, world order and saves are ported to `core/`; battle is ported at M6. Tests still use it, including a parity check against `core/`.
+- `proto/`: interim JavaScript systems (D-083). Calendar, world order and saves are ported to `core/`; battle moved to `systems/battle.ts` in M6 (D-095). Tests still use it, including a parity check against `core/`.
 
 The Three.js (`poc3d/`) and Canvas (`poc/`) prototypes were removed in D-090; they remain in git history.
