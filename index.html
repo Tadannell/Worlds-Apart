@@ -31,6 +31,17 @@
     #pmsg { color: var(--dim); font-style: italic; min-height: 1.4em; margin-top: 4px; }
     @media (pointer: fine) { #poptions li { min-height: 30px; padding: 4px 10px; } #puzzle { bottom: 8px; } }
     @media (pointer: coarse) { #puzzle { bottom: 220px; } }
+    #battle { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(44rem, calc(100vw - 24px)); padding: 10px 16px; background: var(--panel); border: 1px solid #5a52a8; border-radius: 6px; }
+    #battle[hidden] { display: none; }
+    #bunits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; }
+    #bunits .party { color: #bfe3ff; } #bunits .enemy { color: #ffb4c8; } #bunits .down { opacity: .4; text-decoration: line-through; }
+    #border { font-size: 12px; color: var(--dim); margin: 6px 0; } #border span { margin-right: 10px; } #border .now { color: #ffd98c; font-weight: 700; }
+    #bmenu { list-style: none; margin: 4px 0 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+    #bmenu li { padding: 8px 14px; min-height: 44px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; border: 1px solid #3a3470; }
+    #bmenu li.sel { background: #2a2760; outline: 1px solid #7d74e0; }
+    #bmsg { color: var(--dim); font-style: italic; min-height: 1.4em; margin-top: 6px; }
+    @media (pointer: fine) { #bmenu li { min-height: 30px; padding: 4px 12px; } #battle { bottom: 8px; } }
+    @media (pointer: coarse) { #battle { bottom: 220px; } }
     #dialog[hidden], #note[hidden], #debug[hidden] { display: none; }
     #dspeaker { color: #ffd98c; margin-bottom: 4px; }
     #dtext { font-size: 18px; min-height: 1.5em; }
@@ -63,6 +74,7 @@
     <ul id="dchoices"></ul><div id="dnext">Space / Enter to continue</div>
   </div>
   <div id="puzzle" hidden><div id="ptitle"></div><div id="pprompt"></div><ul id="pclues"></ul><ul id="poptions"></ul><div id="pmsg"></div></div>
+  <div id="battle" hidden><ul id="bunits"></ul><div id="border"></div><ul id="bmenu"></ul><div id="bmsg"></div></div>
   <div id="fade"></div>
   <div id="fail" class="hud" hidden></div>
   <div id="pad">

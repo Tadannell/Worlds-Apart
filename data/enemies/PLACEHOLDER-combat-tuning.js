@@ -21,6 +21,9 @@ window.EW_DATA.combat = {
     'placeholder-a': { name: 'Placeholder enemy A', hp: 28, atk: 8, def: 4, spd: 6 },
     'placeholder-b': { name: 'Placeholder enemy B', hp: 24, atk: 9, def: 3, spd: 9 }
   },
+  // The single placeholder encounter (D-083) is now one named group so a map marker can start it (M6, D-095).
+  safeSpot: { area: 'school', x: 10, y: 9, dir: 'up' },
   defeat: { regular: { weeksLost: 1 }, boss: { retryFree: true, reload: true } },
-  encounter: ['placeholder-a', 'placeholder-b']
+  // sample is winnable by the protagonist alone; pair is a harder two-enemy group (the party has no companions yet)
+  encounters: { sample: ['placeholder-a'], pair: ['placeholder-a', 'placeholder-b'] }
 };

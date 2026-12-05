@@ -9,6 +9,8 @@ import { WorldOrder } from '../systems/world-order.ts';
 import { Language } from '../systems/language.ts';
 import * as Dlg from '../systems/dialogue.ts';
 import * as Pzl from '../systems/puzzle.ts';
+import * as Btl from '../systems/battle.ts';
+import { createRng } from './rng.ts';
 
 export interface GameEvents extends Record<string, unknown> {
   week: { month: number; week: number; monthChanged: boolean; over: boolean };
@@ -19,6 +21,7 @@ export interface GameEvents extends Record<string, unknown> {
   languageUp: { level: number };
   dialogue: { open: boolean };
   puzzle: { open: boolean; solved?: boolean };
+  battle: { open: boolean; outcome?: Btl.Outcome; weeksLost?: number };
   /** The player went through a door into another area (M4). */
   area: { from: string; to: string };
 }
@@ -30,6 +33,8 @@ export class Game {
   dialogue: Dlg.DialogueState | null = null;
   /** The open puzzle, if any (runtime only, not saved). */
   puzzle: Pzl.PuzzleState | null = null;
+  /** The open battle, if any (runtime only; saving is blocked during battle). */
+  battle: Btl.Battle | null = null;
   readonly events = new EventBus<GameEvents>();
   readonly saves;
   private readonly content: Content;
@@ -153,6 +158,38 @@ export class Game {
     return r;
   }
 
+  /** Starts the named encounter (M6). Encounters are optional: only a marker the player chooses to use starts one (D-011). */
+  beginBattle(encounterId: string): boolean {
+    const C = this.content.combat, group = C.encounters[encounterId];
+    if (!group || this.mode !== 'explore') return false;
+    const party = ['protagonist', ...this.state.party].slice(0, C.maxParty).map((id) => ({ id, ...C.party[id] }));
+    const enemies = group.map((id) => ({ id, ...C.enemies[id] }));
+    this.state.rngSeed = (this.state.rngSeed + 1) >>> 0;
+    const rng = createRng(this.state.rngSeed);
+    this.battle = Btl.create({ party, enemies, tuning: C, rng: () => rng.next() });
+    this.mode = 'battle';
+    this.events.emit('battle', { open: true });
+    return true;
+  }
+
+  /** A party action. Enemy turns are run by the UI with battleEnemyStep so the log can be read. */
+  battleAct(action: Btl.Action): void { if (this.battle && !this.battle.over) Btl.act(this.battle, action); }
+  battleEnemyStep(): boolean { return !!this.battle && Btl.enemyStep(this.battle); }
+
+  /** Leaves a finished battle. A regular defeat costs a week and returns the player to the safe spot (D-084); a win or a flee changes nothing else. */
+  endBattle(): void {
+    const b = this.battle;
+    if (!b || !b.over) return;
+    const d = Btl.defeat(b), outcome = b.over;
+    this.battle = null; this.mode = 'explore';
+    if (d && d.kind === 'regular') {
+      for (let i = 0; i < d.weeksLost; i++) this.advanceWeek();
+      const s = this.content.combat.safeSpot;
+      this.arrive(s.area, s);
+    }
+    this.events.emit('battle', { open: false, outcome, weeksLost: d?.weeksLost ?? 0 });
+  }
+
   dialogueMove(dir: Dir): void { if (this.dialogue) Dlg.moveSelection(this.dialogue, dir); }
 
   load(slot: number | 'auto'): boolean {
@@ -162,6 +199,7 @@ export class Game {
     this.mode = 'explore';
     if (this.dialogue) { this.dialogue = null; this.events.emit('dialogue', { open: false }); }
     if (this.puzzle) { this.puzzle = null; this.events.emit('puzzle', { open: false }); }
+    this.battle = null;
     this.events.emit('loaded', { slot });
     return true;
   }

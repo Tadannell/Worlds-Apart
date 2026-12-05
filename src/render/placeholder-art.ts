@@ -7,6 +7,8 @@ export interface Palette { skin: string; hair: string; outfit: string; outfitDar
 export const PAL_PLAYER: Palette = { skin: '#f2c9a0', hair: '#3b2a20', outfit: '#4aa3df', outfitDark: '#3a86bb', accent: '#ffffff', pants: '#2c2a44', shoes: '#1b1530' };
 export const PAL_NPC: Palette = { skin: '#f2c9a0', hair: '#2f2a45', outfit: '#e07a5f', outfitDark: '#c0614a', accent: '#ffd98c', pants: '#3a3450', shoes: '#1b1530' };
 
+export const PAL_ENEMY: Palette = { skin: '#b9a8d6', hair: '#2a2342', outfit: '#6b4fa0', outfitDark: '#533c82', accent: '#d9c9ff', pants: '#2c2444', shoes: '#150f26' };
+
 export const CHAR_W = 26, CHAR_H = 38, FRAMES = 3;
 export const ATLAS_ROWS: readonly Dir[] = ['down', 'up', 'left', 'right'];
 

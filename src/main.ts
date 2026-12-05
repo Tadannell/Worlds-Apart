@@ -7,6 +7,9 @@ import { DIRS, makeGrid, makeWalker, npcAt, portalExit, portalOpen, stepWalker, 
 import type { Actor } from './render/stage.ts';
 import { DialogueBox } from './ui/dialogue-box.ts';
 import { PuzzleBox } from './ui/puzzle-box.ts';
+import { BattleBox, MENU, type Phase } from './ui/battle-box.ts';
+import { BattleScene } from './render/battle-scene.ts';
+import { current as battleCurrent, targets as battleTargets, type Battle, type Unit } from './systems/battle.ts';
 import { PortraitPanel } from './ui/portrait/portrait-panel.ts';
 import { Stage } from './render/stage.ts';
 import { PAL_NPC, PAL_PLAYER, FRAMES } from './render/placeholder-art.ts';
@@ -72,16 +75,87 @@ function boot(): void {
     pmsg = r === 'correct' ? content.language.puzzleSolvedNote ?? '(That is it.)' : r === 'wrong' ? '(Not that one. Try again.)' : '';
     predraw();
   }
+  // Battles (M6, D-095): a marker starts one; the party acts from a menu, enemies answer on a short timer
+  let bscene: BattleScene | null = null, bphase: Phase = 'menu', bsel = 0, bmsg = '', bseen = 0, bpick: Unit[] = [];
+  const bbox = new BattleBox((i) => { bsel = i; bconfirm(); });
+  const bitems = (): string[] => (bphase === 'target' ? bpick.map((u) => u.name) : [...MENU]);
+  function bdraw(): void { if (game.battle) bbox.render(game.battle, bphase, bitems(), bsel, bmsg); else bbox.hide(); }
+  /** Shows the newest log line and plays its effect. */
+  function bnote(): void {
+    const b: Battle = game.battle!;
+    for (; bseen < b.log.length; bseen++) {
+      const e = b.log[bseen], a = b.units[e.actor];
+      if (e.t === 'attack') { const t = b.units[e.target]; bscene?.hit(e.target, e.down); bmsg = `${a.name} hits ${t.name} for ${e.dmg}.${e.down ? ` ${t.name} is down.` : ''}`; }
+      else if (e.t === 'defend') bmsg = `${a.name} defends.`;
+      else bmsg = e.ok ? 'You got away.' : 'Could not get away.';
+    }
+  }
+  function bnext(): void {
+    const b = game.battle;
+    if (!b) return;
+    if (b.over) {
+      bphase = 'over';
+      bmsg += b.over === 'win' ? ' Victory.' : b.over === 'lose' ? ' Defeated. A week passes.' : '';
+      bdraw(); return;
+    }
+    const cur = battleCurrent(b)!;
+    if (cur.side === 'enemy') {
+      bphase = 'busy'; bdraw();
+      window.setTimeout(() => { game.battleEnemyStep(); bnote(); bnext(); }, 650);
+    } else { bphase = 'menu'; bsel = 0; bdraw(); }
+  }
+  function bconfirm(): void {
+    const b = game.battle;
+    if (!b) return;
+    if (bphase === 'over') { game.endBattle(); return; }
+    const cur = battleCurrent(b);
+    if (!cur || cur.side !== 'party') return;
+    if (bphase === 'menu') {
+      const m = MENU[bsel];
+      if (m === 'Defend') game.battleAct({ type: 'defend' });
+      else if (m === 'Flee') game.battleAct({ type: 'flee' });
+      else {
+        const ts = battleTargets(b, cur);
+        if (ts.length > 1) { bpick = ts; bphase = 'target'; bsel = 0; bdraw(); return; }
+        game.battleAct({ type: 'attack', target: ts[0].idx });
+      }
+    } else if (bphase === 'target') game.battleAct({ type: 'attack', target: bpick[bsel].idx });
+    else return;
+    bnote(); bnext();
+  }
+  function bmove(d: Dir): void {
+    if (bphase !== 'menu' && bphase !== 'target') return;
+    const n = bitems().length, step = d === 'up' || d === 'left' ? -1 : d === 'down' || d === 'right' ? 1 : 0;
+    bsel = (bsel + n + step) % n; bdraw();
+  }
+  game.events.on('battle', (e) => {
+    if (e.open) {
+      player.root.setEnabled(false);
+      for (const { actor } of npcs) actor.root.setEnabled(false);
+      const arena = makeGrid('arena', content.maps.arena);
+      stage.loadArea(arena);
+      bscene = new BattleScene(stage, game.battle!.units, arena.cols, arena.rows, sprites?.player);
+      bseen = 0; bmsg = ''; bnext();
+    } else {
+      bscene?.dispose(); bscene = null; bbox.hide();
+      player.root.setEnabled(true);
+      const p = game.state.world.pos; enterArea(p.area, p.x, p.y, p.dir);
+      if (e.weeksLost && note) { note.textContent = '(A week passes.)'; note.hidden = false; noteLeft = 3; }
+    }
+  });
+
   input.onAct = () => {
+    if (game.mode === 'battle') { bconfirm(); return; }
     if (game.mode === 'puzzle') { pconfirm(); return; }
     if (game.mode === 'dialog') { game.dialogueConfirm(); redraw(); return; }
     if (game.mode !== 'explore' || walker.moving) return;
     const [dx, dy] = DIRS[walker.dir], npc = npcAt(grid, walker.x + dx, walker.y + dy);
     if (npc && game.talk(npc.id)) { redraw(); return; }
     const marker = grid.def.markers?.[`${walker.x + dx},${walker.y + dy}`];
-    if (marker && game.beginPuzzle(marker.puzzle)) { pmsg = ''; predraw(); }
+    if (marker?.puzzle && game.beginPuzzle(marker.puzzle)) { pmsg = ''; predraw(); }
+    else if (marker?.encounter) game.beginBattle(marker.encounter);
   };
-  input.onMenu = (d) => { if (game.mode === 'dialog') { game.dialogueMove(d); redraw(); } else if (game.mode === 'puzzle') { game.puzzleMove(d); predraw(); } };
+  input.onMenu = (d) => { if (game.mode === 'dialog') { game.dialogueMove(d); redraw(); } else if (game.mode === 'puzzle') { game.puzzleMove(d); predraw(); } else if (game.mode === 'battle') bmove(d); };
   const note = $('note');
   let noteLeft = 0;
   game.events.on('languageUp', () => {
@@ -133,7 +207,8 @@ function boot(): void {
     // eased 0 standing / 1 walking / 2 running, so the blur fades in and out instead of snapping
     speed += ((walker.moving ? (walker.run ? 2 : 1) : 0) - speed) * (1 - Math.exp(-10 * dt));
     stage.setMotion(speed);
-    stage.follow(px, py, dt);
+    if (bscene) { bscene.update(dt, time, game.battle && !game.battle.over ? battleCurrent(game.battle)?.idx ?? null : null); stage.follow(bscene.focus.x, bscene.focus.y, dt); }
+    else stage.follow(px, py, dt);
     stage.render();
     hud(walker.x, walker.y, walker.run && walker.moving);
     if (debug) debug.textContent = `DEBUG · language ${game.languageLevel()} ${content.language.levels[game.languageLevel()]} (${game.state.language.progress.toFixed(2)}) · L cycles`;

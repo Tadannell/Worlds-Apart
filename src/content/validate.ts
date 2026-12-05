@@ -77,6 +77,18 @@ function checkPuzzle(file: string, p: Puzzle, c: Pick<Content, 'language'>): voi
   if (p.effects?.growth) need(p.effects.growth in c.language.growth, `${where} uses unknown growth "${p.effects.growth}"`);
 }
 
+function checkCombat(c: Content['combat'], maps: Record<string, AreaDef>): void {
+  need(c && c.flee && c.damage && c.party && c.enemies && c.encounters && c.defeat && c.safeSpot, 'combat data missing or incomplete (data/enemies/PLACEHOLDER-combat-tuning.js)');
+  need(c.maxParty >= 1 && c.party.protagonist, 'combat data needs maxParty and a protagonist');
+  for (const [id, u] of [...Object.entries(c.party), ...Object.entries(c.enemies)]) need(u.hp > 0 && u.atk >= 0 && u.def >= 0 && u.spd >= 0, `combat unit "${id}" has bad stats`);
+  for (const [id, group] of Object.entries(c.encounters)) {
+    need(group.length > 0, `encounter "${id}" is empty`);
+    for (const e of group) need(c.enemies[e], `encounter "${id}" names unknown enemy "${e}"`);
+  }
+  const m = maps[c.safeSpot.area], t = m?.rows[c.safeSpot.y]?.[c.safeSpot.x];
+  need(t && !'#wbxoP'.includes(t), 'combat safeSpot is not open floor in a known area');
+}
+
 export function validateContent(raw: unknown): Content {
   need(raw && typeof raw === 'object', 'window.EW_DATA is missing (are the data/ scripts loaded?)');
   const d = raw as Partial<Content>;
@@ -88,9 +100,10 @@ export function validateContent(raw: unknown): Content {
   need(d.scenes && typeof d.scenes === 'object', 'scenes missing (data/dialogue/*.json)');
   need(d.puzzles && typeof d.puzzles === 'object', 'puzzles missing (data/puzzles/*.json)');
   checkEmotions(d.emotions as EmotionTable);
+  checkCombat(d.combat as Content['combat'], d.maps);
   for (const [id, a] of Object.entries(d.maps)) checkArea(id, a, d.maps!);
   for (const [file, pz] of Object.entries(d.puzzles)) checkPuzzle(file, pz, d as Pick<Content, 'language'>);
-  for (const [id, a] of Object.entries(d.maps)) for (const [key, m] of Object.entries(a.markers ?? {})) need(Object.values(d.puzzles).some((pz) => pz.id === m.puzzle), `map "${id}" marker ${key} names unknown puzzle "${m.puzzle}"`);
+  for (const [id, a] of Object.entries(d.maps)) for (const [key, m] of Object.entries(a.markers ?? {})) { need(!!m.puzzle !== !!m.encounter, `map "${id}" marker ${key} must name exactly one of puzzle or encounter`); if (m.puzzle) need(Object.values(d.puzzles).some((pz) => pz.id === m.puzzle), `map "${id}" marker ${key} names unknown puzzle "${m.puzzle}"`); if (m.encounter) need(m.encounter in d.combat!.encounters, `map "${id}" marker ${key} names unknown encounter "${m.encounter}"`); }
   for (const [file, s] of Object.entries(d.scenes)) checkScene(file, s, d as SceneCtx);
   for (const m of d.calendar.months) if (m.block) need(d.calendar.blocks[m.block], `calendar month ${m.n} names unknown block ${m.block}`);
   return d as Content;

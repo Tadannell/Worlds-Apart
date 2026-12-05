@@ -6,6 +6,7 @@ import '../../data/worlds/PLACEHOLDER-poc-maps.js';
 import '../../data/worlds/PLACEHOLDER-explore-tuning.js';
 import '../../data/language/PLACEHOLDER-poc-language.js';
 import '../../data/characters/PLACEHOLDER-emotions.js';
+import '../../data/enemies/PLACEHOLDER-combat-tuning.js';
 import invite from '../../data/dialogue/PLACEHOLDER-scene-invite.json';
 import puzzleSample from '../../data/puzzles/PLACEHOLDER-puzzle-sample.json';
 import { validateContent } from './validate.ts';

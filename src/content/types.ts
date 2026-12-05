@@ -23,8 +23,8 @@ export interface AreaDef {
   start?: Spawn;
   npcs?: { id: string; x: number; y: number }[];
   portals?: Record<string, { to: string; spawn: Spawn; needsFlag?: string }>;
-  /** Interactable marker tiles ('o'), keyed "x,y": facing one and pressing act starts the puzzle (M5). */
-  markers?: Record<string, { puzzle: string }>;
+  /** Interactable marker tiles ('o'), keyed "x,y": facing one and pressing act starts the puzzle (M5) or the encounter (M6). */
+  markers?: Record<string, { puzzle?: string; encounter?: string }>;
 }
 
 export interface LanguageData {
@@ -78,6 +78,21 @@ export interface Puzzle {
   effects?: { setFlag: string; growth?: string };
 }
 
+/** PLACEHOLDER combat data (D-072, D-083, D-084). */
+export interface UnitDef { id: string; name: string; hp: number; mp?: number; atk: number; def: number; spd: number }
+export interface CombatData {
+  flee: { base: number; perFail: number; max: number };
+  damage: { spread: number; min: number; defendFactor: number };
+  maxParty: number;
+  party: Record<string, Omit<UnitDef, 'id'>>;
+  enemies: Record<string, Omit<UnitDef, 'id'>>;
+  /** Named enemy groups an encounter marker can start. */
+  encounters: Record<string, string[]>;
+  defeat: { regular: { weeksLost: number }; boss: { retryFree: boolean; reload: boolean } };
+  /** Where a regular defeat returns the player (D-084: what the safe spot is stays UNCONFIRMED, so this is a placeholder). */
+  safeSpot: { area: string; x: number; y: number; dir?: Dir };
+}
+
 /** Everything the engine reads from data/, after validation. */
 /** One emotion in the shared table (D-057). minShown is the language stage at which the protagonist's face can show it (D-006, D-058). */
 export interface EmotionDef { label: string; family: string; minShown: number; fallback: string; gesture: string; p: Record<string, number> }
@@ -92,4 +107,5 @@ export interface Content {
   scenes: Record<string, Scene>;
   emotions: EmotionTable;
   puzzles: Record<string, Puzzle>;
+  combat: CombatData;
 }
