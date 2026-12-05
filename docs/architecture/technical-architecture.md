@@ -83,5 +83,5 @@ Testing note: Node 22.18+ strips TypeScript types itself, so tests run TypeScrip
 - **M0 Scaffold:** built (D-087). `npm run dev`, `build`, `typecheck`, `test`.
 - **M1 Core:** built (D-088): `src/core/` (state, events, rng, calendar, saves, game facade), `src/systems/world-order.ts`, `src/content/`.
 - **M2 Walk:** built with PLACEHOLDER art (D-088): `src/systems/exploration.ts`, `src/render/`, `src/ui/input.ts`, `src/main.ts`.
-- **M3 Dialogue, first slice:** built (D-089): JSON scene, `src/systems/dialogue.ts`, `src/systems/language.ts`, `src/ui/dialogue-box.ts`. Still to do for M3: the portrait stage with felt-versus-shown emotion (port `src/portrait/` to `src/ui/portrait/`).
+- **M3 Dialogue, first slice:** built (D-089): JSON scene, `src/systems/dialogue.ts`, `src/systems/language.ts`, `src/ui/dialogue-box.ts`. **M3 portrait panel** built (D-092): `src/systems/emotion.ts`, `src/ui/portrait/portrait-panel.ts`. Still to do: port the drawing rig `src/portrait/rig.js` to TypeScript (interim JS today); NPC-specific portrait definitions.
 - Verified in headless Chromium with software WebGL only.

@@ -5,6 +5,7 @@ import '../../data/worlds/world-roster.js';
 import '../../data/worlds/PLACEHOLDER-poc-maps.js';
 import '../../data/worlds/PLACEHOLDER-explore-tuning.js';
 import '../../data/language/PLACEHOLDER-poc-language.js';
+import '../../data/characters/PLACEHOLDER-emotions.js';
 import invite from '../../data/dialogue/PLACEHOLDER-scene-invite.json';
 import { validateContent } from './validate.ts';
 import type { Content } from './types.ts';

@@ -1,6 +1,6 @@
 // Validates the raw window.EW_DATA object and returns typed Content (D-070: content loading layer).
 // Fails loudly with the file to look at, rather than letting a typo surface later as a rendering glitch.
-import type { AreaDef, Content, Scene } from './types.ts';
+import type { AreaDef, Content, EmotionTable, Scene } from './types.ts';
 
 function need(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error('Content error: ' + msg);
@@ -19,7 +19,20 @@ function checkArea(id: string, a: AreaDef): void {
   }
 }
 
-function checkScene(file: string, s: Scene, c: Pick<Content, 'maps' | 'language'>): void {
+type SceneCtx = Pick<Content, 'maps' | 'language' | 'emotions'>;
+
+function checkEmotions(t: EmotionTable): void {
+  need(t && t.defs && t.defs.neutral && Number.isInteger(t.levels), 'emotion table missing or has no neutral (data/characters/PLACEHOLDER-emotions.js)');
+  for (const [id, e] of Object.entries(t.defs)) {
+    need(t.defs[e.fallback], `emotion "${id}" has unknown fallback "${e.fallback}"`);
+    // walking the fallbacks must reach an emotion the protagonist can show at stage 0 (D-006)
+    let cur = id, guard = 12;
+    while (t.defs[cur].minShown > 0 && guard-- > 0) cur = t.defs[cur].fallback;
+    need(t.defs[cur].minShown === 0, `emotion "${id}" never falls back to one shown at stage 0`);
+  }
+}
+
+function checkScene(file: string, s: Scene, c: SceneCtx): void {
   const where = `scene "${file}" (data/dialogue/)`;
   need(s.id && s.speaker && s.nodes && s.choices && Array.isArray(s.start) && s.start.length > 0, `${where} is missing id, speaker, start, nodes or choices`);
   need(Object.values(c.maps).some((m) => m.npcs?.some((n) => n.id === s.npc)), `${where} names npc "${s.npc}", which is in no map`);
@@ -27,6 +40,7 @@ function checkScene(file: string, s: Scene, c: Pick<Content, 'maps' | 'language'
   need(!s.start[s.start.length - 1].ifFlag, `${where}: the last start entry must have no ifFlag, so a conversation can always begin`);
   for (const [id, n] of Object.entries(s.nodes)) {
     need(Array.isArray(n.tokens) && n.tokens.length > 0, `${where} node "${id}" has no tokens`);
+    need(c.emotions.defs[n.emo], `${where} node "${id}" uses unknown emotion "${n.emo}"`);
     for (const t of n.tokens) need(t.t && t.g && Number.isInteger(t.lv) && t.lv >= 0 && t.lv <= c.language.maxLevel, `${where} node "${id}" has a malformed token`);
     need(n.end || (n.choices && n.choices.length > 0), `${where} node "${id}" neither ends nor offers choices`);
     for (const ch of n.choices ?? []) need(s.choices[ch], `${where} node "${id}" offers unknown choice "${ch}"`);
@@ -36,6 +50,7 @@ function checkScene(file: string, s: Scene, c: Pick<Content, 'maps' | 'language'
   }
   for (const [id, ch] of Object.entries(s.choices)) {
     need(s.nodes[ch.next], `${where} choice "${id}" leads to unknown node "${ch.next}"`);
+    need(c.emotions.defs[ch.emo], `${where} choice "${id}" uses unknown emotion "${ch.emo}"`);
     need(Number.isInteger(ch.minLang) && ch.minLang >= 0 && ch.minLang <= c.language.maxLevel, `${where} choice "${id}" has a bad minLang`);
   }
 }
@@ -49,8 +64,9 @@ export function validateContent(raw: unknown): Content {
   need(d.language && Array.isArray(d.language.levels), 'language data missing (data/language/)');
   need(d.explore && d.explore.movement && d.explore.camera && d.explore.post && d.explore.sprite, 'explore tuning missing (data/worlds/PLACEHOLDER-explore-tuning.js)');
   need(d.scenes && typeof d.scenes === 'object', 'scenes missing (data/dialogue/*.json)');
+  checkEmotions(d.emotions as EmotionTable);
   for (const [id, a] of Object.entries(d.maps)) checkArea(id, a);
-  for (const [file, s] of Object.entries(d.scenes)) checkScene(file, s, d as Pick<Content, 'maps' | 'language'>);
+  for (const [file, s] of Object.entries(d.scenes)) checkScene(file, s, d as SceneCtx);
   for (const m of d.calendar.months) if (m.block) need(d.calendar.blocks[m.block], `calendar month ${m.n} names unknown block ${m.block}`);
   return d as Content;
 }

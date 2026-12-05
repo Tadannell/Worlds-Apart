@@ -68,6 +68,10 @@ export interface ExploreTuning {
 }
 
 /** Everything the engine reads from data/, after validation. */
+/** One emotion in the shared table (D-057). minShown is the language stage at which the protagonist's face can show it (D-006, D-058). */
+export interface EmotionDef { label: string; family: string; minShown: number; fallback: string; gesture: string; p: Record<string, number> }
+export interface EmotionTable { levels: number; defs: Record<string, EmotionDef>; order: string[] }
+
 export interface Content {
   calendar: CalendarLayout;
   roster: Record<string, RosterEntry>;
@@ -75,4 +79,5 @@ export interface Content {
   language: LanguageData;
   explore: ExploreTuning;
   scenes: Record<string, Scene>;
+  emotions: EmotionTable;
 }

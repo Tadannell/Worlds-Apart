@@ -5,6 +5,7 @@ import { Game } from './core/game.ts';
 import { memoryStorage, type KeyValueStorage } from './core/save.ts';
 import { DIRS, makeGrid, makeWalker, npcAt, portalOpen, stepWalker, walkerPos, walkFrame } from './systems/exploration.ts';
 import { DialogueBox } from './ui/dialogue-box.ts';
+import { PortraitPanel } from './ui/portrait/portrait-panel.ts';
 import { Stage } from './render/stage.ts';
 import { PAL_NPC, PAL_PLAYER, FRAMES } from './render/placeholder-art.ts';
 import { Input } from './ui/input.ts';
@@ -51,7 +52,11 @@ function boot(): void {
 
   // ---- talking (M3) ----
   const dbox = new DialogueBox((i) => { if (game.dialogue) { game.dialogue.sel = i; game.dialogueConfirm(); redraw(); } });
-  function redraw(): void { if (game.dialogue) dbox.render(game.dialogue, game.languageLevel()); else dbox.hide(); }
+  const portraits = new PortraitPanel(content.emotions);
+  function redraw(): void {
+    if (game.dialogue) { dbox.render(game.dialogue, game.languageLevel()); portraits.render(game.dialogue, game.languageLevel()); }
+    else { dbox.hide(); portraits.hide(); }
+  }
   input.onAct = () => {
     if (game.mode === 'dialog') { game.dialogueConfirm(); redraw(); return; }
     if (game.mode !== 'explore' || walker.moving) return;
@@ -107,7 +112,7 @@ function boot(): void {
   }
 
   // Test and debugging hook (read-only use in headless checks).
-  (window as unknown as { __EW: unknown }).__EW = { game, walker, input, stage };
+  (window as unknown as { __EW: unknown }).__EW = { game, walker, input, stage, portraits };
 }
 
 try { boot(); }

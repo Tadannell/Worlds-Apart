@@ -15,6 +15,10 @@
     #hint { bottom: 12px; left: 50%; transform: translateX(-50%); color: var(--dim); text-align: center; }
     #fail { top: 40%; left: 50%; transform: translateX(-50%); max-width: 32rem; color: #ffb4a8; pointer-events: auto; }
     #dialog { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(44rem, calc(100vw - 24px)); padding: 12px 16px; background: var(--panel); border: 1px solid #3a6; border-color: #5a52a8; border-radius: 6px; }
+    #portraits { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+    #portraits[hidden], #pinner[hidden] { display: none; }
+    #portraits canvas { height: min(24vh, 190px); width: auto; filter: drop-shadow(0 2px 6px #000a); }
+    #pyouwrap { text-align: right; } #pinner { color: #d8ccff; font-style: italic; font-size: 12px; background: var(--panel); border: 1px dashed #b59cff; border-radius: 6px; padding: 2px 8px; display: inline-block; }
     #dialog[hidden], #note[hidden], #debug[hidden] { display: none; }
     #dspeaker { color: #ffd98c; margin-bottom: 4px; }
     #dtext { font-size: 18px; min-height: 1.5em; }
@@ -42,6 +46,7 @@
   <div id="note" class="hud" hidden></div>
   <div id="debug" class="hud" hidden></div>
   <div id="dialog" hidden>
+    <div id="portraits" hidden><canvas id="pnpc"></canvas><div id="pyouwrap"><div id="pinner" hidden></div><br><canvas id="pyou"></canvas></div></div>
     <div id="dspeaker"></div><div id="dtext"></div><div id="dcue"></div>
     <ul id="dchoices"></ul><div id="dnext">Space / Enter to continue</div>
   </div>
