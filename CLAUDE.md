@@ -51,7 +51,11 @@ Node 22.18+ (it strips TypeScript types, so tests need no compile step; D-087).
 ## Workflow per feature
 Design reference (Bible § + D-###) → acceptance criteria → implementation plan → change → tests/build → owner review → decision-log update.
 
+## Testing is by repo download (D-091)
+The owner tests by downloading the repo and double-clicking `start-game.bat` / `start-game.command` (`npm run play`). Do not publish or update artifacts for game builds. Keep those scripts, `npm run check` and the README run steps working from a fresh clone.
+
 ## Keep the Bible artifact in sync
+On hold (D-091): do not republish the artifact each session; only when the owner asks. Regenerating the data is still fine.
 The visual "Exchange Worlds Bible" artifact is generated from these docs. After changing the decision log, open questions, Game Design Bible or `docs/00-index.md`, run `python3 tools/build-bible-data.py <output.json>` and republish the artifact's data file. The repo docs are the source of truth; the artifact is a view of them.
 
 ## Where things go

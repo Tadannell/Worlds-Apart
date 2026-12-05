@@ -28,11 +28,11 @@ exchange-worlds/
 └── tests/
 ```
 
-## Run it
-Needs Node 22.18 or newer.
-```bash
-npm install
-npm run dev        # open the printed localhost address; arrows/WASD walk, Shift runs, Space talks
-npm run check      # typecheck, all tests, production build
-```
+## Run it (download and play)
+1. Download the repo as a ZIP (GitHub: Code, then Download ZIP; for the current work pick the branch `claude/eloquent-noether-w103s8`) and unzip it.
+2. Install Node 22.18 or newer from https://nodejs.org (once).
+3. Double-click `start-game.bat` (Windows) or `start-game.command` (macOS; Linux can run it from a terminal). The first run installs dependencies, then the game opens in your browser. Arrows/WASD walk, Shift runs, Space talks.
+
+From a terminal instead: `npm install`, then `npm run play` (opens the browser) or `npm run dev`. `npm run check` runs typecheck, all tests and the production build. No artifacts or hosted pages are needed for testing (D-091).
+
 `npm run build` writes a static site to `dist/`. The current build walks one PLACEHOLDER school area in 2.5D and talks to its student (D-088, D-089). Add `#debug` to the address to see and change the hidden language stage.
